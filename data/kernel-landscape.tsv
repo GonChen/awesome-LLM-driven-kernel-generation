@@ -1,0 +1,57 @@
+track	section	date	name	url	note	status
+LLM4Kernel	SFT	2025-06	KernelLLM	https://huggingface.co/facebook/KernelLLM	Domain-specialized Triton model.	historical
+LLM4Kernel	RL	2025-07	Kevin	https://arxiv.org/abs/2507.11948	Multi-turn CUDA reinforcement learning.	historical
+LLM4Kernel	RL	2025-10	TritonRL	https://arxiv.org/abs/2510.17891	Triton training and reward integrity.	historical
+LLM4Kernel	RL	2025-12	CUDA-L2	https://arxiv.org/abs/2512.02551	RL for matrix multiplication.	historical
+LLM4Kernel	RL	2026-02	Dr. Kernel	https://arxiv.org/abs/2602.05885	Triton execution-based RL.	historical
+LLM4Kernel	RL	2026-02	CUDA Agent	https://arxiv.org/abs/2602.24286	Large-scale agentic CUDA RL.	historical
+LLM4Kernel	SFT	2026-03	InCoder-32B	https://arxiv.org/abs/2603.16790	Industrial code foundation model.	historical
+LLM4Kernel	RL	2026-03	Kernel-Smith	https://arxiv.org/abs/2603.28342	Evolutionary kernel optimization.	historical
+LLM4Kernel	RL	2026-06	MusaCoder	https://arxiv.org/abs/2606.04847	Post-training for Moore Threads GPUs.	historical
+LLM4Kernel	SFT	2026-09	AMDKernelVault training	https://arxiv.org/abs/2609.12471	Specializes Qwen3-8B with SFT and execution-aware RL on AMD HIP/Triton examples.	added
+LLM4Kernel	RL	2026-10	Ascend Triton RL	https://arxiv.org/abs/2610.23950	Compaction-aware segment-level RL for long tool trajectories on Ascend.	added
+LLM4Kernel	SFT	2026-11	KernelMosaic SFT	https://arxiv.org/abs/2611.14604	Fine-tunes a small model on verified CUDA solutions and optimization traces; compare benchmark levels separately.	added
+LLM4Kernel	RL	2026-11	DRTriton v3	https://arxiv.org/abs/2603.21465v3	Large-scale synthetic training data with correctness and timing rewards. First posted in March; the chart marks the November revision.	added
+Agent4Kernel	Learning Mechanisms	2025-02	NVIDIA Workflow	https://developer.nvidia.com/blog/automating-gpu-kernel-generation-with-deepseek-r1-and-inference-time-scaling/	Inference-time search and refinement.	historical
+Agent4Kernel	Hardware Profiling Integration	2025-06	IntelliPerf	https://github.com/AMDResearch/intelliperf	Profiling-guided AMD GPU optimization.	historical
+Agent4Kernel	Multi-Agent Orchestration	2025-07	GEAK	https://arxiv.org/abs/2507.23194	Agentic Triton generation for ROCm.	historical
+Agent4Kernel	Multi-Agent Orchestration	2025-09	Astra	https://arxiv.org/abs/2509.07506	Multi-agent GPU kernel optimization.	historical
+Agent4Kernel	Multi-Agent Orchestration	2025-10	STARK	https://arxiv.org/abs/2510.16996	Specialized agents refine kernels.	historical
+Agent4Kernel	External Memory / Experience / Skill Management	2025-12	KernelEvolve	https://arxiv.org/abs/2512.23236	Agentic coding across accelerators.	historical
+Agent4Kernel	Learning Mechanisms	2026-03	AutoKernel	https://arxiv.org/abs/2603.21331	Agentic iterative search.	historical
+Agent4Kernel	External Memory / Experience / Skill Management	2026-06	daVinci-kernel	https://arxiv.org/abs/2606.16497	Learns to select, summarize, and apply skills.	historical
+Agent4Kernel	Multi-Agent Orchestration	2026-08	KernelArc	https://arxiv.org/abs/2608.17071	Parallel strategy agents share conclusions and use a deterministic benchmark guard.	added
+Agent4Kernel	Multi-Agent Orchestration	2026-09	MaxKernel	https://arxiv.org/abs/2609.04523	Google's TPU agent uses Pallas and compiler/hardware feedback; not a CUDA speed comparison.	added
+Agent4Kernel	Hardware Profiling Integration	2026-09	KernelOPT	https://arxiv.org/abs/2609.30059	Targets compiler-generated Triton subkernels and checks dispatch-level and model-level gains; v3 in November.	added
+Agent4Kernel	Learning Mechanisms	2026-09	KernelZero	https://arxiv.org/abs/2609.33074	Co-evolves task proposal and kernel coding to generate training examples matched to current capabilities.	added
+Agent4Kernel	Hardware Profiling Integration	2026-11	Warpline	https://arxiv.org/abs/2611.04331	Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.	added
+Agent4Kernel	External Memory / Experience / Skill Management	2026-11	CompoundingKernel	https://arxiv.org/abs/2611.19230	Reuses prior search experience across problems; SOL-ExecBench ranks are a dated snapshot, not a current ranking.	added
+Agent4Kernel	Learning Mechanisms	2026-11	VibeSys megakernels	https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/	Builds correct megakernels before phase-guided optimization on B300, MI350X, and Trainium2; some task/platform pairs regress.	added
+Agent4Kernel	External Memory / Experience / Skill Management	2026-12	KernelClaw v3	https://arxiv.org/abs/2603.10085v3	December revision of the existing KernelSkill entry: separates expert knowledge from search experience.	revision
+Agent4Kernel	Hardware Profiling Integration	2026-12	QiMeng-KernelAgent	https://arxiv.org/abs/2612.18369	Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.	added
+Datasets	Operator and Kernel Libraries	2022-05	FlashAttention	https://arxiv.org/abs/2205.14135	Source corpus: exact, IO-aware attention.	historical
+Datasets	Operator and Kernel Libraries	2024-04	FlagGems	https://github.com/FlagOpen/FlagGems	Source corpus: Triton operator library.	historical
+Datasets	Structured Datasets	2025-02	KernelBench Samples	https://huggingface.co/datasets/ScalingIntelligence/kernelbench-samples	KernelBench samples and traces.	historical
+Datasets	Structured Datasets	2025-05	KernelBook	https://huggingface.co/datasets/GPUMODE/KernelBook	Paired PyTorch and Triton implementations.	historical
+Datasets	Operator and Kernel Libraries	2025-09	DeepGEMM	https://github.com/deepseek-ai/DeepGEMM	Source corpus: low-precision GEMM kernels.	historical
+Datasets	Domain-Specific Languages and Emerging Abstractions	2025-12	cuTile	https://docs.nvidia.com/cuda/cutile-python/	Source resource: tile-level NVIDIA DSL.	historical
+Datasets	Operator and Kernel Libraries	2026-04	TileKernels	https://github.com/deepseek-ai/TileKernels	Source corpus: TileLang operator implementations.	historical
+Datasets	Structured Datasets	2026-09	AMDKernelVault corpus	https://aclanthology.org/2026.findings-emnlp.1493/	ROCm-validated HIP and Triton implementations for AMD CDNA; separate from the paper's training contribution.	added
+Datasets	Structured Datasets	2026-11	KernelMosaic corpus	https://arxiv.org/abs/2611.14604	CUDA tasks paired with verified solutions and step-by-step generation, repair, and optimization traces.	added
+Benchmarks	Benchmarks	2024-01	ParEval	https://arxiv.org/abs/2401.12554	Parallel-code generation benchmark.	historical
+Benchmarks	Benchmarks	2025-02	KernelBench	https://arxiv.org/abs/2502.10517	PyTorch-to-GPU operator benchmarks.	historical
+Benchmarks	Benchmarks	2025-02	TritonBench	https://arxiv.org/abs/2502.14752	Triton operator generation evaluation.	historical
+Benchmarks	Benchmarks	2025-09	robust-kbench	https://arxiv.org/abs/2509.14279	Robustness-oriented evaluation.	historical
+Benchmarks	Benchmarks	2026-01	FlashInfer-Bench	https://arxiv.org/abs/2601.00227	Real LLM serving workloads.	historical
+Benchmarks	Benchmarks	2026-02	ISO-Bench	https://arxiv.org/abs/2602.19594	Real inference workloads for coding agents.	historical
+Benchmarks	Benchmarks	2026-03	SOL-ExecBench	https://arxiv.org/abs/2603.19173	Kernel performance relative to hardware limits.	historical
+Benchmarks	Benchmarks	2026-05	KernelBenchX	https://arxiv.org/abs/2605.04956	Expanded GPU kernel generation evaluation.	historical
+Benchmarks	Benchmarks	2026-05	JAXBench	https://arxiv.org/abs/2607.20466	Autonomous TPU kernel optimization benchmark with JAX/Pallas workloads. Month follows the arXiv v1 date.	added
+Benchmarks	Benchmarks	2026-07	Atrex-Bench	https://arxiv.org/abs/2607.14541	Uses real production inference traces rather than uniformly sampling tensor shapes.	added
+Benchmarks	Benchmarks	2026-07	KernelGenBench	https://arxiv.org/abs/2607.27231	Common Triton evaluation across operator sources and multiple accelerator families; v3 in September.	added
+Benchmarks	Benchmarks	2026-08	RealisticTritonBench	https://arxiv.org/abs/2608.12004	Tests kernels mined from deployed AI frameworks rather than toy operators alone.	added
+Benchmarks	Benchmarks	2026-11	LARK	https://arxiv.org/abs/2611.02028	Verification method rather than a task corpus: checks functional and memory equivalence against references under exact arithmetic.	added
+Benchmarks	Benchmarks	2026-11	Omokage	https://arxiv.org/abs/2611.39217	Studies agent optimization trajectories on serial-C-to-CUDA HPC porting tasks; v2 in December.	added
+Benchmarks	Benchmarks	2026-12	KACoBench	https://arxiv.org/abs/2612.05286	Allows changing both algorithm and kernel; tests quality as well as inference performance.	added
+Benchmarks	Benchmarks	2026-12	Correct but Unsafe	https://arxiv.org/abs/2612.06798	Defensive evaluation study: distinguishes numerical test success from memory and thread safety.	added
+Benchmarks	Benchmarks	2026-12	Beyond Speedups	https://arxiv.org/abs/2612.15895	Evaluation perspective: separate baseline strength, semantic correctness and coverage across shapes.	added

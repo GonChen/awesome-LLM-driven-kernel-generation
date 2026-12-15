@@ -1,0 +1,502 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1380 1411" width="1380" height="1411" role="img" aria-labelledby="title desc">
+<title id="title">The LLM-driven kernel landscape</title>
+<desc id="desc">Four color-coded timelines group selected works by publication month, with the newest work at the top. Text and sources are also in the repository README and TSV.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1380" height="1411" fill="#f6f8fc" rx="18"/>
+<rect width="1380" height="119" fill="#122239" rx="18"/>
+<rect y="94" width="1380" height="25" fill="#122239"/>
+<text x="26" y="32" fill="#a8c9f7" font-size="15" font-weight="700">RESEARCH LANDSCAPE  /  SELECTED MILESTONES</text>
+<text x="26" y="76" fill="#ffffff" font-size="39" font-weight="700">LLM-driven kernel generation</text>
+<text x="27" y="102" fill="#d5e1f2" font-size="17" font-weight="400">Four tracks from model training to real-workload evaluation</text>
+<text x="1150" y="43" fill="#a8c9f7" font-size="14" font-weight="700">LITERATURE SNAPSHOT</text>
+<text x="1150" y="76" fill="#ffffff" font-size="24" font-weight="700">2026-12-15</text>
+<text x="26" y="157" fill="#3f526b" font-size="14" font-weight="700">PERIOD</text>
+<text x="26" y="177" fill="#465a74" font-size="13" font-weight="400">Newest first</text>
+<rect x="144" y="132" width="296" height="52" rx="8" fill="#1748a0"/>
+<text x="160" y="154" fill="#ffffff" font-size="20" font-weight="700">LLM4Kernel</text>
+<text x="160" y="174" fill="#ffffff" font-size="13" font-weight="400">Model post-training</text>
+<path d="M 158 193 V 1347" stroke="#1748a0" stroke-width="3" opacity=".34"/>
+<rect x="456" y="132" width="296" height="52" rx="8" fill="#a82b41"/>
+<text x="472" y="154" fill="#ffffff" font-size="20" font-weight="700">Agent4Kernel</text>
+<text x="472" y="174" fill="#ffffff" font-size="13" font-weight="400">Search, memory and profiling</text>
+<path d="M 470 193 V 1347" stroke="#a82b41" stroke-width="3" opacity=".34"/>
+<rect x="768" y="132" width="296" height="52" rx="8" fill="#8b4a05"/>
+<text x="784" y="154" fill="#ffffff" font-size="20" font-weight="700">Datasets</text>
+<text x="784" y="174" fill="#ffffff" font-size="13" font-weight="400">Corpora and source material</text>
+<path d="M 782 193 V 1347" stroke="#8b4a05" stroke-width="3" opacity=".34"/>
+<rect x="1080" y="132" width="296" height="52" rx="8" fill="#613599"/>
+<text x="1096" y="154" fill="#ffffff" font-size="20" font-weight="700">Benchmarks</text>
+<text x="1096" y="174" fill="#ffffff" font-size="13" font-weight="400">Tasks and verification</text>
+<path d="M 1094 193 V 1347" stroke="#613599" stroke-width="3" opacity=".34"/>
+<path d="M 25 193 H 1360" stroke="#d5dfeb" stroke-dasharray="5 6"/>
+<text x="26" y="216" fill="#283e56" font-size="16" font-weight="700">2026</text>
+<text x="26" y="236" fill="#435a73" font-size="13" font-weight="400">DEC</text>
+<a xlink:href="https://arxiv.org/abs/2612.18369">
+<title>QiMeng-KernelAgent — Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.</title>
+<path d="M 470 219 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="219" r="4" stroke="#a82b41" stroke-width="1.5" fill="#a82b41"/>
+<rect x="482" y="200" width="267" height="40" rx="6" fill="#fcecf0" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="217" fill="#a82b41" font-size="15" font-weight="700">QiMeng-KernelAgent</text>
+<text x="493" y="233" fill="#394d65" font-size="12" font-weight="400">2026-12  ·  Hardware profiling</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2603.10085v3">
+<title>KernelClaw v3 — December revision of the existing KernelSkill entry: separates expert knowledge from search experience.</title>
+<path d="M 470 265 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="265" r="4" stroke="#a82b41" stroke-width="1.5" fill="#a82b41"/>
+<rect x="482" y="246" width="267" height="40" rx="6" fill="#fcecf0" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="263" fill="#a82b41" font-size="15" font-weight="700">KernelClaw v3</text>
+<text x="493" y="279" fill="#394d65" font-size="12" font-weight="400">2026-12  ·  Memory &amp; skills</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2612.05286">
+<title>KACoBench — Allows changing both algorithm and kernel; tests quality as well as inference performance.</title>
+<path d="M 1094 219 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="219" r="4" stroke="#613599" stroke-width="1.5" fill="#613599"/>
+<rect x="1106" y="200" width="267" height="40" rx="6" fill="#f2ebff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="217" fill="#613599" font-size="15" font-weight="700">KACoBench</text>
+<text x="1117" y="233" fill="#394d65" font-size="12" font-weight="400">2026-12  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2612.06798">
+<title>Correct but Unsafe — Defensive evaluation study: distinguishes numerical test success from memory and thread safety.</title>
+<path d="M 1094 265 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="265" r="4" stroke="#613599" stroke-width="1.5" fill="#613599"/>
+<rect x="1106" y="246" width="267" height="40" rx="6" fill="#f2ebff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="263" fill="#613599" font-size="15" font-weight="700">Correct but Unsafe</text>
+<text x="1117" y="279" fill="#394d65" font-size="12" font-weight="400">2026-12  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2612.15895">
+<title>Beyond Speedups — Evaluation perspective: separate baseline strength, semantic correctness and coverage across shapes.</title>
+<path d="M 1094 311 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="311" r="4" stroke="#613599" stroke-width="1.5" fill="#613599"/>
+<rect x="1106" y="292" width="267" height="40" rx="6" fill="#f2ebff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="309" fill="#613599" font-size="15" font-weight="700">Beyond Speedups</text>
+<text x="1117" y="325" fill="#394d65" font-size="12" font-weight="400">2026-12  ·  Evaluation</text>
+</a>
+<path d="M 25 348 H 1360" stroke="#d5dfeb" stroke-dasharray="5 6"/>
+<text x="26" y="371" fill="#283e56" font-size="16" font-weight="700">2026</text>
+<text x="26" y="391" fill="#435a73" font-size="13" font-weight="400">OCT–NOV</text>
+<a xlink:href="https://arxiv.org/abs/2611.14604">
+<title>KernelMosaic SFT — Fine-tunes a small model on verified CUDA solutions and optimization traces; compare benchmark levels separately.</title>
+<path d="M 158 374 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="374" r="4" stroke="#1748a0" stroke-width="1.5" fill="#1748a0"/>
+<rect x="170" y="355" width="267" height="40" rx="6" fill="#e9f1ff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="372" fill="#1748a0" font-size="15" font-weight="700">KernelMosaic SFT</text>
+<text x="181" y="388" fill="#394d65" font-size="12" font-weight="400">2026-11  ·  SFT</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2603.21465v3">
+<title>DRTriton v3 — Large-scale synthetic training data with correctness and timing rewards. First posted in March; the chart marks the November revision.</title>
+<path d="M 158 420 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="420" r="4" stroke="#1748a0" stroke-width="1.5" fill="#1748a0"/>
+<rect x="170" y="401" width="267" height="40" rx="6" fill="#e9f1ff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="418" fill="#1748a0" font-size="15" font-weight="700">DRTriton v3</text>
+<text x="181" y="434" fill="#394d65" font-size="12" font-weight="400">2026-11  ·  RL</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2610.23950">
+<title>Ascend Triton RL — Compaction-aware segment-level RL for long tool trajectories on Ascend.</title>
+<path d="M 158 466 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="466" r="4" stroke="#1748a0" stroke-width="1.5" fill="#1748a0"/>
+<rect x="170" y="447" width="267" height="40" rx="6" fill="#e9f1ff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="464" fill="#1748a0" font-size="15" font-weight="700">Ascend Triton RL</text>
+<text x="181" y="480" fill="#394d65" font-size="12" font-weight="400">2026-10  ·  RL</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2611.04331">
+<title>Warpline — Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.</title>
+<path d="M 470 374 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="374" r="4" stroke="#a82b41" stroke-width="1.5" fill="#a82b41"/>
+<rect x="482" y="355" width="267" height="40" rx="6" fill="#fcecf0" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="372" fill="#a82b41" font-size="15" font-weight="700">Warpline</text>
+<text x="493" y="388" fill="#394d65" font-size="12" font-weight="400">2026-11  ·  Hardware profiling</text>
+</a>
+<a xlink:href="https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/">
+<title>VibeSys megakernels — Builds correct megakernels before phase-guided optimization on B300, MI350X, and Trainium2; some task/platform pairs regress.</title>
+<path d="M 470 420 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="420" r="4" stroke="#a82b41" stroke-width="1.5" fill="#a82b41"/>
+<rect x="482" y="401" width="267" height="40" rx="6" fill="#fcecf0" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="418" fill="#a82b41" font-size="15" font-weight="700">VibeSys megakernels</text>
+<text x="493" y="434" fill="#394d65" font-size="12" font-weight="400">2026-11  ·  Search &amp; learning</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2611.19230">
+<title>CompoundingKernel — Reuses prior search experience across problems; SOL-ExecBench ranks are a dated snapshot, not a current ranking.</title>
+<path d="M 470 466 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="466" r="4" stroke="#a82b41" stroke-width="1.5" fill="#a82b41"/>
+<rect x="482" y="447" width="267" height="40" rx="6" fill="#fcecf0" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="464" fill="#a82b41" font-size="15" font-weight="700">CompoundingKernel</text>
+<text x="493" y="480" fill="#394d65" font-size="12" font-weight="400">2026-11  ·  Memory &amp; skills</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2611.14604">
+<title>KernelMosaic corpus — CUDA tasks paired with verified solutions and step-by-step generation, repair, and optimization traces.</title>
+<path d="M 782 374 H 795" stroke="#8b4a05" stroke-width="1.5"/>
+<circle cx="782" cy="374" r="4" stroke="#8b4a05" stroke-width="1.5" fill="#8b4a05"/>
+<rect x="794" y="355" width="267" height="40" rx="6" fill="#fff4e1" stroke="#8b4a05" stroke-opacity=".3"/>
+<text x="805" y="372" fill="#8b4a05" font-size="15" font-weight="700">KernelMosaic corpus</text>
+<text x="805" y="388" fill="#394d65" font-size="12" font-weight="400">2026-11  ·  Structured corpus</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2611.39217">
+<title>Omokage — Studies agent optimization trajectories on serial-C-to-CUDA HPC porting tasks; v2 in December.</title>
+<path d="M 1094 374 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="374" r="4" stroke="#613599" stroke-width="1.5" fill="#613599"/>
+<rect x="1106" y="355" width="267" height="40" rx="6" fill="#f2ebff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="372" fill="#613599" font-size="15" font-weight="700">Omokage</text>
+<text x="1117" y="388" fill="#394d65" font-size="12" font-weight="400">2026-11  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2611.02028">
+<title>LARK — Verification method rather than a task corpus: checks functional and memory equivalence against references under exact arithmetic.</title>
+<path d="M 1094 420 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="420" r="4" stroke="#613599" stroke-width="1.5" fill="#613599"/>
+<rect x="1106" y="401" width="267" height="40" rx="6" fill="#f2ebff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="418" fill="#613599" font-size="15" font-weight="700">LARK</text>
+<text x="1117" y="434" fill="#394d65" font-size="12" font-weight="400">2026-11  ·  Evaluation</text>
+</a>
+<path d="M 25 503 H 1360" stroke="#d5dfeb" stroke-dasharray="5 6"/>
+<text x="26" y="526" fill="#283e56" font-size="16" font-weight="700">2026</text>
+<text x="26" y="546" fill="#435a73" font-size="13" font-weight="400">JUL–SEP</text>
+<a xlink:href="https://arxiv.org/abs/2609.12471">
+<title>AMDKernelVault training — Specializes Qwen3-8B with SFT and execution-aware RL on AMD HIP/Triton examples.</title>
+<path d="M 158 529 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="529" r="4" stroke="#1748a0" stroke-width="1.5" fill="#1748a0"/>
+<rect x="170" y="510" width="267" height="40" rx="6" fill="#e9f1ff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="527" fill="#1748a0" font-size="15" font-weight="700">AMDKernelVault training</text>
+<text x="181" y="543" fill="#394d65" font-size="12" font-weight="400">2026-09  ·  SFT</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2609.04523">
+<title>MaxKernel — Google's TPU agent uses Pallas and compiler/hardware feedback; not a CUDA speed comparison.</title>
+<path d="M 470 529 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="529" r="4" stroke="#a82b41" stroke-width="1.5" fill="#a82b41"/>
+<rect x="482" y="510" width="267" height="40" rx="6" fill="#fcecf0" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="527" fill="#a82b41" font-size="15" font-weight="700">MaxKernel</text>
+<text x="493" y="543" fill="#394d65" font-size="12" font-weight="400">2026-09  ·  Multi-agent</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2609.33074">
+<title>KernelZero — Co-evolves task proposal and kernel coding to generate training examples matched to current capabilities.</title>
+<path d="M 470 575 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="575" r="4" stroke="#a82b41" stroke-width="1.5" fill="#a82b41"/>
+<rect x="482" y="556" width="267" height="40" rx="6" fill="#fcecf0" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="573" fill="#a82b41" font-size="15" font-weight="700">KernelZero</text>
+<text x="493" y="589" fill="#394d65" font-size="12" font-weight="400">2026-09  ·  Search &amp; learning</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2609.30059">
+<title>KernelOPT — Targets compiler-generated Triton subkernels and checks dispatch-level and model-level gains; v3 in November.</title>
+<path d="M 470 621 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="621" r="4" stroke="#a82b41" stroke-width="1.5" fill="#a82b41"/>
+<rect x="482" y="602" width="267" height="40" rx="6" fill="#fcecf0" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="619" fill="#a82b41" font-size="15" font-weight="700">KernelOPT</text>
+<text x="493" y="635" fill="#394d65" font-size="12" font-weight="400">2026-09  ·  Hardware profiling</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2608.17071">
+<title>KernelArc — Parallel strategy agents share conclusions and use a deterministic benchmark guard.</title>
+<path d="M 470 667 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="667" r="4" stroke="#a82b41" stroke-width="1.5" fill="#a82b41"/>
+<rect x="482" y="648" width="267" height="40" rx="6" fill="#fcecf0" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="665" fill="#a82b41" font-size="15" font-weight="700">KernelArc</text>
+<text x="493" y="681" fill="#394d65" font-size="12" font-weight="400">2026-08  ·  Multi-agent</text>
+</a>
+<a xlink:href="https://aclanthology.org/2026.findings-emnlp.1493/">
+<title>AMDKernelVault corpus — ROCm-validated HIP and Triton implementations for AMD CDNA; separate from the paper's training contribution.</title>
+<path d="M 782 529 H 795" stroke="#8b4a05" stroke-width="1.5"/>
+<circle cx="782" cy="529" r="4" stroke="#8b4a05" stroke-width="1.5" fill="#8b4a05"/>
+<rect x="794" y="510" width="267" height="40" rx="6" fill="#fff4e1" stroke="#8b4a05" stroke-opacity=".3"/>
+<text x="805" y="527" fill="#8b4a05" font-size="15" font-weight="700">AMDKernelVault corpus</text>
+<text x="805" y="543" fill="#394d65" font-size="12" font-weight="400">2026-09  ·  Structured corpus</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2608.12004">
+<title>RealisticTritonBench — Tests kernels mined from deployed AI frameworks rather than toy operators alone.</title>
+<path d="M 1094 529 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="529" r="4" stroke="#613599" stroke-width="1.5" fill="#613599"/>
+<rect x="1106" y="510" width="267" height="40" rx="6" fill="#f2ebff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="527" fill="#613599" font-size="15" font-weight="700">RealisticTritonBench</text>
+<text x="1117" y="543" fill="#394d65" font-size="12" font-weight="400">2026-08  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2607.27231">
+<title>KernelGenBench — Common Triton evaluation across operator sources and multiple accelerator families; v3 in September.</title>
+<path d="M 1094 575 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="575" r="4" stroke="#613599" stroke-width="1.5" fill="#613599"/>
+<rect x="1106" y="556" width="267" height="40" rx="6" fill="#f2ebff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="573" fill="#613599" font-size="15" font-weight="700">KernelGenBench</text>
+<text x="1117" y="589" fill="#394d65" font-size="12" font-weight="400">2026-07  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2607.14541">
+<title>Atrex-Bench — Uses real production inference traces rather than uniformly sampling tensor shapes.</title>
+<path d="M 1094 621 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="621" r="4" stroke="#613599" stroke-width="1.5" fill="#613599"/>
+<rect x="1106" y="602" width="267" height="40" rx="6" fill="#f2ebff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="619" fill="#613599" font-size="15" font-weight="700">Atrex-Bench</text>
+<text x="1117" y="635" fill="#394d65" font-size="12" font-weight="400">2026-07  ·  Evaluation</text>
+</a>
+<path d="M 25 704 H 1360" stroke="#d5dfeb" stroke-dasharray="5 6"/>
+<text x="26" y="727" fill="#283e56" font-size="16" font-weight="700">2026</text>
+<text x="26" y="747" fill="#435a73" font-size="13" font-weight="400">JAN–JUN</text>
+<a xlink:href="https://arxiv.org/abs/2606.04847">
+<title>MusaCoder — Post-training for Moore Threads GPUs.</title>
+<path d="M 158 730 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="730" r="4" stroke="#1748a0" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="170" y="711" width="267" height="40" rx="6" fill="#ffffff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="728" fill="#1748a0" font-size="15" font-weight="700">MusaCoder</text>
+<text x="181" y="744" fill="#394d65" font-size="12" font-weight="400">2026-06  ·  RL</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2603.28342">
+<title>Kernel-Smith — Evolutionary kernel optimization.</title>
+<path d="M 158 776 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="776" r="4" stroke="#1748a0" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="170" y="757" width="267" height="40" rx="6" fill="#ffffff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="774" fill="#1748a0" font-size="15" font-weight="700">Kernel-Smith</text>
+<text x="181" y="790" fill="#394d65" font-size="12" font-weight="400">2026-03  ·  RL</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2603.16790">
+<title>InCoder-32B — Industrial code foundation model.</title>
+<path d="M 158 822 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="822" r="4" stroke="#1748a0" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="170" y="803" width="267" height="40" rx="6" fill="#ffffff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="820" fill="#1748a0" font-size="15" font-weight="700">InCoder-32B</text>
+<text x="181" y="836" fill="#394d65" font-size="12" font-weight="400">2026-03  ·  SFT</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2602.05885">
+<title>Dr. Kernel — Triton execution-based RL.</title>
+<path d="M 158 868 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="868" r="4" stroke="#1748a0" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="170" y="849" width="267" height="40" rx="6" fill="#ffffff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="866" fill="#1748a0" font-size="15" font-weight="700">Dr. Kernel</text>
+<text x="181" y="882" fill="#394d65" font-size="12" font-weight="400">2026-02  ·  RL</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2602.24286">
+<title>CUDA Agent — Large-scale agentic CUDA RL.</title>
+<path d="M 158 914 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="914" r="4" stroke="#1748a0" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="170" y="895" width="267" height="40" rx="6" fill="#ffffff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="912" fill="#1748a0" font-size="15" font-weight="700">CUDA Agent</text>
+<text x="181" y="928" fill="#394d65" font-size="12" font-weight="400">2026-02  ·  RL</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2606.16497">
+<title>daVinci-kernel — Learns to select, summarize, and apply skills.</title>
+<path d="M 470 730 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="730" r="4" stroke="#a82b41" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="482" y="711" width="267" height="40" rx="6" fill="#ffffff" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="728" fill="#a82b41" font-size="15" font-weight="700">daVinci-kernel</text>
+<text x="493" y="744" fill="#394d65" font-size="12" font-weight="400">2026-06  ·  Memory &amp; skills</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2603.21331">
+<title>AutoKernel — Agentic iterative search.</title>
+<path d="M 470 776 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="776" r="4" stroke="#a82b41" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="482" y="757" width="267" height="40" rx="6" fill="#ffffff" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="774" fill="#a82b41" font-size="15" font-weight="700">AutoKernel</text>
+<text x="493" y="790" fill="#394d65" font-size="12" font-weight="400">2026-03  ·  Search &amp; learning</text>
+</a>
+<a xlink:href="https://github.com/deepseek-ai/TileKernels">
+<title>TileKernels — Source corpus: TileLang operator implementations.</title>
+<path d="M 782 730 H 795" stroke="#8b4a05" stroke-width="1.5"/>
+<circle cx="782" cy="730" r="4" stroke="#8b4a05" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="794" y="711" width="267" height="40" rx="6" fill="#ffffff" stroke="#8b4a05" stroke-opacity=".3"/>
+<text x="805" y="728" fill="#8b4a05" font-size="15" font-weight="700">TileKernels</text>
+<text x="805" y="744" fill="#394d65" font-size="12" font-weight="400">2026-04  ·  Kernel library</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2605.04956">
+<title>KernelBenchX — Expanded GPU kernel generation evaluation.</title>
+<path d="M 1094 730 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="730" r="4" stroke="#613599" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="1106" y="711" width="267" height="40" rx="6" fill="#ffffff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="728" fill="#613599" font-size="15" font-weight="700">KernelBenchX</text>
+<text x="1117" y="744" fill="#394d65" font-size="12" font-weight="400">2026-05  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2607.20466">
+<title>JAXBench — Autonomous TPU kernel optimization benchmark with JAX/Pallas workloads. Month follows the arXiv v1 date.</title>
+<path d="M 1094 776 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="776" r="4" stroke="#613599" stroke-width="1.5" fill="#613599"/>
+<rect x="1106" y="757" width="267" height="40" rx="6" fill="#f2ebff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="774" fill="#613599" font-size="15" font-weight="700">JAXBench</text>
+<text x="1117" y="790" fill="#394d65" font-size="12" font-weight="400">2026-05  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2603.19173">
+<title>SOL-ExecBench — Kernel performance relative to hardware limits.</title>
+<path d="M 1094 822 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="822" r="4" stroke="#613599" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="1106" y="803" width="267" height="40" rx="6" fill="#ffffff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="820" fill="#613599" font-size="15" font-weight="700">SOL-ExecBench</text>
+<text x="1117" y="836" fill="#394d65" font-size="12" font-weight="400">2026-03  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2602.19594">
+<title>ISO-Bench — Real inference workloads for coding agents.</title>
+<path d="M 1094 868 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="868" r="4" stroke="#613599" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="1106" y="849" width="267" height="40" rx="6" fill="#ffffff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="866" fill="#613599" font-size="15" font-weight="700">ISO-Bench</text>
+<text x="1117" y="882" fill="#394d65" font-size="12" font-weight="400">2026-02  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2601.00227">
+<title>FlashInfer-Bench — Real LLM serving workloads.</title>
+<path d="M 1094 914 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="914" r="4" stroke="#613599" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="1106" y="895" width="267" height="40" rx="6" fill="#ffffff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="912" fill="#613599" font-size="15" font-weight="700">FlashInfer-Bench</text>
+<text x="1117" y="928" fill="#394d65" font-size="12" font-weight="400">2026-01  ·  Evaluation</text>
+</a>
+<path d="M 25 951 H 1360" stroke="#d5dfeb" stroke-dasharray="5 6"/>
+<text x="26" y="974" fill="#283e56" font-size="16" font-weight="700">2025</text>
+<text x="26" y="994" fill="#435a73" font-size="13" font-weight="400">JAN–DEC</text>
+<a xlink:href="https://arxiv.org/abs/2512.02551">
+<title>CUDA-L2 — RL for matrix multiplication.</title>
+<path d="M 158 977 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="977" r="4" stroke="#1748a0" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="170" y="958" width="267" height="40" rx="6" fill="#ffffff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="975" fill="#1748a0" font-size="15" font-weight="700">CUDA-L2</text>
+<text x="181" y="991" fill="#394d65" font-size="12" font-weight="400">2025-12  ·  RL</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2510.17891">
+<title>TritonRL — Triton training and reward integrity.</title>
+<path d="M 158 1023 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="1023" r="4" stroke="#1748a0" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="170" y="1004" width="267" height="40" rx="6" fill="#ffffff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="1021" fill="#1748a0" font-size="15" font-weight="700">TritonRL</text>
+<text x="181" y="1037" fill="#394d65" font-size="12" font-weight="400">2025-10  ·  RL</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2507.11948">
+<title>Kevin — Multi-turn CUDA reinforcement learning.</title>
+<path d="M 158 1069 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="1069" r="4" stroke="#1748a0" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="170" y="1050" width="267" height="40" rx="6" fill="#ffffff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="1067" fill="#1748a0" font-size="15" font-weight="700">Kevin</text>
+<text x="181" y="1083" fill="#394d65" font-size="12" font-weight="400">2025-07  ·  RL</text>
+</a>
+<a xlink:href="https://huggingface.co/facebook/KernelLLM">
+<title>KernelLLM — Domain-specialized Triton model.</title>
+<path d="M 158 1115 H 171" stroke="#1748a0" stroke-width="1.5"/>
+<circle cx="158" cy="1115" r="4" stroke="#1748a0" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="170" y="1096" width="267" height="40" rx="6" fill="#ffffff" stroke="#1748a0" stroke-opacity=".3"/>
+<text x="181" y="1113" fill="#1748a0" font-size="15" font-weight="700">KernelLLM</text>
+<text x="181" y="1129" fill="#394d65" font-size="12" font-weight="400">2025-06  ·  SFT</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2512.23236">
+<title>KernelEvolve — Agentic coding across accelerators.</title>
+<path d="M 470 977 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="977" r="4" stroke="#a82b41" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="482" y="958" width="267" height="40" rx="6" fill="#ffffff" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="975" fill="#a82b41" font-size="15" font-weight="700">KernelEvolve</text>
+<text x="493" y="991" fill="#394d65" font-size="12" font-weight="400">2025-12  ·  Memory &amp; skills</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2510.16996">
+<title>STARK — Specialized agents refine kernels.</title>
+<path d="M 470 1023 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="1023" r="4" stroke="#a82b41" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="482" y="1004" width="267" height="40" rx="6" fill="#ffffff" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="1021" fill="#a82b41" font-size="15" font-weight="700">STARK</text>
+<text x="493" y="1037" fill="#394d65" font-size="12" font-weight="400">2025-10  ·  Multi-agent</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2509.07506">
+<title>Astra — Multi-agent GPU kernel optimization.</title>
+<path d="M 470 1069 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="1069" r="4" stroke="#a82b41" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="482" y="1050" width="267" height="40" rx="6" fill="#ffffff" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="1067" fill="#a82b41" font-size="15" font-weight="700">Astra</text>
+<text x="493" y="1083" fill="#394d65" font-size="12" font-weight="400">2025-09  ·  Multi-agent</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2507.23194">
+<title>GEAK — Agentic Triton generation for ROCm.</title>
+<path d="M 470 1115 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="1115" r="4" stroke="#a82b41" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="482" y="1096" width="267" height="40" rx="6" fill="#ffffff" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="1113" fill="#a82b41" font-size="15" font-weight="700">GEAK</text>
+<text x="493" y="1129" fill="#394d65" font-size="12" font-weight="400">2025-07  ·  Multi-agent</text>
+</a>
+<a xlink:href="https://github.com/AMDResearch/intelliperf">
+<title>IntelliPerf — Profiling-guided AMD GPU optimization.</title>
+<path d="M 470 1161 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="1161" r="4" stroke="#a82b41" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="482" y="1142" width="267" height="40" rx="6" fill="#ffffff" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="1159" fill="#a82b41" font-size="15" font-weight="700">IntelliPerf</text>
+<text x="493" y="1175" fill="#394d65" font-size="12" font-weight="400">2025-06  ·  Hardware profiling</text>
+</a>
+<a xlink:href="https://developer.nvidia.com/blog/automating-gpu-kernel-generation-with-deepseek-r1-and-inference-time-scaling/">
+<title>NVIDIA Workflow — Inference-time search and refinement.</title>
+<path d="M 470 1207 H 483" stroke="#a82b41" stroke-width="1.5"/>
+<circle cx="470" cy="1207" r="4" stroke="#a82b41" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="482" y="1188" width="267" height="40" rx="6" fill="#ffffff" stroke="#a82b41" stroke-opacity=".3"/>
+<text x="493" y="1205" fill="#a82b41" font-size="15" font-weight="700">NVIDIA Workflow</text>
+<text x="493" y="1221" fill="#394d65" font-size="12" font-weight="400">2025-02  ·  Search &amp; learning</text>
+</a>
+<a xlink:href="https://docs.nvidia.com/cuda/cutile-python/">
+<title>cuTile — Source resource: tile-level NVIDIA DSL.</title>
+<path d="M 782 977 H 795" stroke="#8b4a05" stroke-width="1.5"/>
+<circle cx="782" cy="977" r="4" stroke="#8b4a05" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="794" y="958" width="267" height="40" rx="6" fill="#ffffff" stroke="#8b4a05" stroke-opacity=".3"/>
+<text x="805" y="975" fill="#8b4a05" font-size="15" font-weight="700">cuTile</text>
+<text x="805" y="991" fill="#394d65" font-size="12" font-weight="400">2025-12  ·  DSL resource</text>
+</a>
+<a xlink:href="https://github.com/deepseek-ai/DeepGEMM">
+<title>DeepGEMM — Source corpus: low-precision GEMM kernels.</title>
+<path d="M 782 1023 H 795" stroke="#8b4a05" stroke-width="1.5"/>
+<circle cx="782" cy="1023" r="4" stroke="#8b4a05" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="794" y="1004" width="267" height="40" rx="6" fill="#ffffff" stroke="#8b4a05" stroke-opacity=".3"/>
+<text x="805" y="1021" fill="#8b4a05" font-size="15" font-weight="700">DeepGEMM</text>
+<text x="805" y="1037" fill="#394d65" font-size="12" font-weight="400">2025-09  ·  Kernel library</text>
+</a>
+<a xlink:href="https://huggingface.co/datasets/GPUMODE/KernelBook">
+<title>KernelBook — Paired PyTorch and Triton implementations.</title>
+<path d="M 782 1069 H 795" stroke="#8b4a05" stroke-width="1.5"/>
+<circle cx="782" cy="1069" r="4" stroke="#8b4a05" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="794" y="1050" width="267" height="40" rx="6" fill="#ffffff" stroke="#8b4a05" stroke-opacity=".3"/>
+<text x="805" y="1067" fill="#8b4a05" font-size="15" font-weight="700">KernelBook</text>
+<text x="805" y="1083" fill="#394d65" font-size="12" font-weight="400">2025-05  ·  Structured corpus</text>
+</a>
+<a xlink:href="https://huggingface.co/datasets/ScalingIntelligence/kernelbench-samples">
+<title>KernelBench Samples — KernelBench samples and traces.</title>
+<path d="M 782 1115 H 795" stroke="#8b4a05" stroke-width="1.5"/>
+<circle cx="782" cy="1115" r="4" stroke="#8b4a05" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="794" y="1096" width="267" height="40" rx="6" fill="#ffffff" stroke="#8b4a05" stroke-opacity=".3"/>
+<text x="805" y="1113" fill="#8b4a05" font-size="15" font-weight="700">KernelBench Samples</text>
+<text x="805" y="1129" fill="#394d65" font-size="12" font-weight="400">2025-02  ·  Structured corpus</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2509.14279">
+<title>robust-kbench — Robustness-oriented evaluation.</title>
+<path d="M 1094 977 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="977" r="4" stroke="#613599" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="1106" y="958" width="267" height="40" rx="6" fill="#ffffff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="975" fill="#613599" font-size="15" font-weight="700">robust-kbench</text>
+<text x="1117" y="991" fill="#394d65" font-size="12" font-weight="400">2025-09  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2502.14752">
+<title>TritonBench — Triton operator generation evaluation.</title>
+<path d="M 1094 1023 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="1023" r="4" stroke="#613599" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="1106" y="1004" width="267" height="40" rx="6" fill="#ffffff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="1021" fill="#613599" font-size="15" font-weight="700">TritonBench</text>
+<text x="1117" y="1037" fill="#394d65" font-size="12" font-weight="400">2025-02  ·  Evaluation</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2502.10517">
+<title>KernelBench — PyTorch-to-GPU operator benchmarks.</title>
+<path d="M 1094 1069 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="1069" r="4" stroke="#613599" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="1106" y="1050" width="267" height="40" rx="6" fill="#ffffff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="1067" fill="#613599" font-size="15" font-weight="700">KernelBench</text>
+<text x="1117" y="1083" fill="#394d65" font-size="12" font-weight="400">2025-02  ·  Evaluation</text>
+</a>
+<path d="M 25 1244 H 1360" stroke="#d5dfeb" stroke-dasharray="5 6"/>
+<text x="26" y="1267" fill="#283e56" font-size="16" font-weight="700">EARLIER</text>
+<text x="26" y="1287" fill="#435a73" font-size="13" font-weight="400">≤ 2024</text>
+<a xlink:href="https://github.com/FlagOpen/FlagGems">
+<title>FlagGems — Source corpus: Triton operator library.</title>
+<path d="M 782 1270 H 795" stroke="#8b4a05" stroke-width="1.5"/>
+<circle cx="782" cy="1270" r="4" stroke="#8b4a05" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="794" y="1251" width="267" height="40" rx="6" fill="#ffffff" stroke="#8b4a05" stroke-opacity=".3"/>
+<text x="805" y="1268" fill="#8b4a05" font-size="15" font-weight="700">FlagGems</text>
+<text x="805" y="1284" fill="#394d65" font-size="12" font-weight="400">2024-04  ·  Kernel library</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2205.14135">
+<title>FlashAttention — Source corpus: exact, IO-aware attention.</title>
+<path d="M 782 1316 H 795" stroke="#8b4a05" stroke-width="1.5"/>
+<circle cx="782" cy="1316" r="4" stroke="#8b4a05" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="794" y="1297" width="267" height="40" rx="6" fill="#ffffff" stroke="#8b4a05" stroke-opacity=".3"/>
+<text x="805" y="1314" fill="#8b4a05" font-size="15" font-weight="700">FlashAttention</text>
+<text x="805" y="1330" fill="#394d65" font-size="12" font-weight="400">2022-05  ·  Kernel library</text>
+</a>
+<a xlink:href="https://arxiv.org/abs/2401.12554">
+<title>ParEval — Parallel-code generation benchmark.</title>
+<path d="M 1094 1270 H 1107" stroke="#613599" stroke-width="1.5"/>
+<circle cx="1094" cy="1270" r="4" stroke="#613599" stroke-width="1.5" fill="#f6f8fc"/>
+<rect x="1106" y="1251" width="267" height="40" rx="6" fill="#ffffff" stroke="#613599" stroke-opacity=".3"/>
+<text x="1117" y="1268" fill="#613599" font-size="15" font-weight="700">ParEval</text>
+<text x="1117" y="1284" fill="#394d65" font-size="12" font-weight="400">2024-01  ·  Evaluation</text>
+</a>
+<path d="M 25 1353 H 1360" stroke="#d5dfeb"/>
+<text x="26" y="1376" fill="#243951" font-size="13" font-weight="700">FILLED  /  ADDED OR REVISED FOR THIS FORK</text>
+<text x="26" y="1397" fill="#172539" font-size="13" font-weight="400">Month = first public source unless a revision is marked. Bands are categorical, not to scale.</text>
+<text x="1033" y="1397" fill="#172539" font-size="13" font-weight="400">Source taxonomy: Yu et al. (arXiv:2601.15727)</text>
+</g>
+</svg>

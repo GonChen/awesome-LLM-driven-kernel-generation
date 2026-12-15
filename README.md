@@ -5,9 +5,21 @@
 
 <h2 align="center">🔥 <a href="https://arxiv.org/abs/2601.15727">Paper</a> 🔥</h2>
 
-![Framework](./img/1_img.png)
+![Selected milestones in LLM-driven kernel generation across four research tracks](./img/kernel-landscape.svg)
 
 </center>
+
+**December 2026 literature update (2026-12-15).** This fork keeps the survey's four
+tracks and adds selected work across CUDA, ROCm, Ascend, TPU and Trainium. The
+timeline shows representative historical milestones plus the additions below.
+Training contributions and reusable corpora from the same paper may appear in
+both tracks; they are not separate papers. The Benchmarks track also includes
+verification studies, which are identified separately from task suites.
+Reported speedups are not comparable across different workloads, shapes,
+devices, baselines, or correctness thresholds.
+
+[Original survey figure](./img/1_img.png) · [Timeline data and sources](./data/kernel-landscape.tsv)
+· [How to regenerate](./LANDSCAPE.md)
 
 The integration of Large Language Models (LLMs) and agentic systems marks a pivotal shift in high-performance computing, transforming kernel engineering from a labor-intensive, expert-dependent process into a scalable, automated workflow. To provide a systematic perspective on this rapidly evolving field, we summarize the related literature below. Note that the works are organized according to the taxonomy proposed in the survey. We categorized these researches into four main streams:
 
@@ -33,6 +45,11 @@ Applying LLMs to kernel synthesis presents universal challenges in correctness a
 
 ## SFT
 
+<!-- BEGIN additions:sft -->
+- **2026-11** — [KernelMosaic SFT](https://arxiv.org/abs/2611.14604). Fine-tunes a small model on verified CUDA solutions and optimization traces; compare benchmark levels separately.
+- **2026-09** — [AMDKernelVault training](https://arxiv.org/abs/2609.12471). Specializes Qwen3-8B with SFT and execution-aware RL on AMD HIP/Triton examples.
+<!-- END additions:sft -->
+
 \[06/2025] KernelLLM: Making Kernel Development More Accessible [\[link\]](https://huggingface.co/facebook/KernelLLM)
 
 \[10/2025] ConCuR: Conciseness Makes State-of-the-Art Kernel Generation [\[paper\]](https://arxiv.org/abs/2510.07356)
@@ -44,6 +61,11 @@ Applying LLMs to kernel synthesis presents universal challenges in correctness a
 \[06/2026] From Tokens to Regions: CUDA-Sensitive Instruction Tuning for GPU Kernel Generation [\[paper\]](https://arxiv.org/abs/2606.16231)
 
 ## RL
+
+<!-- BEGIN additions:rl -->
+- **2026-11** — [DRTriton v3](https://arxiv.org/abs/2603.21465v3). Large-scale synthetic training data with correctness and timing rewards. First posted in March; the chart marks the November revision.
+- **2026-10** — [Ascend Triton RL](https://arxiv.org/abs/2610.23950). Compaction-aware segment-level RL for long tool trajectories on Ascend.
+<!-- END additions:rl -->
 
 \[07/2025] AutoTriton: Automatic Triton Programming with Reinforcement Learning in LLMs [\[paper\]](https://arxiv.org/abs/2507.05687) | [\[code\]](https://github.com/AI9Stars/AutoTriton) ![GitHub stars](https://img.shields.io/github/stars/AI9Stars/AutoTriton?style=social&cacheSeconds=86400)
 
@@ -82,6 +104,11 @@ Applying LLMs to kernel synthesis presents universal challenges in correctness a
 While foundational LLMs are often limited to static, one-pass inference, agentic systems introduce an autonomous, closed-loop paradigm characterized by iterative planning, tool use, and feedback-driven refinement. This shift enables scalable, long-horizon optimization beyond the reach of manual or single-pass methods. To systematically evaluate this landscape, we categorize agent-driven advancements into four structural dimensions: learning mechanisms, external memory management, hardware profiling integration, and multi-agent orchestration.
 
 ## **Learning Mechanisms**
+
+<!-- BEGIN additions:learning-mechanisms -->
+- **2026-11** — [VibeSys megakernels](https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/). Builds correct megakernels before phase-guided optimization on B300, MI350X, and Trainium2; some task/platform pairs regress.
+- **2026-09** — [KernelZero](https://arxiv.org/abs/2609.33074). Co-evolves task proposal and kernel coding to generate training examples matched to current capabilities.
+<!-- END additions:learning-mechanisms -->
 
 \[02/2025] Automating GPU Kernel Generation with Deepseek-r1 and Inference Time Scaling [\[blog\]](https://developer.nvidia.com/blog/automating-gpu-kernel-generation-with-deepseek-r1-and-inference-time-scaling/)
 
@@ -138,6 +165,10 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 
 ## **External Memory / Experience / Skill Management**
 
+<!-- BEGIN additions:external-memory-experience-skill-management -->
+- **2026-11** — [CompoundingKernel](https://arxiv.org/abs/2611.19230). Reuses prior search experience across problems; SOL-ExecBench ranks are a dated snapshot, not a current ranking.
+<!-- END additions:external-memory-experience-skill-management -->
+
 \[02/2025] The AI CUDA Engineer: Agentic CUDA Kernel Discovery, Optimization and Composition [\[link\]](https://medium.com/@nimritakoul01/the-ai-cuda-engineer-99616536cd50)
 
 \[10/2025] From Large to Small: Transferring CUDA Optimization Expertise via Reasoning Graph [\[paper\] ](https://arxiv.org/pdf/2510.19873)
@@ -148,7 +179,7 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 
 \[03/2026] Towards Cold-Start Drafting and Continual Refining: A Value-Driven Memory Approach with Application to NPU Kernel Synthesis [\[paper\]](https://arxiv.org/abs/2603.10846) | [\[project\]](https://evokernel.zhuo.li/)
 
-\[03/2026] KernelSkill: A Multi-Agent Framework for GPU Kernel Optimization [\[paper\]](https://arxiv.org/html/2603.10085v1) | [\[code\]](https://github.com/0satan0/KernelMem/) ![GitHub stars](https://img.shields.io/github/stars/0satan0/KernelMem?style=social&cacheSeconds=86400)
+\[03/2026; revised 12/2026] KernelClaw: A Multi-Agent Framework for GPU Kernel Optimization with Dual-Memory Mechanisms (earlier version: KernelSkill) [\[v3\]](https://arxiv.org/abs/2603.10085v3) | [\[code\]](https://github.com/0satan0/KernelMem/) ![GitHub stars](https://img.shields.io/github/stars/0satan0/KernelMem?style=social&cacheSeconds=86400)
 
 \[04/2026] ARGUS: Agentic GPU Optimization Guided by Data-Flow Invariants [\[paper\]](https://arxiv.org/pdf/2604.18616)
 
@@ -158,6 +189,12 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 
 
 ## **Hardware Profiling Integration**
+
+<!-- BEGIN additions:hardware-profiling-integration -->
+- **2026-12** — [QiMeng-KernelAgent](https://arxiv.org/abs/2612.18369). Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.
+- **2026-11** — [Warpline](https://arxiv.org/abs/2611.04331). Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.
+- **2026-09** — [KernelOPT](https://arxiv.org/abs/2609.30059). Targets compiler-generated Triton subkernels and checks dispatch-level and model-level gains; v3 in November.
+<!-- END additions:hardware-profiling-integration -->
 
 \[03/2025] **IntelliKit**: LLM-ready profiling and analysis toolkit for AMD GPUs [\[code\]](https://github.com/AMDResearch/intellikit) ![GitHub stars](https://img.shields.io/github/stars/AMDResearch/intellikit?style=social&cacheSeconds=86400)
 
@@ -190,6 +227,11 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 
 ## **Multi-Agent Orchestration**
 
+<!-- BEGIN additions:multi-agent-orchestration -->
+- **2026-09** — [MaxKernel](https://arxiv.org/abs/2609.04523). Google's TPU agent uses Pallas and compiler/hardware feedback; not a CUDA speed comparison.
+- **2026-08** — [KernelArc](https://arxiv.org/abs/2608.17071). Parallel strategy agents share conclusions and use a deterministic benchmark guard.
+<!-- END additions:multi-agent-orchestration -->
+
 \[06/2025] AKG: Ai-powered automatic kernel generator [\[paper\]](https://arxiv.org/abs/2512.23424) | [\[code\] ](https://github.com/mindspore-ai/akg/tree/master/akg_agents) ![GitHub stars](https://img.shields.io/github/stars/mindspore-ai/akg?style=social&cacheSeconds=86400) 
 
 \[07/2025] Geak: Introducing Triton Kernel AI Agent & Evaluation Benchmarks [\[blog\]](https://rocm.blogs.amd.com/software-tools-optimization/triton-kernel-ai/README.html) | \[[paper\] ](https://arxiv.org/pdf/2507.23194)| [\[code\]](https://github.com/AMD-AGI/GEAK-agent) ![GitHub stars](https://img.shields.io/github/stars/AMD-AGI/GEAK-agent?style=social&cacheSeconds=86400) 
@@ -215,6 +257,11 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 High-quality data in this domain is defined not merely by volume, but by its ability to bridge the semantic gap between high-level algorithms and low-level hardware optimizations. In this section, we survey the data landscape and organize resources. The dates listed in the table correspond to the initial release of each github repository. It is important to note that these libraries are under active development, with continuous updates and optimizations following their inception.
 
 ## Structured Datasets 
+
+<!-- BEGIN additions:structured-datasets -->
+- **2026-11** — [KernelMosaic corpus](https://arxiv.org/abs/2611.14604). CUDA tasks paired with verified solutions and step-by-step generation, repair, and optimization traces.
+- **2026-09** — [AMDKernelVault corpus](https://aclanthology.org/2026.findings-emnlp.1493/). ROCm-validated HIP and Triton implementations for AMD CDNA; separate from the paper's training contribution.
+<!-- END additions:structured-datasets -->
 
 \[02/2024] **The Stack v2** (HPC Subset) [\[paper\]](https://arxiv.org/abs/2402.19173) | [\[dataset\]](https://huggingface.co/datasets/bigcode/the-stack-v2)
 
@@ -323,6 +370,18 @@ High-quality data in this domain is defined not merely by volume, but by its abi
 
 
 # Benchmarks
+
+<!-- BEGIN additions:benchmarks -->
+- **2026-12** — [KACoBench](https://arxiv.org/abs/2612.05286). Allows changing both algorithm and kernel; tests quality as well as inference performance.
+- **2026-12** — [Correct but Unsafe](https://arxiv.org/abs/2612.06798). Defensive evaluation study: distinguishes numerical test success from memory and thread safety.
+- **2026-12** — [Beyond Speedups](https://arxiv.org/abs/2612.15895). Evaluation perspective: separate baseline strength, semantic correctness and coverage across shapes.
+- **2026-11** — [Omokage](https://arxiv.org/abs/2611.39217). Studies agent optimization trajectories on serial-C-to-CUDA HPC porting tasks; v2 in December.
+- **2026-11** — [LARK](https://arxiv.org/abs/2611.02028). Verification method rather than a task corpus: checks functional and memory equivalence against references under exact arithmetic.
+- **2026-08** — [RealisticTritonBench](https://arxiv.org/abs/2608.12004). Tests kernels mined from deployed AI frameworks rather than toy operators alone.
+- **2026-07** — [KernelGenBench](https://arxiv.org/abs/2607.27231). Common Triton evaluation across operator sources and multiple accelerator families; v3 in September.
+- **2026-07** — [Atrex-Bench](https://arxiv.org/abs/2607.14541). Uses real production inference traces rather than uniformly sampling tensor shapes.
+- **2026-05** — [JAXBench](https://arxiv.org/abs/2607.20466). Autonomous TPU kernel optimization benchmark with JAX/Pallas workloads. Month follows the arXiv v1 date.
+<!-- END additions:benchmarks -->
 This section surveys the landscape of kernel generation benchmarking, providing a structured analysis of key evaluation frameworks.
 
 \[01/2024] Can Large Language Models Write Parallel Code? [\[paper\]](https://arxiv.org/abs/2401.12554) | [\[code\]](https://github.com/parallelcodefoundry/ParEval) ![GitHub stars](https://img.shields.io/github/stars/parallelcodefoundry/ParEval?style=social&cacheSeconds=86400)
