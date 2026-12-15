@@ -1,10 +1,12 @@
-# Maintaining the kernel landscape
+# Maintaining the kernel and systems landscapes
 
-The overview is an original redraw of the four-track taxonomy in
+The kernel map is an original redraw of the four-track taxonomy in
 [Yu et al., Towards Automated Kernel Generation in the Era of LLMs](https://arxiv.org/abs/2601.15727).
 The scaffold, citations, and original illustration from the upstream project
 remain in the fork. The new SVG does not reuse the original figure artwork.
-Its organization marks come from separately attributed sources.
+Its organization marks come from separately attributed sources. A second SVG
+extends the catalog to model-level compilation and end-to-end AI infrastructure.
+These tracks belong to the fork, not to the paper’s original taxonomy.
 
 ## Edit and regenerate
 
@@ -12,7 +14,7 @@ Its organization marks come from separately attributed sources.
    primary paper or project URL, a short chart label, and a one-sentence
    evidence note. Record the first public month according to that source,
    unless the label and note explicitly identify a later revision.
-2. Use a track from the original survey and a matching README section.
+2. Choose a track based on what the method optimizes, plus a matching README section.
    'historical' rows only appear in the figure; 'added' rows populate the
    chart and the generated block at the start of the matching README
    section. A 'revision' is an update to an existing entry: edit that
@@ -31,14 +33,42 @@ Its organization marks come from separately attributed sources.
    ~~~sh
    python3 scripts/render_landscape.py
    python3 scripts/render_landscape.py --check
+   python3 -m unittest discover -s tests
    ~~~
 
-Commit the TSVs, any new icons, README and generated SVG together. The chart uses
-four aligned swimlanes and categorical time bands. This keeps crowded
-months legible without implying that placement within a band conveys
-an exact interval. SVG is versionable and scales in the GitHub README.
-Open it as a standalone SVG for source links, or use the README and TSV
-links when GitHub displays it as an image.
+Commit the TSVs, any new icons, README and both generated SVGs together.
+The maps use categorical time bands, not a time-proportional scale. They are
+split to keep cards legible in the GitHub README. Open the SVG directly for
+card links, or use the README and TSV sources.
+
+## Collection rules
+
+- **Kernel scope:** synthesis and optimization of individual operators,
+  search/verification harnesses, reusable source and benchmarks. Running an
+  optimized operator inside a model does not make the contribution model-level.
+- **Model scope:** the optimized artifact is an execution graph, a fusion or
+  scheduling region, a full forward pass, or a decode step spanning operators.
+- **End-to-end AI Infra:** the optimized artifact is a training job, a serving
+  deployment or an engine/configuration measured across a real workload.
+  Include cross-layer profiling, verified integration tools, and evaluation
+  suites specifically for infrastructure. Exclude generic coding agents,
+  ordinary frameworks, hardware announcements, and agent-serving stacks
+  unless the work addresses automatic performance optimization or evaluates it.
+- **Evidence:** link a paper, official report, code, or public implementation.
+  Say what was measured: kernel shapes/hardware and correctness; model
+  quality/precision and batch or sequence length; or full-system workload,
+  concurrency, latency/throughput, cost or time-to-quality. Separate reported
+  deployment from offline evaluation. If a work has no agent (for example a
+  compiler comparator) or is an evaluation suite rather than an optimizer,
+  label it. Avoid cherry-picked numbers or incomparable baseline rankings.
+- **Deduplication:** choose the primary scope, and cross-link secondary uses.
+  Benchmark and optimizer, or corpus and training, may share a source when
+  both distinct artifacts matter. Multiple contributions are not multiple
+  unique papers. Distinguish same-name projects by author/organization.
+- **Dates:** use a verifiable first public version or a clearly named
+  milestone; trust the primary source's dated version rather than inferring
+  the month from an arXiv identifier. For dated tool releases, link the
+  specific docs, report or release notes.
 
 ## Organization marks
 

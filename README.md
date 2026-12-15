@@ -1,37 +1,57 @@
 <center>
 
 
-<h1 align="center"> :cherries:  Awesome LLM-Driven Kernel Generation  </h1>
+<h1 align="center"> Awesome LLM-Driven Kernel Generation & AI Infrastructure Optimization  </h1>
 
-<h2 align="center">🔥 <a href="https://arxiv.org/abs/2601.15727">Paper</a> 🔥</h2>
-
-![Selected milestones in LLM-driven kernel generation across four research tracks](./img/kernel-landscape.svg)
+<h2 align="center">🔥 <a href="https://arxiv.org/abs/2601.15727">Original kernel survey</a> 🔥</h2>
 
 </center>
 
-**December 2026 literature update (2026-12-15).** This fork keeps the survey's four
-tracks and adds selected work across CUDA, ROCm, Ascend, TPU and Trainium. The
-timeline shows representative historical milestones plus the additions below.
-Training contributions and reusable corpora from the same paper may appear in
-both tracks; they are not separate papers. The Benchmarks track also includes
-verification studies, which are identified separately from task suites.
-Reported speedups are not comparable across different workloads, shapes,
-devices, baselines, or correctness thresholds.
+This catalog follows **LLMs and agents optimizing the computing stack**: from
+one kernel, to a model graph or decode step, to a complete training or serving
+deployment. The original survey's four kernel tracks remain intact. The two
+systems tracks are an extension by this fork, not categories claimed by the
+original paper.
 
-[Original survey figure](./img/1_img.png) · [Timeline and affiliation sources](./data/kernel-landscape.tsv) · [Organization mark sources](./data/organizations.tsv)
-· [How to regenerate](./LANDSCAPE.md)
+| Optimization scope | What changes | What to look for in the evidence |
+| --- | --- | --- |
+| [Kernel](#agent4kernel) | Implementation, tiling, layouts or dispatch for one operator | Correctness and numerical tolerance, shape coverage, device, strong baselines |
+| [Model](#model-optimization) | Fusion, execution graphs, or a complete forward/decode step | Model-level timing and quality, batch/context, hardware, identical workload |
+| [End-to-end AI Infra](#end-to-end-ai-infra) | Serving or training stack: runtime, scheduling, KV/cache, parallelism, communication or code | Throughput at a matched latency/quality target, p95 latency, GPU/time budget and production constraints |
 
-The integration of Large Language Models (LLMs) and agentic systems marks a pivotal shift in high-performance computing, transforming kernel engineering from a labor-intensive, expert-dependent process into a scalable, automated workflow. To provide a systematic perspective on this rapidly evolving field, we summarize the related literature below. Note that the works are organized according to the taxonomy proposed in the survey. We categorized these researches into four main streams:
+A fast operator is not proof of a faster model or service. Training results
+should be reported as **time to the same quality target**, not just steps/s.
+Benchmarks, tools, non-agent compiler comparators, and reported production
+rollouts are identified separately from agent optimizers. See the
+[collection rules](./LANDSCAPE.md#collection-rules) for what belongs here.
 
+[Original survey figure](./img/1_img.png) · [Timeline and affiliation sources](./data/kernel-landscape.tsv)
+· [Logo sources](./data/organizations.tsv) · [How to regenerate](./LANDSCAPE.md)
 
-# 📌 Table of Content (ToC)
+## Landscape maps
 
-- [LLM4Kernel](#LLM4Kernel)
-- [Agent4Kernel](#Agent4Kernel)
-- [Datasets](#Datasets)
-- [Benchmarks](#Benchmarks)
+<details open>
+<summary>01 · Kernel generation and optimization</summary>
 
+![Selected kernel milestones across four original survey tracks](./img/kernel-landscape.svg)
 
+</details>
+
+<details open>
+<summary>02 · Model-level optimization and end-to-end AI infrastructure</summary>
+
+![Selected milestones for model graphs, serving, training, and system benchmarks](./img/systems-landscape.svg)
+
+</details>
+
+## Contents
+
+- [LLM4Kernel](#llm4kernel)
+- [Agent4Kernel](#agent4kernel)
+- [Datasets](#datasets)
+- [Kernel benchmarks](#benchmarks)
+- [Model Optimization](#model-optimization)
+- [End-to-End AI Infra](#end-to-end-ai-infra)
 
 # LLM4Kernel
 
@@ -106,8 +126,10 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 ## **Learning Mechanisms**
 
 <!-- BEGIN additions:learning-mechanisms -->
-- **2026-11** — [VibeSys megakernels](https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/). Builds correct megakernels before phase-guided optimization on B300, MI350X, and Trainium2; some task/platform pairs regress.
+- **2026-10** — [JustGoal](https://arxiv.org/abs/2610.36434). Goal-only baseline that builds its own loop; its matched-model comparisons test whether a specialized harness actually adds value.
 - **2026-09** — [KernelZero](https://arxiv.org/abs/2609.33074). Co-evolves task proposal and kernel coding to generate training examples matched to current capabilities.
+- **2026-06** — [SpecGen](https://arxiv.org/abs/2606.17518). Overlaps speculative candidate generation with validation and profiling to improve optimization-search efficiency; compare search budgets, not just final kernel latency.
+- **2026-06** — [Kernel Forge (Michigan)](https://arxiv.org/abs/2607.24762). Uses Monte Carlo tree search to tune individual CUDA operators and reintegrate them into PyTorch models. Its reported headline gains are per operator on GB10, not serving gains.
 <!-- END additions:learning-mechanisms -->
 
 \[02/2025] Automating GPU Kernel Generation with Deepseek-r1 and Inference Time Scaling [\[blog\]](https://developer.nvidia.com/blog/automating-gpu-kernel-generation-with-deepseek-r1-and-inference-time-scaling/)
@@ -133,8 +155,6 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 \[12/2025] GPU Kernel Optimization Beyond Full Builds: An LLM Framework with Minimal Executable Programs [\[paper\]](https://arxiv.org/abs/2512.22147)
 
 \[12/2025] Agentic Operator Generation for ML ASICs [\[paper\]](https://arxiv.org/pdf/2512.10977)
-
-\[01/2026] DiffBench Meets DiffAgent: End-to-End LLM-Driven Diffusion Acceleration Code Generation [\[paper\]](https://arxiv.org/abs/2601.03178)
 
 \[01/2026] MaxCode: A Max-Reward Reinforcement Learning Framework for Automated Code Optimization [\[paper\]](https://arxiv.org/abs/2601.05475)
 
@@ -166,6 +186,7 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 ## **External Memory / Experience / Skill Management**
 
 <!-- BEGIN additions:external-memory-experience-skill-management -->
+- **2026-11** — [ForgeKernel (OpenBMB)](https://arxiv.org/abs/2611.04998). Promotes a correctness- and speed-validated kernel to the next reference, accumulating architectural knowledge across runs; evaluated on NVIDIA and Ascend.
 - **2026-11** — [CompoundingKernel](https://arxiv.org/abs/2611.19230). Reuses prior search experience across problems; SOL-ExecBench ranks are a dated snapshot, not a current ranking.
 <!-- END additions:external-memory-experience-skill-management -->
 
@@ -183,7 +204,7 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 
 \[04/2026] ARGUS: Agentic GPU Optimization Guided by Data-Flow Invariants [\[paper\]](https://arxiv.org/pdf/2604.18616)
 
-\[05/2026] Kernel Design Agents [\[code\]](https://github.com/mit-han-lab/kernel-design-agents) ![GitHub stars](https://img.shields.io/github/stars/mit-han-lab/kernel-design-agents?style=social&cacheSeconds=86400)
+\[05/2026] **KDA (Kernel Design Agents)** [code](https://github.com/NVlabs/kda) · [KDA² case study](https://nvlabs.github.io/kda/blog/2026-09-27-kda-for-kda/). KDA² uses the agent to optimize the Kimi Delta Attention operator; the two meanings of KDA are distinct.
 
 \[06/2026] daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization [\[paper\]](https://arxiv.org/abs/2606.16497)
 
@@ -194,6 +215,9 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 - **2026-12** — [QiMeng-KernelAgent](https://arxiv.org/abs/2612.18369). Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.
 - **2026-11** — [Warpline](https://arxiv.org/abs/2611.04331). Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.
 - **2026-09** — [KernelOPT](https://arxiv.org/abs/2609.30059). Targets compiler-generated Triton subkernels and checks dispatch-level and model-level gains; v3 in November.
+- **2026-09** — [KernelForge (AMD)](https://github.com/AMD-AGI/Hyperloom/blob/main/docs/kernelforge/what-is-kernelforge.md). Measurement-driven ROCm backend documented as part of Hyperloom; a configurable alternative to GEAK, not a second mandatory optimization pass.
+- **2026-07** — [Atrex-Kernel-Agent](https://github.com/alibaba/atrex-kernel-agent). Uses profiling, iterative search and a reusable optimization knowledge base. This is the optimizer contribution of the paper indexed separately under Atrex-Bench.
+- **2026-06** — [SOLAR](https://arxiv.org/abs/2606.26383). Derives and validates theoretical performance bounds for PyTorch and JAX using analytical modeling; a headroom tool, not a measured agent speedup.
 <!-- END additions:hardware-profiling-integration -->
 
 \[03/2025] **IntelliKit**: LLM-ready profiling and analysis toolkit for AMD GPUs [\[code\]](https://github.com/AMDResearch/intellikit) ![GitHub stars](https://img.shields.io/github/stars/AMDResearch/intellikit?style=social&cacheSeconds=86400)
@@ -228,6 +252,8 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 ## **Multi-Agent Orchestration**
 
 <!-- BEGIN additions:multi-agent-orchestration -->
+- **2026-10** — [Humanize (KDA companion)](https://arxiv.org/abs/2610.08900). General coding harness with a separate reviewer and deterministic completion gates; KDA is one application, not a second kernel agent result.
+- **2026-10** — [Evolving Agent Teams](https://arxiv.org/abs/2610.36848). Reorganizes the agent team and workflow after diagnosing local optima; MLA decode illustrates the distinction between changing code and changing the search team.
 - **2026-09** — [MaxKernel](https://arxiv.org/abs/2609.04523). Google's TPU agent uses Pallas and compiler/hardware feedback; not a CUDA speed comparison.
 - **2026-08** — [KernelArc](https://arxiv.org/abs/2608.17071). Parallel strategy agents share conclusions and use a deterministic benchmark guard.
 <!-- END additions:multi-agent-orchestration -->
@@ -242,7 +268,7 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 
 \[10/2025] CudaForge: An Agent Framework with Hardware Feedback for CUDA Kernel Optimization [\[paper\] ](https://arxiv.org/abs/2511.01884)| [\[code\]](https://github.com/OptimAI-Lab/CudaForge) ![GitHub stars](https://img.shields.io/github/stars/OptimAI-Lab/CudaForge?style=social&cacheSeconds=86400)
 
-\[11/2025] KForge: Program Synthesis for Diverse AI Hardware Accelerators [\[paper\]](https://arxiv.org/abs/2511.13274)
+\[11/2025] **KForge (Gimlet Labs)** [original paper](https://arxiv.org/abs/2511.13274) · [cross-platform follow-up, 06/2026](https://arxiv.org/abs/2606.02963). Distinct from Michigan Kernel Forge, AMD KernelForge and OpenBMB ForgeKernel.
 
 \[11/2025] KernelFalcon: Autonomous GPU Kernel Generation via Deep Agents [\[blog\]](https://pytorch.org/blog/kernelfalcon-autonomous-gpu-kernel-generation-via-deep-agents/)
 
@@ -252,6 +278,16 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 
 \[06/2026] EGG: An Expert-Guided Agent Framework for Kernel Generation [\[paper\]](https://arxiv.org/abs/2606.26758)
 
+
+## Compiler-Agent Co-Design
+
+<!-- BEGIN additions:compiler-agent-co-design -->
+- **2026-09** — [AI as a Compiler](https://arxiv.org/abs/2609.36800). Studies LLM lowering from individual Triton programs directly to PTX using a verification environment; not yet a general replacement for a production compiler.
+- **2026-08** — [CAKE](https://arxiv.org/abs/2608.12629). Exposes warp roles, movement and synchronization in a typed schedule IR with verification and diagnostics; distinguishes single-shape search from broader dispatch.
+<!-- END additions:compiler-agent-co-design -->
+
+These systems change the representation or verifier that a kernel agent uses
+to search, rather than optimizing an entire model execution graph.
 
 # Datasets
 High-quality data in this domain is defined not merely by volume, but by its ability to bridge the semantic gap between high-level algorithms and low-level hardware optimizations. In this section, we survey the data landscape and organize resources. The dates listed in the table correspond to the initial release of each github repository. It is important to note that these libraries are under active development, with continuous updates and optimizations following their inception.
@@ -379,7 +415,7 @@ High-quality data in this domain is defined not merely by volume, but by its abi
 - **2026-11** — [LARK](https://arxiv.org/abs/2611.02028). Verification method rather than a task corpus: checks functional and memory equivalence against references under exact arithmetic.
 - **2026-08** — [RealisticTritonBench](https://arxiv.org/abs/2608.12004). Tests kernels mined from deployed AI frameworks rather than toy operators alone.
 - **2026-07** — [KernelGenBench](https://arxiv.org/abs/2607.27231). Common Triton evaluation across operator sources and multiple accelerator families; v3 in September.
-- **2026-07** — [Atrex-Bench](https://arxiv.org/abs/2607.14541). Uses real production inference traces rather than uniformly sampling tensor shapes.
+- **2026-07** — [Atrex-Bench](https://arxiv.org/abs/2607.14541). Uses real production inference traces rather than uniformly sampling tensor shapes. The companion profile-driven agent is indexed separately under Agent4Kernel.
 - **2026-05** — [JAXBench](https://arxiv.org/abs/2607.20466). Autonomous TPU kernel optimization benchmark with JAX/Pallas workloads. Month follows the arXiv v1 date.
 <!-- END additions:benchmarks -->
 This section surveys the landscape of kernel generation benchmarking, providing a structured analysis of key evaluation frameworks.
@@ -429,6 +465,90 @@ This section surveys the landscape of kernel generation benchmarking, providing 
 
 
 ***
+
+# Model Optimization
+
+The target is a **model graph, cross-operator region, forward pass or decode
+step**. This includes agent-generated megakernels and graph-level execution
+search. A serving engine that also changes request scheduling, makes
+deployment-level decisions or replaces the runtime belongs in AI Infra.
+
+## Graph Compilation and Fusion
+
+<!-- BEGIN additions:graph-compilation-and-fusion -->
+- **2026-11** — [VibeSys megakernels](https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/). Builds a correct model-level megakernel before phase-guided optimization on B300, MI350X and Trainium2. Reports regressions on some platform/workload pairs.
+- **2026-11** — [Together Compiler](https://www.together.ai/blog/road-to-together-compiler). Engineering report on agent-driven model execution optimization; compares megakernels with CUDA Graph and PDL alternatives rather than treating wider fusion as a goal.
+- **2026-09** — [ForgeMegakernel](https://arxiv.org/abs/2609.12379). Compiles decode as model-specific megakernels using milestone knowledge and independent intermediate-state checks; includes SGLang integration tests.
+- **2026-06** — [AutoMegaKernel](https://arxiv.org/abs/2606.09682). Generates a single CUDA megakernel with static checks and self-tuning; model decode evaluation is batch-1, not service throughput at load.
+- **2026-06** — [AgentCompile](https://arxiv.org/abs/2606.07665). Compiler contracts constrain LLM-generated decode kernels; the compiler checks candidates and can fall back. The paper also evaluates integration into a CUDA serving runtime.
+<!-- END additions:graph-compilation-and-fusion -->
+
+See also [compiler–agent co-design at kernel scope](#compiler-agent-co-design).
+
+## Model Strategies
+
+\[01/2026] **DiffAgent / DiffBench** [paper](https://arxiv.org/abs/2601.03178).
+DiffAgent searches and combines model-level diffusion acceleration methods;
+DiffBench evaluates both acceleration and output-quality constraints. The
+paper was already indexed in the kernel list; it is now placed at model scope.
+
+# End-to-End AI Infra
+
+The target is an **entire training job, serving engine or deployed
+configuration**, not a faster isolated microbenchmark. The collection is
+about automating the optimization of AI infrastructure, not infrastructure
+that merely runs AI agents. For further discovery, see
+[Awesome LLM4Infra](https://github.com/TongmingLAIC/awesome-llm4infra);
+this catalog retains its own inclusion and evidence rules.
+
+## Serving Systems
+
+<!-- BEGIN additions:serving-systems -->
+- **2026-12** — [μSmith](https://arxiv.org/abs/2612.02898). Agents assemble per-model, hardware- and workload-specialized engines and optimize fusion and overlap. Published comparisons include throughput at matched per-user speed; not all baselines are same-run measurements.
+- **2026-12** — [TimelyRT](https://arxiv.org/abs/2612.14413). Non-agent compiler comparator: explicit logical time lets a compiler co-generate host scheduling and fused kernels, including buffer lifetimes and stream events.
+- **2026-11** — [A2Optimizer](https://arxiv.org/abs/2611.36831). Uses a CPU-based serving simulator to screen most code and configuration candidates; GPUs remain necessary for validation of the resulting candidates.
+- **2026-10** — [SEIS](https://arxiv.org/abs/2610.04646). Reuses code and experience across sessions while changing mini-sglang end to end. The reported result is for Qwen3-0.6B on H100 under a single-request workload.
+- **2026-07** — [Hyperloom](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom/README.html). Profiles and improves AMD serving configuration, framework code and kernels. Remeasures accepted candidates end to end; its later Forge backend is indexed separately.
+<!-- END additions:serving-systems -->
+
+Report model, hardware, precision, input/output lengths, concurrency and
+whether the comparison matches latency or per-user token rate. Compiler-only
+entries are explicit comparators, not claims of autonomous agent search.
+
+## Training Systems
+
+<!-- BEGIN additions:training-systems -->
+- **2026-11** — [A-Train](https://arxiv.org/abs/2611.35680). Co-designs training recipes and implementations against a fixed quality target, using hidden validation traces and multiple evaluator fidelities.
+- **2026-10** — [LinkedIn training agent stack](https://arxiv.org/abs/2611.00384). Separates PyTorch pipeline generation and migration (AutoTorch) from performance and quality experimentation (AutoResearch); reports real workflow completion with engineer review.
+- **2025-11** — [ASAP](https://arxiv.org/abs/2511.03844). Combines profiling, roofline analysis and agents to propose sharding changes for distributed LLM training. Separates agent recommendations from additional human tuning.
+<!-- END additions:training-systems -->
+
+Separate operator speed, step time and **wall-clock time to target quality**.
+Record the scale of the model and cluster, the search budget and whether
+the recipe and systems implementation both changed.
+
+## Production Feedback
+
+<!-- BEGIN additions:production-feedback -->
+- **2026-09** — [Herschel](https://arxiv.org/abs/2609.40247). Turns on production tracing on demand, reconstructs cross-process dependencies and uses agents to implement and test fixes with expert review before deployment.
+- **2026-08** — [TraceLens Agent](https://rocm.docs.amd.com/projects/tracelens/en/docs-1.0.0/how-to/agent.html). Turns framework and GPU traces into structured attribution, operator rooflines, communication diagnostics and recommendations. The analysis agent does not itself ship optimized code.
+- **2026-06** — [Arbor](https://arxiv.org/abs/2606.12563). Compares search policies over a reversible tree of system changes with common tools and end-to-end validation; covers both serving and training.
+<!-- END additions:production-feedback -->
+
+This section covers profiling, attribution and verified integration or
+release workflows. An offline improvement is not necessarily deployed.
+
+## Infrastructure Benchmarks
+
+<!-- BEGIN additions:infrastructure-benchmarks -->
+- **2026-10** — [InfraDev](https://arxiv.org/abs/2610.36589). Uses real PR-derived multi-file tasks in Megatron-LM, vLLM and verl, with hidden probes that reveal integration and resource regressions.
+- **2026-09** — [SWE-Serve](https://arxiv.org/abs/2609.26777). Evaluates repository-scale SGLang changes using hidden functional and regression tests, with end-to-end serving gates where applicable.
+- **2026-05** — [InferenceBench](https://arxiv.org/abs/2607.20468). One-H100, time-budgeted inference-server optimization across prefill, decode and concurrency objectives; includes a simple hyperparameter-search comparator.
+<!-- END additions:infrastructure-benchmarks -->
+
+Configuration search, repository-level implementation and multi-GPU
+training changes test different abilities. A benchmark is not itself an
+optimizer.
 
 # Contributing
 Given the rapid pace of research in LLM-driven kernel generation, we may have inadvertently overlooked some key papers. Contributions to this repository are highly encouraged! Please feel free to submit a pull request or open an issue to share additions or feedback.
