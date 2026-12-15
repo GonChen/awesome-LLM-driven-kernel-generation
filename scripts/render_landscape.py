@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render the curated landscape and synchronize generated README sections."""
 import argparse
+from base64 import b64encode
 import csv
 from pathlib import Path
 import re
@@ -35,7 +36,34 @@ SHORT = {
     "Benchmarks": "Evaluation",
 }
 
-def load_rows():
+def load_organizations():
+    with (ROOT / "data/organizations.tsv").open(encoding="utf-8", newline="") as f:
+        orgs = {}
+        for org in csv.DictReader(f, delimiter="\t"):
+            key, label, name, home, asset = (
+                org[k] for k in ("id", "label", "name", "homepage", "logo_source")
+            )
+            asset = "" if asset == "-" else asset
+            if (not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in orgs
+                or not label or len(label) > 21 or not name
+                or not re.fullmatch(r"https://[^\s<>]+", home)
+                or (asset and not re.fullmatch(r"https://[^\s<>]+", asset))):
+                raise ValueError(f"Invalid organization: {org}")
+            mark = ROOT / f"img/organization-marks/{key}.png"
+            if mark.is_file() != bool(asset):
+                raise ValueError(f"Logo/source mismatch for {key}")
+            org["mark"] = ""
+            if asset:
+                image = mark.read_bytes()
+                if (len(image) < 33 or len(image) > 24576
+                    or image[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
+                    or image[16:24] != b"\x00\x00\x00H\x00\x00\x00H"):
+                    raise ValueError(f"Expected 72×72 PNG (at most 24 KiB): {mark}")
+                org["mark"] = b64encode(image).decode("ascii")
+            orgs[key] = org
+    return orgs
+
+def load_rows(orgs):
     with (ROOT / "data/kernel-landscape.tsv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     seen = set()
@@ -43,6 +71,13 @@ def load_rows():
         track, section, date, name, url, note, status = (
             row[k] for k in ("track", "section", "date", "name", "url", "note", "status")
         )
+        ids = row["organizations"].split(";") if row["organizations"] else []
+        source = row["attribution_source"]
+        if (len(ids) != len(set(ids)) or len(ids) > 2 or any(k not in orgs for k in ids)
+            or bool(ids) != bool(source)
+            or (source and not re.fullmatch(r"https://[^\s<>]+", source))):
+            raise ValueError(f"Invalid organization attribution: {row}")
+        row["org_ids"] = ids
         if (
             not all((section, name, note))
             or track not in TRACKS
@@ -56,7 +91,7 @@ def load_rows():
         seen.add(name.casefold())
     return sorted(rows, key=lambda row: (row["date"], row["name"].casefold()), reverse=True)
 
-def figure(rows):
+def figure(rows, orgs):
     width, left, gap, col = 1380, 144, 16, 296
     bands = [
         ("2026", "DEC", lambda d: d == "2026-12"),
@@ -72,16 +107,27 @@ def figure(rows):
         for year, label, includes in bands
     ]
     assert sum(len(items) for _, _, group in groups for items in group.values()) == len(rows)
+    row_step = 65
     def band_height(group):
-        return 17 + max(map(len, group.values())) * 46
+        return 17 + max(map(len, group.values())) * row_step
     top = 193
-    total = top + sum(band_height(group) for _, _, group in groups) + 58
+    total = top + sum(band_height(group) for _, _, group in groups) + 72
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
         f'viewBox="0 0 {width} {total}" width="{width}" height="{total}" role="img" aria-labelledby="title desc">',
         '<title id="title">The LLM-driven kernel landscape</title>',
         '<desc id="desc">Four color-coded timelines group selected works by publication month, '
-        'with the newest work at the top. Text and sources are also in the repository README and TSV.</desc>',
+        'with the newest work at the top. Each card lists selected lead institutions or project maintainers; '
+        'names without marks use text. Text and sources are also in the repository README and TSV.</desc>',
+        '<defs>',
+    ]
+    used = {key for row in rows for key in row["org_ids"]}
+    for key in sorted(used):
+        if orgs[key]["mark"]:
+            out.append(f'<image id="mark-{key}" width="19" height="19" '
+                       f'xlink:href="data:image/png;base64,{orgs[key]["mark"]}"/>')
+    out += [
+        '</defs>',
         '<g font-family="DejaVu Sans, Arial, sans-serif">',
         f'<rect width="{width}" height="{total}" fill="#f6f8fc" rx="18"/>',
         '<rect width="1380" height="119" fill="#122239" rx="18"/>',
@@ -102,7 +148,7 @@ def figure(rows):
         out.append(f'<rect x="{x}" y="132" width="{col}" height="52" rx="8" fill="{color}"/>')
         write(x + 16, 154, track, 20, "#ffffff", True)
         write(x + 16, 174, subtitle, 13, "#ffffff")
-        out.append(f'<path d="M {x+14} 193 V {total-64}" stroke="{color}" stroke-width="3" opacity=".34"/>')
+        out.append(f'<path d="M {x+14} 193 V {total-78}" stroke="{color}" stroke-width="3" opacity=".34"/>')
     y = top
     for year, label, group in groups:
         out.append(f'<path d="M 25 {y} H 1360" stroke="#d5dfeb" stroke-dasharray="5 6"/>')
@@ -112,24 +158,39 @@ def figure(rows):
             x = left + i * (col + gap)
             color, tint, _ = TRACKS[track]
             for j, row in enumerate(items):
-                yy = y + 7 + 46 * j
+                yy = y + 7 + row_step * j
                 new = row["status"] != "historical"
                 out.append(f'<a xlink:href={quoteattr(row["url"])}>')
-                out.append(f'<title>{escape(row["name"] + " — " + row["note"])}</title>')
+                names = "; ".join(orgs[key]["name"] for key in row["org_ids"])
+                credit = f" | Selected organizations: {names}" if names else ""
+                out.append(f'<title>{escape(row["name"] + " — " + row["note"] + credit)}</title>')
                 out.append(f'<path d="M {x+14} {yy+19} H {x+27}" stroke="{color}" stroke-width="1.5"/>')
                 out.append(f'<circle cx="{x+14}" cy="{yy+19}" r="4" stroke="{color}" '
                            f'stroke-width="1.5" fill="{color if new else "#f6f8fc"}"/>')
-                out.append(f'<rect x="{x+26}" y="{yy}" width="{col-29}" height="40" rx="6" '
+                out.append(f'<rect x="{x+26}" y="{yy}" width="{col-29}" height="58" rx="6" '
                            f'fill="{tint if new else "#ffffff"}" stroke="{color}" stroke-opacity=".3"/>')
                 write(x + 37, yy + 17, row["name"], 15, color, True)
                 section = SHORT.get(row["section"], row["section"])
                 write(x + 37, yy + 33, f'{row["date"]}  ·  {section}', 12, "#394d65")
+                xx = x + 37
+                for key in row["org_ids"]:
+                    org = orgs[key]
+                    off = 0
+                    if org["mark"]:
+                        out.append(f'<rect x="{xx}" y="{yy+37}" width="20" height="20" rx="3" fill="#ffffff"/>')
+                        out.append(f'<use xlink:href="#mark-{key}" x="{xx+.5}" y="{yy+37.5}"/>')
+                        off = 24
+                    write(xx + off, yy + 51, org["label"], 11, "#394d65", True)
+                    xx += 128
+                if not row["org_ids"]:
+                    write(xx, yy + 51, "Institution not verified", 11.5, "#536478")
                 out.append('</a>')
         y += band_height(group)
     out.append(f'<path d="M 25 {y} H 1360" stroke="#d5dfeb"/>')
     write(26, y + 23, "FILLED  /  ADDED OR REVISED FOR THIS FORK", 13, "#243951", True)
     write(26, y + 44, "Month = first public source unless a revision is marked. Bands are categorical, not to scale.", 13)
-    write(1033, y + 44, "Source taxonomy: Yu et al. (arXiv:2601.15727)", 13)
+    write(26, y + 62, "Selected institutions or maintainers only. Names without icons have no verified mark.", 13)
+    write(1033, y + 62, "Source taxonomy: Yu et al. (arXiv:2601.15727)", 13)
     out += ['</g>', '</svg>']
     return "\n".join(out) + "\n"
 
@@ -155,10 +216,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if generated files are stale")
     args = parser.parse_args()
-    rows = load_rows()
+    orgs = load_organizations()
+    rows = load_rows(orgs)
     readme = ROOT / "README.md"
     outputs = {
-        ROOT / "img/kernel-landscape.svg": figure(rows),
+        ROOT / "img/kernel-landscape.svg": figure(rows, orgs),
         readme: update_readme(readme.read_text(encoding="utf-8"), rows),
     }
     stale = []

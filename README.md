@@ -18,7 +18,7 @@ verification studies, which are identified separately from task suites.
 Reported speedups are not comparable across different workloads, shapes,
 devices, baselines, or correctness thresholds.
 
-[Original survey figure](./img/1_img.png) · [Timeline data and sources](./data/kernel-landscape.tsv)
+[Original survey figure](./img/1_img.png) · [Timeline and affiliation sources](./data/kernel-landscape.tsv) · [Organization mark sources](./data/organizations.tsv)
 · [How to regenerate](./LANDSCAPE.md)
 
 The integration of Large Language Models (LLMs) and agentic systems marks a pivotal shift in high-performance computing, transforming kernel engineering from a labor-intensive, expert-dependent process into a scalable, automated workflow. To provide a systematic perspective on this rapidly evolving field, we summarize the related literature below. Note that the works are organized according to the taxonomy proposed in the survey. We categorized these researches into four main streams:
