@@ -30,6 +30,8 @@ rollouts are identified separately from agent optimizers. See the
 
 ## Landscape maps
 
+[**Browse the interactive Awesome KAgent landscape**](https://awesome-kagent.coolgpu.cn/): search six tracks, preview works, and open detail pages with references.
+
 <details open>
 <summary>01 · Kernel generation and optimization</summary>
 

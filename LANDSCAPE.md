@@ -84,3 +84,26 @@ or recoloring. The generator embeds the marks locally, once per organization;
 the SVG can be read and regenerated offline. Marks are used only for
 identification, belong to their respective owners, and imply no endorsement.
 They are not covered by the repository's software license.
+
+## Web landscape (GitHub Pages)
+
+The public [Awesome KAgent site](https://awesome-kagent.coolgpu.cn/) presents
+the same tracks, entries and organization marks as the SVGs. Search and
+filters are browser-local; every work is a plain HTML link with its own
+shareable page. Hover or focus on desktop for a quick summary; tap a card
+on phones for the full notes.
+
+When adding or renaming a timeline row, add or rename its matching row in
+[data/site-details.tsv](data/site-details.tsv). Write a work-specific
+contribution and a scope/measurement caveat, with an optional additional
+primary reference. The generator also carries over matching paper/code
+links from the README. Generate the site from the repository root:
+
+```sh
+python3 scripts/render_landscape.py
+python3 -m unittest discover -s tests
+```
+
+Commit the generated `docs/` site with its inputs. GitHub Pages publishes
+`main:/docs`. Keep `docs/CNAME` under version control after GitHub configures
+the custom domain. Preview using `python3 -m http.server --directory docs 8000`.

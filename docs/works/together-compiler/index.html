@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Together Compiler | Awesome KAgent</title>
+<meta name="description" content="Engineering report on agent-driven model execution optimization; compares megakernels with CUDA Graph and PDL alternatives rather than treating wider fusion as a goal.">
+<link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/together-compiler/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell top-inner">
+  <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
+  <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
+</div></header>
+
+<main class="shell detail model" id="main">
+<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-model">Model optimization</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>Graph Compilation and Fusion</div><h1>Together Compiler</h1>
+<p>Engineering report on agent-driven model execution optimization; compares megakernels with CUDA Graph and PDL alternatives rather than treating wider fusion as a goal.</p><span class="orgs"><span class="org"><img src="../../marks/together.png" width="22" height="22" alt="" loading="lazy">Together AI</span></span></header>
+<div class="detail-grid">
+<div>
+<section class="panel"><h2>What this work contributes</h2><p>Evaluates model execution strategies with an agent, comparing wide fusion with CUDA Graph and programmatic dependent launch options.</p></section>
+<section class="panel"><h2>How to read the evidence</h2><p>Check launch overhead versus resource pressure at matched batch and model shape; no one strategy is necessarily best.</p><p class="reading-rule">Compare the entire measured model region or step at the same precision, batch, context and quality. An individual operator gain does not establish end-to-end benefit.</p></section>
+<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://www.together.ai/blog/road-to-together-compiler">Primary reference</a><small>www.together.ai</small></li><li><a class="" href="https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference">Organization attribution</a><small>www.together.ai</small></li></ul></section>
+</div>
+<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
+<dt>Catalog date</dt><dd><time datetime="2026-11">2026-11</time></dd>
+<dt>Track</dt><dd>Model optimization</dd><dt>Focus</dt><dd>Graph Compilation and Fusion</dd>
+<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/together.png" width="22" height="22" alt="" loading="lazy">Together AI</span></span></dd>
+</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
+<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../vibesys-megakernels/">VibeSys megakernels</a></li><li><a class="" href="../forgemegakernel/">ForgeMegakernel</a></li><li><a class="" href="../automegakernel/">AutoMegaKernel</a></li><li><a class="" href="../agentcompile/">AgentCompile</a></li></ul></section></aside>
+</div></main>
+<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+</body></html>

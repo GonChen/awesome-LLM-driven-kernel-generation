@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome KAgent | The landscape</title>
+<meta name="description" content="A curated landscape of LLM-driven kernel, model and AI infrastructure optimization.">
+<link rel="canonical" href="https://awesome-kagent.coolgpu.cn/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell top-inner">
+  <a class="brand" href="./"><img src="mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
+  <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
+</div></header>
+
+<main class="shell" id="main">
+<section class="hero">
+<div><div class="eyebrow"><span></span> THE OPTIMIZATION STACK</div>
+<h1>Awesome <em>KAgent.</em></h1>
+<p>From one GPU kernel to a model graph to the entire training or serving stack. Explore the research, tools, and benchmarks behind agent-driven optimization.</p></div>
+<dl class="metrics"><div><dt>Indexed works</dt><dd>94</dd></div>
+<div><dt>Research tracks</dt><dd>06</dd></div>
+<div><dt>Catalog snapshot</dt><dd><time datetime="2026-12-15">2026-12-15</time></dd></div></dl>
+</section>
+<div class="controls" hidden>
+<label for="search">Search the landscape</label>
+<div class="input-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Try KDA, NVIDIA, or serving"></div>
+<div class="filters" role="group" aria-label="Filter by research track"><button type="button" data-filter="all" aria-pressed="true">All tracks</button><button type="button" data-filter="llm" aria-pressed="false">LLMs for kernels</button><button type="button" data-filter="agent" aria-pressed="false">Kernel agents</button><button type="button" data-filter="data" aria-pressed="false">Datasets &amp; libraries</button><button type="button" data-filter="bench" aria-pressed="false">Kernel evaluation</button><button type="button" data-filter="model" aria-pressed="false">Model optimization</button><button type="button" data-filter="infra" aria-pressed="false">End-to-end AI infra</button></div>
+<p id="results" aria-live="polite">94 works</p>
+</div>
+<p class="guide">Newest first within each track. Hover or focus for a summary; open a card for notes and references.</p>
+<div class="empty" hidden>No matches. Try a different search or select All tracks.</div>
+<div class="landscape"><section class="lane llm" data-lane="llm" aria-labelledby="track-llm">
+<header class="lane-head"><div class="mono">KERNEL / 01</div>
+<h2 id="track-llm">LLMs for kernels</h2><p>Model post-training <span class="lane-count">13</span></p></header>
+<div class="cards"><article class="card" data-search="City University of Hong Kong LLM4Kernel KernelMosaic SFT SFT 2026-11 Fine-tunes a small model on verified CUDA solutions and optimization traces; compare benchmark levels separately.">
+<a class="work-link" href="works/kernelmosaic-sft/" aria-describedby="note-kernelmosaic-sft">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelMosaic SFT</strong>
+<span class="section-label">SFT</span>
+<span class="orgs"><span class="org">CityUHK</span></span></a>
+<span class="work-note" id="note-kernelmosaic-sft">Fine-tunes a small model on verified CUDA solutions and optimization traces; compare benchmark levels separately.</span></article><article class="card" data-search="Texas A&amp;M University Oracle LLM4Kernel DRTriton v3 RL 2026-11 Large-scale synthetic training data with correctness and timing rewards. First posted in March; the chart marks the November revision.">
+<a class="work-link" href="works/drtriton-v3/" aria-describedby="note-drtriton-v3">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>DRTriton v3</strong>
+<span class="section-label">RL</span>
+<span class="orgs"><span class="org"><img src="marks/tamu.png" width="22" height="22" alt="" loading="lazy">Texas A&amp;M</span><span class="org">Oracle</span></span></a>
+<span class="work-note" id="note-drtriton-v3">Large-scale synthetic training data with correctness and timing rewards. First posted in March; the chart marks the November revision.</span></article><article class="card" data-search="Huawei Technologies LLM4Kernel Ascend Triton RL RL 2026-10 Compaction-aware segment-level RL for long tool trajectories on Ascend.">
+<a class="work-link" href="works/ascend-triton-rl/" aria-describedby="note-ascend-triton-rl">
+<span class="work-meta"><time datetime="2026-10">2026-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Ascend Triton RL</strong>
+<span class="section-label">RL</span>
+<span class="orgs"><span class="org"><img src="marks/huawei.png" width="22" height="22" alt="" loading="lazy">Huawei</span></span></a>
+<span class="work-note" id="note-ascend-triton-rl">Compaction-aware segment-level RL for long tool trajectories on Ascend.</span></article><article class="card" data-search="Advanced Micro Devices LLM4Kernel AMDKernelVault training SFT 2026-09 Specializes Qwen3-8B with SFT and execution-aware RL on AMD HIP/Triton examples.">
+<a class="work-link" href="works/amdkernelvault-training/" aria-describedby="note-amdkernelvault-training">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>AMDKernelVault training</strong>
+<span class="section-label">SFT</span>
+<span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span></span></a>
+<span class="work-note" id="note-amdkernelvault-training">Specializes Qwen3-8B with SFT and execution-aware RL on AMD HIP/Triton examples.</span></article><article class="card" data-search="Moore Threads LLM4Kernel MusaCoder RL 2026-06 Post-training for Moore Threads GPUs.">
+<a class="work-link" href="works/musacoder/" aria-describedby="note-musacoder">
+<span class="work-meta"><time datetime="2026-06">2026-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>MusaCoder</strong>
+<span class="section-label">RL</span>
+<span class="orgs"><span class="org"><img src="marks/moore.png" width="22" height="22" alt="" loading="lazy">Moore Threads</span></span></a>
+<span class="work-note" id="note-musacoder">Post-training for Moore Threads GPUs.</span></article><article class="card" data-search="Shanghai Artificial Intelligence Laboratory MetaX Integrated Circuits LLM4Kernel Kernel-Smith RL 2026-03 Evolutionary kernel optimization.">
+<a class="work-link" href="works/kernel-smith/" aria-describedby="note-kernel-smith">
+<span class="work-meta"><time datetime="2026-03">2026-03</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Kernel-Smith</strong>
+<span class="section-label">RL</span>
+<span class="orgs"><span class="org"><img src="marks/shailab.png" width="22" height="22" alt="" loading="lazy">Shanghai AI Lab</span><span class="org"><img src="marks/metax.png" width="22" height="22" alt="" loading="lazy">MetaX</span></span></a>
+<span class="work-note" id="note-kernel-smith">Evolutionary kernel optimization.</span></article><article class="card" data-search="Beihang University IQuest Research LLM4Kernel InCoder-32B SFT 2026-03 Industrial code foundation model.">
+<a class="work-link" href="works/incoder-32b/" aria-describedby="note-incoder-32b">
+<span class="work-meta"><time datetime="2026-03">2026-03</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>InCoder-32B</strong>
+<span class="section-label">SFT</span>
+<span class="orgs"><span class="org"><img src="marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang</span><span class="org"><img src="marks/iquest.png" width="22" height="22" alt="" loading="lazy">IQuest</span></span></a>
+<span class="work-note" id="note-incoder-32b">Industrial code foundation model.</span></article><article class="card" data-search="TikTok Hong Kong University of Science and Technology LLM4Kernel Dr. Kernel RL 2026-02 Triton execution-based RL.">
+<a class="work-link" href="works/dr-kernel/" aria-describedby="note-dr-kernel">
+<span class="work-meta"><time datetime="2026-02">2026-02</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Dr. Kernel</strong>
+<span class="section-label">RL</span>
+<span class="orgs"><span class="org"><img src="marks/tiktok.png" width="22" height="22" alt="" loading="lazy">TikTok</span><span class="org"><img src="marks/hkust.png" width="22" height="22" alt="" loading="lazy">HKUST</span></span></a>
+<span class="work-note" id="note-dr-kernel">Triton execution-based RL.</span></article><article class="card" data-search="ByteDance Seed Tsinghua University LLM4Kernel CUDA Agent RL 2026-02 Large-scale agentic CUDA RL.">
+<a class="work-link" href="works/cuda-agent/" aria-describedby="note-cuda-agent">
+<span class="work-meta"><time datetime="2026-02">2026-02</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>CUDA Agent</strong>
+<span class="section-label">RL</span>
+<span class="orgs"><span class="org"><img src="marks/seed.png" width="22" height="22" alt="" loading="lazy">ByteDance Seed</span><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span></span></a>
+<span class="work-note" id="note-cuda-agent">Large-scale agentic CUDA RL.</span></article><article class="card" data-search="Ornith Team LLM4Kernel CUDA-L2 RL 2025-12 RL for matrix multiplication.">
+<a class="work-link" href="works/cuda-l2/" aria-describedby="note-cuda-l2">
+<span class="work-meta"><time datetime="2025-12">2025-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>CUDA-L2</strong>
+<span class="section-label">RL</span>
+<span class="orgs"><span class="org"><img src="marks/ornith.png" width="22" height="22" alt="" loading="lazy">Ornith</span></span></a>
+<span class="work-note" id="note-cuda-l2">RL for matrix multiplication.</span></article><article class="card" data-search="Amazon Web Services LLM4Kernel TritonRL RL 2025-10 Triton training and reward integrity.">
+<a class="work-link" href="works/tritonrl/" aria-describedby="note-tritonrl">
+<span class="work-meta"><time datetime="2025-10">2025-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>TritonRL</strong>
+<span class="section-label">RL</span>
+<span class="orgs"><span class="org"><img src="marks/aws.png" width="22" height="22" alt="" loading="lazy">AWS</span></span></a>
+<span class="work-note" id="note-tritonrl">Triton training and reward integrity.</span></article><article class="card" data-search="Stanford University Cognition AI LLM4Kernel Kevin RL 2025-07 Multi-turn CUDA reinforcement learning.">
+<a class="work-link" href="works/kevin/" aria-describedby="note-kevin">
+<span class="work-meta"><time datetime="2025-07">2025-07</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Kevin</strong>
+<span class="section-label">RL</span>
+<span class="orgs"><span class="org"><img src="marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford</span><span class="org"><img src="marks/cognition.png" width="22" height="22" alt="" loading="lazy">Cognition</span></span></a>
+<span class="work-note" id="note-kevin">Multi-turn CUDA reinforcement learning.</span></article><article class="card" data-search="Meta Platforms LLM4Kernel KernelLLM SFT 2025-06 Domain-specialized Triton model.">
+<a class="work-link" href="works/kernelllm/" aria-describedby="note-kernelllm">
+<span class="work-meta"><time datetime="2025-06">2025-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelLLM</strong>
+<span class="section-label">SFT</span>
+<span class="orgs"><span class="org"><img src="marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta</span></span></a>
+<span class="work-note" id="note-kernelllm">Domain-specialized Triton model.</span></article></div></section><section class="lane agent" data-lane="agent" aria-labelledby="track-agent">
+<header class="lane-head"><div class="mono">KERNEL / 02</div>
+<h2 id="track-agent">Kernel agents</h2><p>Search, memory and profiling <span class="lane-count">34</span></p></header>
+<div class="cards"><article class="card" data-search="Institute of Software, Chinese Academy of Sciences Institute of Computing Technology, Chinese Academy of Sciences Agent4Kernel QiMeng-KernelAgent Hardware Profiling Integration 2026-12 Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.">
+<a class="work-link" href="works/qimeng-kernelagent/" aria-describedby="note-qimeng-kernelagent">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>QiMeng-KernelAgent</strong>
+<span class="section-label">Hardware profiling</span>
+<span class="orgs"><span class="org">ISCAS</span><span class="org"><img src="marks/ictcas.png" width="22" height="22" alt="" loading="lazy">ICT CAS</span></span></a>
+<span class="work-note" id="note-qimeng-kernelagent">Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.</span></article><article class="card" data-search="Zhejiang Lab Beihang University Agent4Kernel KernelClaw v3 External Memory / Experience / Skill Management 2026-12 December revision of the existing KernelSkill entry: separates expert knowledge from search experience.">
+<a class="work-link" href="works/kernelclaw-v3/" aria-describedby="note-kernelclaw-v3">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelClaw v3</strong>
+<span class="section-label">Memory &amp; skills</span>
+<span class="orgs"><span class="org"><img src="marks/zhejianglab.png" width="22" height="22" alt="" loading="lazy">Zhejiang Lab</span><span class="org"><img src="marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang</span></span></a>
+<span class="work-note" id="note-kernelclaw-v3">December revision of the existing KernelSkill entry: separates expert knowledge from search experience.</span></article><article class="card" data-search="George Mason University NVIDIA Agent4Kernel Warpline Hardware Profiling Integration 2026-11 Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.">
+<a class="work-link" href="works/warpline/" aria-describedby="note-warpline">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Warpline</strong>
+<span class="section-label">Hardware profiling</span>
+<span class="orgs"><span class="org"><img src="marks/gmu.png" width="22" height="22" alt="" loading="lazy">George Mason</span><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></a>
+<span class="work-note" id="note-warpline">Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.</span></article><article class="card" data-search="Tsinghua University ModelBest Inc. Agent4Kernel ForgeKernel (OpenBMB) External Memory / Experience / Skill Management 2026-11 Promotes a correctness- and speed-validated kernel to the next reference, accumulating architectural knowledge across runs; evaluated on NVIDIA and Ascend.">
+<a class="work-link" href="works/forgekernel-openbmb/" aria-describedby="note-forgekernel-openbmb">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>ForgeKernel (OpenBMB)</strong>
+<span class="section-label">Memory &amp; skills</span>
+<span class="orgs"><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span><span class="org">ModelBest</span></span></a>
+<span class="work-note" id="note-forgekernel-openbmb">Promotes a correctness- and speed-validated kernel to the next reference, accumulating architectural knowledge across runs; evaluated on NVIDIA and Ascend.</span></article><article class="card" data-search="Amazon Agent4Kernel CompoundingKernel External Memory / Experience / Skill Management 2026-11 Reuses prior search experience across problems; SOL-ExecBench ranks are a dated snapshot, not a current ranking.">
+<a class="work-link" href="works/compoundingkernel/" aria-describedby="note-compoundingkernel">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>CompoundingKernel</strong>
+<span class="section-label">Memory &amp; skills</span>
+<span class="orgs"><span class="org"><img src="marks/amazon.png" width="22" height="22" alt="" loading="lazy">Amazon</span></span></a>
+<span class="work-note" id="note-compoundingkernel">Reuses prior search experience across problems; SOL-ExecBench ranks are a dated snapshot, not a current ranking.</span></article><article class="card" data-search="Tsinghua University ModelBest Inc. Agent4Kernel JustGoal Learning Mechanisms 2026-10 Goal-only baseline that builds its own loop; its matched-model comparisons test whether a specialized harness actually adds value.">
+<a class="work-link" href="works/justgoal/" aria-describedby="note-justgoal">
+<span class="work-meta"><time datetime="2026-10">2026-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>JustGoal</strong>
+<span class="section-label">Search &amp; learning</span>
+<span class="orgs"><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span><span class="org">ModelBest</span></span></a>
+<span class="work-note" id="note-justgoal">Goal-only baseline that builds its own loop; its matched-model comparisons test whether a specialized harness actually adds value.</span></article><article class="card" data-search="NVIDIA University of California, Los Angeles Agent4Kernel Humanize (KDA companion) Multi-Agent Orchestration 2026-10 General coding harness with a separate reviewer and deterministic completion gates; KDA is one application, not a second kernel agent result.">
+<a class="work-link" href="works/humanize-kda-companion/" aria-describedby="note-humanize-kda-companion">
+<span class="work-meta"><time datetime="2026-10">2026-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Humanize (KDA companion)</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="marks/ucla.png" width="22" height="22" alt="" loading="lazy">UCLA</span></span></a>
+<span class="work-note" id="note-humanize-kda-companion">General coding harness with a separate reviewer and deterministic completion gates; KDA is one application, not a second kernel agent result.</span></article><article class="card" data-search="University of California, Berkeley Agent4Kernel Evolving Agent Teams Multi-Agent Orchestration 2026-10 Reorganizes the agent team and workflow after diagnosing local optima; MLA decode illustrates the distinction between changing code and changing the search team.">
+<a class="work-link" href="works/evolving-agent-teams/" aria-describedby="note-evolving-agent-teams">
+<span class="work-meta"><time datetime="2026-10">2026-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Evolving Agent Teams</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/berkeley.png" width="22" height="22" alt="" loading="lazy">UC Berkeley</span></span></a>
+<span class="work-note" id="note-evolving-agent-teams">Reorganizes the agent team and workflow after diagnosing local optima; MLA decode illustrates the distinction between changing code and changing the search team.</span></article><article class="card" data-search="Google Agent4Kernel MaxKernel Multi-Agent Orchestration 2026-09 Google&#x27;s TPU agent uses Pallas and compiler/hardware feedback; not a CUDA speed comparison.">
+<a class="work-link" href="works/maxkernel/" aria-describedby="note-maxkernel">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>MaxKernel</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/google.png" width="22" height="22" alt="" loading="lazy">Google</span></span></a>
+<span class="work-note" id="note-maxkernel">Google&#x27;s TPU agent uses Pallas and compiler/hardware feedback; not a CUDA speed comparison.</span></article><article class="card" data-search="Institute of Computing Technology, Chinese Academy of Sciences Agent4Kernel KernelZero Learning Mechanisms 2026-09 Co-evolves task proposal and kernel coding to generate training examples matched to current capabilities.">
+<a class="work-link" href="works/kernelzero/" aria-describedby="note-kernelzero">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelZero</strong>
+<span class="section-label">Search &amp; learning</span>
+<span class="orgs"><span class="org"><img src="marks/ictcas.png" width="22" height="22" alt="" loading="lazy">ICT CAS</span></span></a>
+<span class="work-note" id="note-kernelzero">Co-evolves task proposal and kernel coding to generate training examples matched to current capabilities.</span></article><article class="card" data-search="Red Hat Agent4Kernel KernelOPT Hardware Profiling Integration 2026-09 Targets compiler-generated Triton subkernels and checks dispatch-level and model-level gains; v3 in November.">
+<a class="work-link" href="works/kernelopt/" aria-describedby="note-kernelopt">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelOPT</strong>
+<span class="section-label">Hardware profiling</span>
+<span class="orgs"><span class="org"><img src="marks/redhat.png" width="22" height="22" alt="" loading="lazy">Red Hat</span></span></a>
+<span class="work-note" id="note-kernelopt">Targets compiler-generated Triton subkernels and checks dispatch-level and model-level gains; v3 in November.</span></article><article class="card" data-search="Advanced Micro Devices Agent4Kernel KernelForge (AMD) Hardware Profiling Integration 2026-09 Measurement-driven ROCm backend documented as part of Hyperloom; a configurable alternative to GEAK, not a second mandatory optimization pass.">
+<a class="work-link" href="works/kernelforge-amd/" aria-describedby="note-kernelforge-amd">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelForge (AMD)</strong>
+<span class="section-label">Hardware profiling</span>
+<span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span></span></a>
+<span class="work-note" id="note-kernelforge-amd">Measurement-driven ROCm backend documented as part of Hyperloom; a configurable alternative to GEAK, not a second mandatory optimization pass.</span></article><article class="card" data-search="Stanford University École polytechnique fédérale de Lausanne Agent4Kernel AI as a Compiler Compiler-Agent Co-Design 2026-09 Studies LLM lowering from individual Triton programs directly to PTX using a verification environment; not yet a general replacement for a production compiler.">
+<a class="work-link" href="works/ai-as-a-compiler/" aria-describedby="note-ai-as-a-compiler">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>AI as a Compiler</strong>
+<span class="section-label">Compiler co-design</span>
+<span class="orgs"><span class="org"><img src="marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford</span><span class="org"><img src="marks/epfl.png" width="22" height="22" alt="" loading="lazy">EPFL</span></span></a>
+<span class="work-note" id="note-ai-as-a-compiler">Studies LLM lowering from individual Triton programs directly to PTX using a verification environment; not yet a general replacement for a production compiler.</span></article><article class="card" data-search="Interuniversity Microelectronics Centre Agent4Kernel KernelArc Multi-Agent Orchestration 2026-08 Parallel strategy agents share conclusions and use a deterministic benchmark guard.">
+<a class="work-link" href="works/kernelarc/" aria-describedby="note-kernelarc">
+<span class="work-meta"><time datetime="2026-08">2026-08</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelArc</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/imec.png" width="22" height="22" alt="" loading="lazy">imec</span></span></a>
+<span class="work-note" id="note-kernelarc">Parallel strategy agents share conclusions and use a deterministic benchmark guard.</span></article><article class="card" data-search="NVIDIA Carnegie Mellon University Agent4Kernel CAKE Compiler-Agent Co-Design 2026-08 Exposes warp roles, movement and synchronization in a typed schedule IR with verification and diagnostics; distinguishes single-shape search from broader dispatch.">
+<a class="work-link" href="works/cake/" aria-describedby="note-cake">
+<span class="work-meta"><time datetime="2026-08">2026-08</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>CAKE</strong>
+<span class="section-label">Compiler co-design</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="marks/cmu.png" width="22" height="22" alt="" loading="lazy">CMU</span></span></a>
+<span class="work-note" id="note-cake">Exposes warp roles, movement and synchronization in a typed schedule IR with verification and diagnostics; distinguishes single-shape search from broader dispatch.</span></article><article class="card" data-search="Alibaba Group Agent4Kernel Atrex-Kernel-Agent Hardware Profiling Integration 2026-07 Uses profiling, iterative search and a reusable optimization knowledge base. This is the optimizer contribution of the paper indexed separately under Atrex-Bench.">
+<a class="work-link" href="works/atrex-kernel-agent/" aria-describedby="note-atrex-kernel-agent">
+<span class="work-meta"><time datetime="2026-07">2026-07</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Atrex-Kernel-Agent</strong>
+<span class="section-label">Hardware profiling</span>
+<span class="orgs"><span class="org"><img src="marks/alibaba.png" width="22" height="22" alt="" loading="lazy">Alibaba</span></span></a>
+<span class="work-note" id="note-atrex-kernel-agent">Uses profiling, iterative search and a reusable optimization knowledge base. This is the optimizer contribution of the paper indexed separately under Atrex-Bench.</span></article><article class="card" data-search="Shanghai Artificial Intelligence Laboratory Fudan University Agent4Kernel SpecGen Learning Mechanisms 2026-06 Overlaps speculative candidate generation with validation and profiling to improve optimization-search efficiency; compare search budgets, not just final kernel latency.">
+<a class="work-link" href="works/specgen/" aria-describedby="note-specgen">
+<span class="work-meta"><time datetime="2026-06">2026-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>SpecGen</strong>
+<span class="section-label">Search &amp; learning</span>
+<span class="orgs"><span class="org"><img src="marks/shailab.png" width="22" height="22" alt="" loading="lazy">Shanghai AI Lab</span><span class="org">Fudan</span></span></a>
+<span class="work-note" id="note-specgen">Overlaps speculative candidate generation with validation and profiling to improve optimization-search efficiency; compare search budgets, not just final kernel latency.</span></article><article class="card" data-search="NVIDIA Agent4Kernel SOLAR Hardware Profiling Integration 2026-06 Derives and validates theoretical performance bounds for PyTorch and JAX using analytical modeling; a headroom tool, not a measured agent speedup.">
+<a class="work-link" href="works/solar/" aria-describedby="note-solar">
+<span class="work-meta"><time datetime="2026-06">2026-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>SOLAR</strong>
+<span class="section-label">Hardware profiling</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></a>
+<span class="work-note" id="note-solar">Derives and validates theoretical performance bounds for PyTorch and JAX using analytical modeling; a headroom tool, not a measured agent speedup.</span></article><article class="card" data-search="Gimlet Labs Agent4Kernel KForge (2026 follow-up) Hardware Profiling Integration 2026-06 Gimlet Labs follows up its November 2025 cross-accelerator work with a generation agent and profiling agent; do not confuse it with Michigan Kernel Forge or AMD KernelForge.">
+<a class="work-link" href="works/kforge-2026-follow-up/" aria-describedby="note-kforge-2026-follow-up">
+<span class="work-meta"><time datetime="2026-06">2026-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KForge (2026 follow-up)</strong>
+<span class="section-label">Hardware profiling</span>
+<span class="orgs"><span class="org"><img src="marks/gimlet.png" width="22" height="22" alt="" loading="lazy">Gimlet Labs</span></span></a>
+<span class="work-note" id="note-kforge-2026-follow-up">Gimlet Labs follows up its November 2025 cross-accelerator work with a generation agent and profiling agent; do not confuse it with Michigan Kernel Forge or AMD KernelForge.</span></article><article class="card" data-search="University of Michigan Agent4Kernel Kernel Forge (Michigan) Learning Mechanisms 2026-06 Uses Monte Carlo tree search to tune individual CUDA operators and reintegrate them into PyTorch models. Its reported headline gains are per operator on GB10, not serving gains.">
+<a class="work-link" href="works/kernel-forge-michigan/" aria-describedby="note-kernel-forge-michigan">
+<span class="work-meta"><time datetime="2026-06">2026-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Kernel Forge (Michigan)</strong>
+<span class="section-label">Search &amp; learning</span>
+<span class="orgs"><span class="org"><img src="marks/michigan.png" width="22" height="22" alt="" loading="lazy">U. Michigan</span></span></a>
+<span class="work-note" id="note-kernel-forge-michigan">Uses Monte Carlo tree search to tune individual CUDA operators and reintegrate them into PyTorch models. Its reported headline gains are per operator on GB10, not serving gains.</span></article><article class="card" data-search="Shanghai Innovation Institute Shanghai Jiao Tong University Agent4Kernel daVinci-kernel External Memory / Experience / Skill Management 2026-06 Learns to select, summarize, and apply skills.">
+<a class="work-link" href="works/davinci-kernel/" aria-describedby="note-davinci-kernel">
+<span class="work-meta"><time datetime="2026-06">2026-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>daVinci-kernel</strong>
+<span class="section-label">Memory &amp; skills</span>
+<span class="orgs"><span class="org"><img src="marks/sii.png" width="22" height="22" alt="" loading="lazy">SII</span><span class="org"><img src="marks/sjtu.png" width="22" height="22" alt="" loading="lazy">SJTU</span></span></a>
+<span class="work-note" id="note-davinci-kernel">Learns to select, summarize, and apply skills.</span></article><article class="card" data-search="NVIDIA Massachusetts Institute of Technology Agent4Kernel KDA (Kernel Design Agents) Multi-Agent Orchestration 2026-05 A kernel engineering harness combining profiling, correctness and iterative refinement. KDA² applies this agent to Kimi Delta Attention; the algorithm and agent are distinct.">
+<a class="work-link" href="works/kda-kernel-design-agents/" aria-describedby="note-kda-kernel-design-agents">
+<span class="work-meta"><time datetime="2026-05">2026-05</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KDA (Kernel Design Agents)</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="marks/mit.png" width="22" height="22" alt="" loading="lazy">MIT</span></span></a>
+<span class="work-note" id="note-kda-kernel-design-agents">A kernel engineering harness combining profiling, correctness and iterative refinement. KDA² applies this agent to Kimi Delta Attention; the algorithm and agent are distinct.</span></article><article class="card" data-search="Hong Kong University of Science and Technology Tsinghua University Agent4Kernel ARGUS Learning Mechanisms 2026-04 Uses data-flow invariants to guide agent search and constrain invalid GPU kernel transformations.">
+<a class="work-link" href="works/argus/" aria-describedby="note-argus">
+<span class="work-meta"><time datetime="2026-04">2026-04</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>ARGUS</strong>
+<span class="section-label">Search &amp; learning</span>
+<span class="orgs"><span class="org"><img src="marks/hkust.png" width="22" height="22" alt="" loading="lazy">HKUST</span><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span></span></a>
+<span class="work-note" id="note-argus">Uses data-flow invariants to guide agent search and constrain invalid GPU kernel transformations.</span></article><article class="card" data-search="RightNow AI Agent4Kernel AutoKernel Learning Mechanisms 2026-03 Agentic iterative search.">
+<a class="work-link" href="works/autokernel/" aria-describedby="note-autokernel">
+<span class="work-meta"><time datetime="2026-03">2026-03</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>AutoKernel</strong>
+<span class="section-label">Search &amp; learning</span>
+<span class="orgs"><span class="org"><img src="marks/rightnow.png" width="22" height="22" alt="" loading="lazy">RightNow AI</span></span></a>
+<span class="work-note" id="note-autokernel">Agentic iterative search.</span></article><article class="card" data-search="University of California, Berkeley Agent4Kernel K-Search Learning Mechanisms 2026-02 Separates structural planning from code realization and uses a co-evolving world model to investigate non-monotonic optimization paths.">
+<a class="work-link" href="works/k-search/" aria-describedby="note-k-search">
+<span class="work-meta"><time datetime="2026-02">2026-02</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>K-Search</strong>
+<span class="section-label">Search &amp; learning</span>
+<span class="orgs"><span class="org"><img src="marks/berkeley.png" width="22" height="22" alt="" loading="lazy">UC Berkeley</span></span></a>
+<span class="work-note" id="note-k-search">Separates structural planning from code realization and uses a co-evolving world model to investigate non-monotonic optimization paths.</span></article><article class="card" data-search="Meta Platforms Agent4Kernel KernelEvolve External Memory / Experience / Skill Management 2025-12 Agentic coding across accelerators.">
+<a class="work-link" href="works/kernelevolve/" aria-describedby="note-kernelevolve">
+<span class="work-meta"><time datetime="2025-12">2025-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelEvolve</strong>
+<span class="section-label">Memory &amp; skills</span>
+<span class="orgs"><span class="org"><img src="marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta</span></span></a>
+<span class="work-note" id="note-kernelevolve">Agentic coding across accelerators.</span></article><article class="card" data-search="Meta Platforms Agent4Kernel KernelFalcon Multi-Agent Orchestration 2025-11 Early deep-agent workflow with decomposition, parallel exploration and persistent state.">
+<a class="work-link" href="works/kernelfalcon/" aria-describedby="note-kernelfalcon">
+<span class="work-meta"><time datetime="2025-11">2025-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelFalcon</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta</span></span></a>
+<span class="work-note" id="note-kernelfalcon">Early deep-agent workflow with decomposition, parallel exploration and persistent state.</span></article><article class="card" data-search="Stanford University University of Toronto Agent4Kernel AccelOpt External Memory / Experience / Skill Management 2025-11 Retains optimization experience across tasks for AWS Trainium kernels rather than resetting each search.">
+<a class="work-link" href="works/accelopt/" aria-describedby="note-accelopt">
+<span class="work-meta"><time datetime="2025-11">2025-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>AccelOpt</strong>
+<span class="section-label">Memory &amp; skills</span>
+<span class="orgs"><span class="org"><img src="marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford</span><span class="org"><img src="marks/toronto.png" width="22" height="22" alt="" loading="lazy">U. Toronto</span></span></a>
+<span class="work-note" id="note-accelopt">Retains optimization experience across tasks for AWS Trainium kernels rather than resetting each search.</span></article><article class="card" data-search="Meta Platforms Agent4Kernel STARK Multi-Agent Orchestration 2025-10 Specialized agents refine kernels.">
+<a class="work-link" href="works/stark/" aria-describedby="note-stark">
+<span class="work-meta"><time datetime="2025-10">2025-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>STARK</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta</span></span></a>
+<span class="work-note" id="note-stark">Specialized agents refine kernels.</span></article><article class="card" data-search="University of Minnesota, Twin Cities Agent4Kernel CudaForge Hardware Profiling Integration 2025-10 Coder and judge are informed by measured CUDA performance and profiler feedback.">
+<a class="work-link" href="works/cudaforge/" aria-describedby="note-cudaforge">
+<span class="work-meta"><time datetime="2025-10">2025-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>CudaForge</strong>
+<span class="section-label">Hardware profiling</span>
+<span class="orgs"><span class="org">U. Minnesota</span></span></a>
+<span class="work-note" id="note-cudaforge">Coder and judge are informed by measured CUDA performance and profiler feedback.</span></article><article class="card" data-search="Stanford University Agent4Kernel Astra Multi-Agent Orchestration 2025-09 Multi-agent GPU kernel optimization.">
+<a class="work-link" href="works/astra/" aria-describedby="note-astra">
+<span class="work-meta"><time datetime="2025-09">2025-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Astra</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford</span></span></a>
+<span class="work-note" id="note-astra">Multi-agent GPU kernel optimization.</span></article><article class="card" data-search="Advanced Micro Devices Agent4Kernel GEAK Multi-Agent Orchestration 2025-07 Agentic Triton generation for ROCm.">
+<a class="work-link" href="works/geak/" aria-describedby="note-geak">
+<span class="work-meta"><time datetime="2025-07">2025-07</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>GEAK</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span></span></a>
+<span class="work-note" id="note-geak">Agentic Triton generation for ROCm.</span></article><article class="card" data-search="Advanced Micro Devices Agent4Kernel IntelliPerf Hardware Profiling Integration 2025-06 Profiling-guided AMD GPU optimization.">
+<a class="work-link" href="works/intelliperf/" aria-describedby="note-intelliperf">
+<span class="work-meta"><time datetime="2025-06">2025-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>IntelliPerf</strong>
+<span class="section-label">Hardware profiling</span>
+<span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span></span></a>
+<span class="work-note" id="note-intelliperf">Profiling-guided AMD GPU optimization.</span></article><article class="card" data-search="NVIDIA Agent4Kernel NVIDIA Workflow Learning Mechanisms 2025-02 Inference-time search and refinement.">
+<a class="work-link" href="works/nvidia-workflow/" aria-describedby="note-nvidia-workflow">
+<span class="work-meta"><time datetime="2025-02">2025-02</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>NVIDIA Workflow</strong>
+<span class="section-label">Search &amp; learning</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></a>
+<span class="work-note" id="note-nvidia-workflow">Inference-time search and refinement.</span></article></div></section><section class="lane data" data-lane="data" aria-labelledby="track-data">
+<header class="lane-head"><div class="mono">KERNEL / 03</div>
+<h2 id="track-data">Datasets &amp; libraries</h2><p>Corpora and source material <span class="lane-count">9</span></p></header>
+<div class="cards"><article class="card" data-search="City University of Hong Kong Datasets KernelMosaic corpus Structured Datasets 2026-11 CUDA tasks paired with verified solutions and step-by-step generation, repair, and optimization traces.">
+<a class="work-link" href="works/kernelmosaic-corpus/" aria-describedby="note-kernelmosaic-corpus">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelMosaic corpus</strong>
+<span class="section-label">Structured corpus</span>
+<span class="orgs"><span class="org">CityUHK</span></span></a>
+<span class="work-note" id="note-kernelmosaic-corpus">CUDA tasks paired with verified solutions and step-by-step generation, repair, and optimization traces.</span></article><article class="card" data-search="Advanced Micro Devices Datasets AMDKernelVault corpus Structured Datasets 2026-09 ROCm-validated HIP and Triton implementations for AMD CDNA; separate from the paper&#x27;s training contribution.">
+<a class="work-link" href="works/amdkernelvault-corpus/" aria-describedby="note-amdkernelvault-corpus">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>AMDKernelVault corpus</strong>
+<span class="section-label">Structured corpus</span>
+<span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span></span></a>
+<span class="work-note" id="note-amdkernelvault-corpus">ROCm-validated HIP and Triton implementations for AMD CDNA; separate from the paper&#x27;s training contribution.</span></article><article class="card" data-search="DeepSeek Datasets TileKernels Operator and Kernel Libraries 2026-04 Source corpus: TileLang operator implementations.">
+<a class="work-link" href="works/tilekernels/" aria-describedby="note-tilekernels">
+<span class="work-meta"><time datetime="2026-04">2026-04</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>TileKernels</strong>
+<span class="section-label">Kernel library</span>
+<span class="orgs"><span class="org"><img src="marks/deepseek.png" width="22" height="22" alt="" loading="lazy">DeepSeek</span></span></a>
+<span class="work-note" id="note-tilekernels">Source corpus: TileLang operator implementations.</span></article><article class="card" data-search="NVIDIA Datasets cuTile Domain-Specific Languages and Emerging Abstractions 2025-12 Source resource: tile-level NVIDIA DSL.">
+<a class="work-link" href="works/cutile/" aria-describedby="note-cutile">
+<span class="work-meta"><time datetime="2025-12">2025-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>cuTile</strong>
+<span class="section-label">DSL resource</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></a>
+<span class="work-note" id="note-cutile">Source resource: tile-level NVIDIA DSL.</span></article><article class="card" data-search="DeepSeek Datasets DeepGEMM Operator and Kernel Libraries 2025-09 Source corpus: low-precision GEMM kernels.">
+<a class="work-link" href="works/deepgemm/" aria-describedby="note-deepgemm">
+<span class="work-meta"><time datetime="2025-09">2025-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>DeepGEMM</strong>
+<span class="section-label">Kernel library</span>
+<span class="orgs"><span class="org"><img src="marks/deepseek.png" width="22" height="22" alt="" loading="lazy">DeepSeek</span></span></a>
+<span class="work-note" id="note-deepgemm">Source corpus: low-precision GEMM kernels.</span></article><article class="card" data-search="GPU MODE community Datasets KernelBook Structured Datasets 2025-05 Paired PyTorch and Triton implementations.">
+<a class="work-link" href="works/kernelbook/" aria-describedby="note-kernelbook">
+<span class="work-meta"><time datetime="2025-05">2025-05</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelBook</strong>
+<span class="section-label">Structured corpus</span>
+<span class="orgs"><span class="org"><img src="marks/gpumode.png" width="22" height="22" alt="" loading="lazy">GPU MODE</span></span></a>
+<span class="work-note" id="note-kernelbook">Paired PyTorch and Triton implementations.</span></article><article class="card" data-search="Scaling Intelligence Lab, Stanford University Datasets KernelBench Samples Structured Datasets 2025-02 KernelBench samples and traces.">
+<a class="work-link" href="works/kernelbench-samples/" aria-describedby="note-kernelbench-samples">
+<span class="work-meta"><time datetime="2025-02">2025-02</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelBench Samples</strong>
+<span class="section-label">Structured corpus</span>
+<span class="orgs"><span class="org"><img src="marks/scaling.png" width="22" height="22" alt="" loading="lazy">Scaling Intelligence</span></span></a>
+<span class="work-note" id="note-kernelbench-samples">KernelBench samples and traces.</span></article><article class="card" data-search="FlagOS open-source community Beijing Academy of Artificial Intelligence Datasets FlagGems Operator and Kernel Libraries 2024-04 Source corpus: Triton operator library.">
+<a class="work-link" href="works/flaggems/" aria-describedby="note-flaggems">
+<span class="work-meta"><time datetime="2024-04">2024-04</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>FlagGems</strong>
+<span class="section-label">Kernel library</span>
+<span class="orgs"><span class="org"><img src="marks/flagos.png" width="22" height="22" alt="" loading="lazy">FlagOS</span><span class="org"><img src="marks/baai.png" width="22" height="22" alt="" loading="lazy">BAAI</span></span></a>
+<span class="work-note" id="note-flaggems">Source corpus: Triton operator library.</span></article><article class="card" data-search="Stanford University Datasets FlashAttention Operator and Kernel Libraries 2022-05 Source corpus: exact, IO-aware attention.">
+<a class="work-link" href="works/flashattention/" aria-describedby="note-flashattention">
+<span class="work-meta"><time datetime="2022-05">2022-05</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>FlashAttention</strong>
+<span class="section-label">Kernel library</span>
+<span class="orgs"><span class="org"><img src="marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford</span></span></a>
+<span class="work-note" id="note-flashattention">Source corpus: exact, IO-aware attention.</span></article></div></section><section class="lane bench" data-lane="bench" aria-labelledby="track-bench">
+<header class="lane-head"><div class="mono">KERNEL / 04</div>
+<h2 id="track-bench">Kernel evaluation</h2><p>Tasks and verification <span class="lane-count">18</span></p></header>
+<div class="cards"><article class="card" data-search="ByteDance Seed The Chinese University of Hong Kong, Shenzhen Benchmarks KACoBench Benchmarks 2026-12 Allows changing both algorithm and kernel; tests quality as well as inference performance.">
+<a class="work-link" href="works/kacobench/" aria-describedby="note-kacobench">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KACoBench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/seed.png" width="22" height="22" alt="" loading="lazy">ByteDance Seed</span><span class="org"><img src="marks/cuhksz.png" width="22" height="22" alt="" loading="lazy">CUHK-Shenzhen</span></span></a>
+<span class="work-note" id="note-kacobench">Allows changing both algorithm and kernel; tests quality as well as inference performance.</span></article><article class="card" data-search="NVIDIA Benchmarks Correct but Unsafe Benchmarks 2026-12 Defensive evaluation study: distinguishes numerical test success from memory and thread safety.">
+<a class="work-link" href="works/correct-but-unsafe/" aria-describedby="note-correct-but-unsafe">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Correct but Unsafe</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></a>
+<span class="work-note" id="note-correct-but-unsafe">Defensive evaluation study: distinguishes numerical test success from memory and thread safety.</span></article><article class="card" data-search="Gimlet Labs Benchmarks Beyond Speedups Benchmarks 2026-12 Evaluation perspective: separate baseline strength, semantic correctness and coverage across shapes.">
+<a class="work-link" href="works/beyond-speedups/" aria-describedby="note-beyond-speedups">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Beyond Speedups</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/gimlet.png" width="22" height="22" alt="" loading="lazy">Gimlet Labs</span></span></a>
+<span class="work-note" id="note-beyond-speedups">Evaluation perspective: separate baseline strength, semantic correctness and coverage across shapes.</span></article><article class="card" data-search="RIKEN Center for Computational Science Benchmarks Omokage Benchmarks 2026-11 Studies agent optimization trajectories on serial-C-to-CUDA HPC porting tasks; v2 in December.">
+<a class="work-link" href="works/omokage/" aria-describedby="note-omokage">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Omokage</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/riken.png" width="22" height="22" alt="" loading="lazy">RIKEN R-CCS</span></span></a>
+<span class="work-note" id="note-omokage">Studies agent optimization trajectories on serial-C-to-CUDA HPC porting tasks; v2 in December.</span></article><article class="card" data-search="Imperial College London University of Cambridge Benchmarks LARK Benchmarks 2026-11 Verification method rather than a task corpus: checks functional and memory equivalence against references under exact arithmetic.">
+<a class="work-link" href="works/lark/" aria-describedby="note-lark">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>LARK</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org">Imperial</span><span class="org"><img src="marks/cambridge.png" width="22" height="22" alt="" loading="lazy">Cambridge</span></span></a>
+<span class="work-note" id="note-lark">Verification method rather than a task corpus: checks functional and memory equivalence against references under exact arithmetic.</span></article><article class="card" data-search="Zhejiang University Benchmarks RealisticTritonBench Benchmarks 2026-08 Tests kernels mined from deployed AI frameworks rather than toy operators alone.">
+<a class="work-link" href="works/realistictritonbench/" aria-describedby="note-realistictritonbench">
+<span class="work-meta"><time datetime="2026-08">2026-08</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>RealisticTritonBench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/zju.png" width="22" height="22" alt="" loading="lazy">Zhejiang U.</span></span></a>
+<span class="work-note" id="note-realistictritonbench">Tests kernels mined from deployed AI frameworks rather than toy operators alone.</span></article><article class="card" data-search="Beijing Academy of Artificial Intelligence Benchmarks KernelGenBench Benchmarks 2026-07 Common Triton evaluation across operator sources and multiple accelerator families; v3 in September.">
+<a class="work-link" href="works/kernelgenbench/" aria-describedby="note-kernelgenbench">
+<span class="work-meta"><time datetime="2026-07">2026-07</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelGenBench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/baai.png" width="22" height="22" alt="" loading="lazy">BAAI</span></span></a>
+<span class="work-note" id="note-kernelgenbench">Common Triton evaluation across operator sources and multiple accelerator families; v3 in September.</span></article><article class="card" data-search="Alibaba Group Benchmarks Atrex-Bench Benchmarks 2026-07 Uses real production inference traces rather than uniformly sampling tensor shapes. The companion profile-driven agent is indexed separately under Agent4Kernel.">
+<a class="work-link" href="works/atrex-bench/" aria-describedby="note-atrex-bench">
+<span class="work-meta"><time datetime="2026-07">2026-07</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Atrex-Bench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/alibaba.png" width="22" height="22" alt="" loading="lazy">Alibaba</span></span></a>
+<span class="work-note" id="note-atrex-bench">Uses real production inference traces rather than uniformly sampling tensor shapes. The companion profile-driven agent is indexed separately under Agent4Kernel.</span></article><article class="card" data-search="Tsinghua University Benchmarks KernelBenchX Benchmarks 2026-05 Expanded GPU kernel generation evaluation.">
+<a class="work-link" href="works/kernelbenchx/" aria-describedby="note-kernelbenchx">
+<span class="work-meta"><time datetime="2026-05">2026-05</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelBenchX</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span></span></a>
+<span class="work-note" id="note-kernelbenchx">Expanded GPU kernel generation evaluation.</span></article><article class="card" data-search="Google Benchmarks JAXBench Benchmarks 2026-05 Autonomous TPU kernel optimization benchmark with JAX/Pallas workloads. Month follows the arXiv v1 date.">
+<a class="work-link" href="works/jaxbench/" aria-describedby="note-jaxbench">
+<span class="work-meta"><time datetime="2026-05">2026-05</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>JAXBench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/google.png" width="22" height="22" alt="" loading="lazy">Google</span></span></a>
+<span class="work-note" id="note-jaxbench">Autonomous TPU kernel optimization benchmark with JAX/Pallas workloads. Month follows the arXiv v1 date.</span></article><article class="card" data-search="NVIDIA Benchmarks SOL-ExecBench Benchmarks 2026-03 Kernel performance relative to hardware limits.">
+<a class="work-link" href="works/sol-execbench/" aria-describedby="note-sol-execbench">
+<span class="work-meta"><time datetime="2026-03">2026-03</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>SOL-ExecBench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></a>
+<span class="work-note" id="note-sol-execbench">Kernel performance relative to hardware limits.</span></article><article class="card" data-search="University of Cambridge Advanced Micro Devices Benchmarks KernelCraft Benchmarks 2026-03 A closed-loop benchmark for close-to-metal kernel generation on emerging accelerators, including architectures outside the usual CUDA setting.">
+<a class="work-link" href="works/kernelcraft/" aria-describedby="note-kernelcraft">
+<span class="work-meta"><time datetime="2026-03">2026-03</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelCraft</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/cambridge.png" width="22" height="22" alt="" loading="lazy">Cambridge</span><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span></span></a>
+<span class="work-note" id="note-kernelcraft">A closed-loop benchmark for close-to-metal kernel generation on emerging accelerators, including architectures outside the usual CUDA setting.</span></article><article class="card" data-search="Lossfunk Benchmarks ISO-Bench Benchmarks 2026-02 Real inference workloads for coding agents.">
+<a class="work-link" href="works/iso-bench/" aria-describedby="note-iso-bench">
+<span class="work-meta"><time datetime="2026-02">2026-02</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>ISO-Bench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/lossfunk.png" width="22" height="22" alt="" loading="lazy">Lossfunk</span></span></a>
+<span class="work-note" id="note-iso-bench">Real inference workloads for coding agents.</span></article><article class="card" data-search="Carnegie Mellon University University of Washington Benchmarks FlashInfer-Bench Benchmarks 2026-01 Real LLM serving workloads.">
+<a class="work-link" href="works/flashinfer-bench/" aria-describedby="note-flashinfer-bench">
+<span class="work-meta"><time datetime="2026-01">2026-01</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>FlashInfer-Bench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/cmu.png" width="22" height="22" alt="" loading="lazy">CMU</span><span class="org"><img src="marks/uw.png" width="22" height="22" alt="" loading="lazy">UW</span></span></a>
+<span class="work-note" id="note-flashinfer-bench">Real LLM serving workloads.</span></article><article class="card" data-search="Sakana AI Benchmarks robust-kbench Benchmarks 2025-09 Robustness-oriented evaluation.">
+<a class="work-link" href="works/robust-kbench/" aria-describedby="note-robust-kbench">
+<span class="work-meta"><time datetime="2025-09">2025-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>robust-kbench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/sakana.png" width="22" height="22" alt="" loading="lazy">Sakana AI</span></span></a>
+<span class="work-note" id="note-robust-kbench">Robustness-oriented evaluation.</span></article><article class="card" data-search="Tsinghua University Benchmarks TritonBench Benchmarks 2025-02 Triton operator generation evaluation.">
+<a class="work-link" href="works/tritonbench/" aria-describedby="note-tritonbench">
+<span class="work-meta"><time datetime="2025-02">2025-02</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>TritonBench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span></span></a>
+<span class="work-note" id="note-tritonbench">Triton operator generation evaluation.</span></article><article class="card" data-search="Stanford University Benchmarks KernelBench Benchmarks 2025-02 PyTorch-to-GPU operator benchmarks.">
+<a class="work-link" href="works/kernelbench/" aria-describedby="note-kernelbench">
+<span class="work-meta"><time datetime="2025-02">2025-02</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>KernelBench</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford</span></span></a>
+<span class="work-note" id="note-kernelbench">PyTorch-to-GPU operator benchmarks.</span></article><article class="card" data-search="University of Maryland, College Park Benchmarks ParEval Benchmarks 2024-01 Parallel-code generation benchmark.">
+<a class="work-link" href="works/pareval/" aria-describedby="note-pareval">
+<span class="work-meta"><time datetime="2024-01">2024-01</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>ParEval</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/umd.png" width="22" height="22" alt="" loading="lazy">U. Maryland</span></span></a>
+<span class="work-note" id="note-pareval">Parallel-code generation benchmark.</span></article></div></section><section class="lane model" data-lane="model" aria-labelledby="track-model">
+<header class="lane-head"><div class="mono">SYSTEMS / 05</div>
+<h2 id="track-model">Model optimization</h2><p>Graphs, fusion and model execution <span class="lane-count">6</span></p></header>
+<div class="cards"><article class="card" data-search="University of Washington Model Optimization VibeSys megakernels Graph Compilation and Fusion 2026-11 Builds a correct model-level megakernel before phase-guided optimization on B300, MI350X and Trainium2. Reports regressions on some platform/workload pairs.">
+<a class="work-link" href="works/vibesys-megakernels/" aria-describedby="note-vibesys-megakernels">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>VibeSys megakernels</strong>
+<span class="section-label">Model graph &amp; fusion</span>
+<span class="orgs"><span class="org"><img src="marks/uw.png" width="22" height="22" alt="" loading="lazy">UW</span></span></a>
+<span class="work-note" id="note-vibesys-megakernels">Builds a correct model-level megakernel before phase-guided optimization on B300, MI350X and Trainium2. Reports regressions on some platform/workload pairs.</span></article><article class="card" data-search="Together AI Model Optimization Together Compiler Graph Compilation and Fusion 2026-11 Engineering report on agent-driven model execution optimization; compares megakernels with CUDA Graph and PDL alternatives rather than treating wider fusion as a goal.">
+<a class="work-link" href="works/together-compiler/" aria-describedby="note-together-compiler">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Together Compiler</strong>
+<span class="section-label">Model graph &amp; fusion</span>
+<span class="orgs"><span class="org"><img src="marks/together.png" width="22" height="22" alt="" loading="lazy">Together AI</span></span></a>
+<span class="work-note" id="note-together-compiler">Engineering report on agent-driven model execution optimization; compares megakernels with CUDA Graph and PDL alternatives rather than treating wider fusion as a goal.</span></article><article class="card" data-search="Tsinghua University ModelBest Inc. Model Optimization ForgeMegakernel Graph Compilation and Fusion 2026-09 Compiles decode as model-specific megakernels using milestone knowledge and independent intermediate-state checks; includes SGLang integration tests.">
+<a class="work-link" href="works/forgemegakernel/" aria-describedby="note-forgemegakernel">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>ForgeMegakernel</strong>
+<span class="section-label">Model graph &amp; fusion</span>
+<span class="orgs"><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span><span class="org">ModelBest</span></span></a>
+<span class="work-note" id="note-forgemegakernel">Compiles decode as model-specific megakernels using milestone knowledge and independent intermediate-state checks; includes SGLang integration tests.</span></article><article class="card" data-search="RightNow AI Model Optimization AutoMegaKernel Graph Compilation and Fusion 2026-06 Generates a single CUDA megakernel with static checks and self-tuning; model decode evaluation is batch-1, not service throughput at load.">
+<a class="work-link" href="works/automegakernel/" aria-describedby="note-automegakernel">
+<span class="work-meta"><time datetime="2026-06">2026-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>AutoMegaKernel</strong>
+<span class="section-label">Model graph &amp; fusion</span>
+<span class="orgs"><span class="org"><img src="marks/rightnow.png" width="22" height="22" alt="" loading="lazy">RightNow AI</span></span></a>
+<span class="work-note" id="note-automegakernel">Generates a single CUDA megakernel with static checks and self-tuning; model decode evaluation is batch-1, not service throughput at load.</span></article><article class="card" data-search="City University of Hong Kong Model Optimization AgentCompile Graph Compilation and Fusion 2026-06 Compiler contracts constrain LLM-generated decode kernels; the compiler checks candidates and can fall back. The paper also evaluates integration into a CUDA serving runtime.">
+<a class="work-link" href="works/agentcompile/" aria-describedby="note-agentcompile">
+<span class="work-meta"><time datetime="2026-06">2026-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>AgentCompile</strong>
+<span class="section-label">Model graph &amp; fusion</span>
+<span class="orgs"><span class="org">CityUHK</span></span></a>
+<span class="work-note" id="note-agentcompile">Compiler contracts constrain LLM-generated decode kernels; the compiler checks candidates and can fall back. The paper also evaluates integration into a CUDA serving runtime.</span></article><article class="card" data-search="Advanced Micro Devices Tsinghua University Model Optimization DiffAgent / DiffBench Model Strategies 2026-01 Searches and composes diffusion acceleration techniques under end-to-end image-quality and latency criteria; the benchmark and agent are paired contributions.">
+<a class="work-link" href="works/diffagent-diffbench/" aria-describedby="note-diffagent-diffbench">
+<span class="work-meta"><time datetime="2026-01">2026-01</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>DiffAgent / DiffBench</strong>
+<span class="section-label">Model acceleration</span>
+<span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span></span></a>
+<span class="work-note" id="note-diffagent-diffbench">Searches and composes diffusion acceleration techniques under end-to-end image-quality and latency criteria; the benchmark and agent are paired contributions.</span></article></div></section><section class="lane infra" data-lane="infra" aria-labelledby="track-infra">
+<header class="lane-head"><div class="mono">SYSTEMS / 06</div>
+<h2 id="track-infra">End-to-end AI infra</h2><p>Serving, training and system evaluation <span class="lane-count">14</span></p></header>
+<div class="cards"><article class="card" data-search="NVIDIA University of Toronto End-to-End AI Infra μSmith Serving Systems 2026-12 Agents assemble per-model, hardware- and workload-specialized engines and optimize fusion and overlap. Published comparisons include throughput at matched per-user speed; not all baselines are same-run measurements.">
+<a class="work-link" href="works/musmith/" aria-describedby="note-musmith">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>μSmith</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="marks/toronto.png" width="22" height="22" alt="" loading="lazy">U. Toronto</span></span></a>
+<span class="work-note" id="note-musmith">Agents assemble per-model, hardware- and workload-specialized engines and optimize fusion and overlap. Published comparisons include throughput at matched per-user speed; not all baselines are same-run measurements.</span></article><article class="card" data-search="Peking University End-to-End AI Infra TimelyRT Serving Systems 2026-12 Non-agent compiler comparator: explicit logical time lets a compiler co-generate host scheduling and fused kernels, including buffer lifetimes and stream events.">
+<a class="work-link" href="works/timelyrt/" aria-describedby="note-timelyrt">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>TimelyRT</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org"><img src="marks/pku.png" width="22" height="22" alt="" loading="lazy">Peking U.</span></span></a>
+<span class="work-note" id="note-timelyrt">Non-agent compiler comparator: explicit logical time lets a compiler co-generate host scheduling and fused kernels, including buffer lifetimes and stream events.</span></article><article class="card" data-search="a2sys, Inc. Korea Advanced Institute of Science and Technology End-to-End AI Infra A2Optimizer Serving Systems 2026-11 Uses a CPU-based serving simulator to screen most code and configuration candidates; GPUs remain necessary for validation of the resulting candidates.">
+<a class="work-link" href="works/a2optimizer/" aria-describedby="note-a2optimizer">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>A2Optimizer</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org">a2sys</span><span class="org"><img src="marks/kaist.png" width="22" height="22" alt="" loading="lazy">KAIST</span></span></a>
+<span class="work-note" id="note-a2optimizer">Uses a CPU-based serving simulator to screen most code and configuration candidates; GPUs remain necessary for validation of the resulting candidates.</span></article><article class="card" data-search="ByteDance Imperial College London End-to-End AI Infra A-Train Training Systems 2026-11 Co-designs training recipes and implementations against a fixed quality target, using hidden validation traces and multiple evaluator fidelities.">
+<a class="work-link" href="works/a-train/" aria-describedby="note-a-train">
+<span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>A-Train</strong>
+<span class="section-label">Training stack</span>
+<span class="orgs"><span class="org"><img src="marks/bytedance.png" width="22" height="22" alt="" loading="lazy">ByteDance</span><span class="org">Imperial</span></span></a>
+<span class="work-note" id="note-a-train">Co-designs training recipes and implementations against a fixed quality target, using hidden validation traces and multiple evaluator fidelities.</span></article><article class="card" data-search="University of Chicago End-to-End AI Infra SEIS Serving Systems 2026-10 Reuses code and experience across sessions while changing mini-sglang end to end. The reported result is for Qwen3-0.6B on H100 under a single-request workload.">
+<a class="work-link" href="works/seis/" aria-describedby="note-seis">
+<span class="work-meta"><time datetime="2026-10">2026-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>SEIS</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org">UChicago</span></span></a>
+<span class="work-note" id="note-seis">Reuses code and experience across sessions while changing mini-sglang end to end. The reported result is for Qwen3-0.6B on H100 under a single-request workload.</span></article><article class="card" data-search="LinkedIn End-to-End AI Infra LinkedIn training agent stack Training Systems 2026-10 Separates PyTorch pipeline generation and migration (AutoTorch) from performance and quality experimentation (AutoResearch); reports real workflow completion with engineer review.">
+<a class="work-link" href="works/linkedin-training-agent-stack/" aria-describedby="note-linkedin-training-agent-stack">
+<span class="work-meta"><time datetime="2026-10">2026-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>LinkedIn training agent stack</strong>
+<span class="section-label">Training stack</span>
+<span class="orgs"><span class="org"><img src="marks/linkedin.png" width="22" height="22" alt="" loading="lazy">LinkedIn</span></span></a>
+<span class="work-note" id="note-linkedin-training-agent-stack">Separates PyTorch pipeline generation and migration (AutoTorch) from performance and quality experimentation (AutoResearch); reports real workflow completion with engineer review.</span></article><article class="card" data-search="University of Edinburgh Tencent Hunyuan End-to-End AI Infra InfraDev Infrastructure Benchmarks 2026-10 Uses real PR-derived multi-file tasks in Megatron-LM, vLLM and verl, with hidden probes that reveal integration and resource regressions.">
+<a class="work-link" href="works/infradev/" aria-describedby="note-infradev">
+<span class="work-meta"><time datetime="2026-10">2026-10</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>InfraDev</strong>
+<span class="section-label">System benchmark</span>
+<span class="orgs"><span class="org">Edinburgh</span><span class="org">Tencent Hunyuan</span></span></a>
+<span class="work-note" id="note-infradev">Uses real PR-derived multi-file tasks in Megatron-LM, vLLM and verl, with hidden probes that reveal integration and resource regressions.</span></article><article class="card" data-search="NVIDIA University of California, Berkeley End-to-End AI Infra SWE-Serve Infrastructure Benchmarks 2026-09 Evaluates repository-scale SGLang changes using hidden functional and regression tests, with end-to-end serving gates where applicable.">
+<a class="work-link" href="works/swe-serve/" aria-describedby="note-swe-serve">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>SWE-Serve</strong>
+<span class="section-label">System benchmark</span>
+<span class="orgs"><span class="org"><img src="marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="marks/berkeley.png" width="22" height="22" alt="" loading="lazy">UC Berkeley</span></span></a>
+<span class="work-note" id="note-swe-serve">Evaluates repository-scale SGLang changes using hidden functional and regression tests, with end-to-end serving gates where applicable.</span></article><article class="card" data-search="Alibaba Group End-to-End AI Infra Herschel Production Feedback 2026-09 Turns on production tracing on demand, reconstructs cross-process dependencies and uses agents to implement and test fixes with expert review before deployment.">
+<a class="work-link" href="works/herschel/" aria-describedby="note-herschel">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Herschel</strong>
+<span class="section-label">Production profiling</span>
+<span class="orgs"><span class="org"><img src="marks/alibaba.png" width="22" height="22" alt="" loading="lazy">Alibaba</span></span></a>
+<span class="work-note" id="note-herschel">Turns on production tracing on demand, reconstructs cross-process dependencies and uses agents to implement and test fixes with expert review before deployment.</span></article><article class="card" data-search="Advanced Micro Devices End-to-End AI Infra TraceLens Agent Production Feedback 2026-08 Turns framework and GPU traces into structured attribution, operator rooflines, communication diagnostics and recommendations. The analysis agent does not itself ship optimized code.">
+<a class="work-link" href="works/tracelens-agent/" aria-describedby="note-tracelens-agent">
+<span class="work-meta"><time datetime="2026-08">2026-08</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>TraceLens Agent</strong>
+<span class="section-label">Production profiling</span>
+<span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span></span></a>
+<span class="work-note" id="note-tracelens-agent">Turns framework and GPU traces into structured attribution, operator rooflines, communication diagnostics and recommendations. The analysis agent does not itself ship optimized code.</span></article><article class="card" data-search="Advanced Micro Devices End-to-End AI Infra Hyperloom Serving Systems 2026-07 Profiles and improves AMD serving configuration, framework code and kernels. Remeasures accepted candidates end to end; its later Forge backend is indexed separately.">
+<a class="work-link" href="works/hyperloom/" aria-describedby="note-hyperloom">
+<span class="work-meta"><time datetime="2026-07">2026-07</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Hyperloom</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span></span></a>
+<span class="work-note" id="note-hyperloom">Profiles and improves AMD serving configuration, framework code and kernels. Remeasures accepted candidates end to end; its later Forge backend is indexed separately.</span></article><article class="card" data-search="Advanced Micro Devices End-to-End AI Infra Arbor Production Feedback 2026-06 Compares search policies over a reversible tree of system changes with common tools and end-to-end validation; covers both serving and training.">
+<a class="work-link" href="works/arbor/" aria-describedby="note-arbor">
+<span class="work-meta"><time datetime="2026-06">2026-06</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>Arbor</strong>
+<span class="section-label">Production profiling</span>
+<span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span></span></a>
+<span class="work-note" id="note-arbor">Compares search policies over a reversible tree of system changes with common tools and end-to-end validation; covers both serving and training.</span></article><article class="card" data-search="AI Safety and Alignment Group (ELLIS Tübingen and MPI-IS) End-to-End AI Infra InferenceBench Infrastructure Benchmarks 2026-05 One-H100, time-budgeted inference-server optimization across prefill, decode and concurrency objectives; includes a simple hyperparameter-search comparator.">
+<a class="work-link" href="works/inferencebench/" aria-describedby="note-inferencebench">
+<span class="work-meta"><time datetime="2026-05">2026-05</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>InferenceBench</strong>
+<span class="section-label">System benchmark</span>
+<span class="orgs"><span class="org">AISA Group</span></span></a>
+<span class="work-note" id="note-inferencebench">One-H100, time-budgeted inference-server optimization across prefill, decode and concurrency objectives; includes a simple hyperparameter-search comparator.</span></article><article class="card" data-search="Google University of Maryland, College Park End-to-End AI Infra ASAP Training Systems 2025-11 Combines profiling, roofline analysis and agents to propose sharding changes for distributed LLM training. Separates agent recommendations from additional human tuning.">
+<a class="work-link" href="works/asap/" aria-describedby="note-asap">
+<span class="work-meta"><time datetime="2025-11">2025-11</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>ASAP</strong>
+<span class="section-label">Training stack</span>
+<span class="orgs"><span class="org"><img src="marks/google.png" width="22" height="22" alt="" loading="lazy">Google</span><span class="org"><img src="marks/umd.png" width="22" height="22" alt="" loading="lazy">U. Maryland</span></span></a>
+<span class="work-note" id="note-asap">Combines profiling, roofline analysis and agents to propose sharding changes for distributed LLM training. Separates agent recommendations from additional human tuning.</span></article></div></section></div>
+</main>
+<div id="preview" role="presentation" aria-hidden="true" hidden></div>
+<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+</body></html>

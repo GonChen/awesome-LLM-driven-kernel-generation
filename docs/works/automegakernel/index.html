@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoMegaKernel | Awesome KAgent</title>
+<meta name="description" content="Generates a single CUDA megakernel with static checks and self-tuning; model decode evaluation is batch-1, not service throughput at load.">
+<link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/automegakernel/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell top-inner">
+  <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
+  <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
+</div></header>
+
+<main class="shell detail model" id="main">
+<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-model">Model optimization</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>Graph Compilation and Fusion</div><h1>AutoMegaKernel</h1>
+<p>Generates a single CUDA megakernel with static checks and self-tuning; model decode evaluation is batch-1, not service throughput at load.</p><span class="orgs"><span class="org"><img src="../../marks/rightnow.png" width="22" height="22" alt="" loading="lazy">RightNow AI</span></span></header>
+<div class="detail-grid">
+<div>
+<section class="panel"><h2>What this work contributes</h2><p>Synthesizes a CUDA megakernel and applies static checks plus tuning to produce a runnable model decode path.</p></section>
+<section class="panel"><h2>How to read the evidence</h2><p>Its primary measurement is batch-1 model decode, not service behavior under mixed traffic or higher concurrency.</p><p class="reading-rule">Compare the entire measured model region or step at the same precision, batch, context and quality. An individual operator gain does not establish end-to-end benefit.</p></section>
+<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2606.09682">Primary reference</a><small>arxiv.org</small></li></ul></section>
+</div>
+<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
+<dt>Catalog date</dt><dd><time datetime="2026-06">2026-06</time></dd>
+<dt>Track</dt><dd>Model optimization</dd><dt>Focus</dt><dd>Graph Compilation and Fusion</dd>
+<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/rightnow.png" width="22" height="22" alt="" loading="lazy">RightNow AI</span></span></dd>
+</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
+<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../vibesys-megakernels/">VibeSys megakernels</a></li><li><a class="" href="../together-compiler/">Together Compiler</a></li><li><a class="" href="../forgemegakernel/">ForgeMegakernel</a></li><li><a class="" href="../agentcompile/">AgentCompile</a></li></ul></section></aside>
+</div></main>
+<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+</body></html>
