@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2025–2026：从自动生成正确 GPU Kernel，到以更少 Agent token 优化模型执行图和推理引擎。">
+<title>从生成 Kernel 到优化推理引擎 | CoolGPU 技术胶片</title>
+<style>
+:root{color-scheme:dark;--bg:#090f1a;--panel:#131e30;--ink:#edf4ff;--muted:#adbed7;--dim:#8399b7;--line:#324665;--azure:#83d6ff;--mint:#78f0c3;--gold:#ffcb84;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--bg)}body{margin:0;color:var(--ink);font:clamp(16px,1.35vw,23px)/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--azure);text-underline-offset:.18em}a:hover{color:var(--mint)}a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button{color:inherit;background:var(--panel);border:1px solid var(--line);font:inherit;font-size:14px;padding:8px 12px;border-radius:7px;cursor:pointer;min-height:40px}button:hover{border-color:var(--azure)}button:disabled{opacity:.45;cursor:default}
+nav{position:sticky;top:0;z-index:5;background:#0c1320f7;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(14px,calc((100vw - 1440px)/2));min-height:58px}nav a{font:.72rem var(--mono);letter-spacing:.12em;text-decoration:none;color:var(--muted);white-space:nowrap}nav .controls{display:flex;align-items:center;gap:7px}#counter{font:700 .72rem var(--mono);min-width:61px;text-align:center;white-space:nowrap}progress{position:fixed;top:57px;left:0;width:100%;height:2px;appearance:none;border:0;background:transparent;z-index:6}progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:var(--mint)}progress::-moz-progress-bar{background:var(--mint)}
+main{width:min(1440px,calc(100% - 30px));margin:18px auto 32px}.page{scroll-margin-top:72px;position:relative;isolation:isolate;min-height:min(calc(100dvh - 104px),850px);padding:clamp(22px,4vw,70px);margin:0 0 18px;border:1px solid #2b3b57;border-radius:20px;background:linear-gradient(140deg,#111e34 0%,#0d1626 58%,#101a2e 100%);display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}.page::before{content:"";position:absolute;z-index:-1;inset:0;opacity:.36;pointer-events:none;background:radial-gradient(circle at 82% 0%,#22547355,transparent 44%),radial-gradient(#86b4ee3a .65px,transparent .65px);background-size:auto,24px 24px;mask-image:linear-gradient(130deg,transparent 20%,#000)}.page.chapter{background:linear-gradient(135deg,#0e292b,#132335 68%,#122639)}
+h1,h2,h3,p,ol,ul,figure{margin:0}h1,h2{font-weight:800;letter-spacing:-.044em;line-height:1.14}h1{font-size:clamp(36px,5.8vw,94px);max-width:18ch}h2{font-size:clamp(27px,3.8vw,62px);margin:.24em 0 .32em}h3{font-size:clamp(18px,1.65vw,27px);line-height:1.24;margin:0 0 .38em}.eyebrow{color:var(--mint);font:700 .72rem/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;margin-bottom:.8rem}.lead{font-size:clamp(17px,1.66vw,27px);color:var(--muted);max-width:58ch;margin:.4em 0 1.1em}.hero .lead{margin-top:1.2em}.accent{color:var(--mint)}.hot{color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:clamp(9px,1.4vw,21px);margin:.8em 0}.three{--n:3}.four{--n:4}.box{border:1px solid var(--line);border-radius:12px;padding:clamp(12px,1.6vw,23px);background:#182740c4}.box small{font:700 .66rem var(--mono);color:var(--azure);letter-spacing:.07em;display:block;margin-bottom:.45rem}.box p,.box li{font-size:.86em;color:var(--muted)}.box ul{padding-left:1.1em}.box h3 strong{color:var(--mint)}.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:.7em 0}.flow span{padding:.45em .75em;border-radius:8px;background:#1b3046;border:1px solid #3d596f;font-weight:650;flex:1 1 auto;min-width:7ch;text-align:center}.flow i{font-style:normal;align-self:center;color:var(--mint)}.call{border-left:4px solid var(--gold);padding:.48em .8em;background:#ffcb8412;margin:.85em 0 0;font-size:.87em;color:#f8dfb8}.sources{margin-top:1.12em;color:var(--dim);font-size:.70em}.sources a{margin-right:.7em}.caption{font-size:.74em;color:var(--muted);margin-top:.45em}
+table{border-collapse:collapse;width:100%;font-size:.80em;margin:.8em 0 .5em}th,td{padding:.42em .55em;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mint);background:#14293c}td{color:var(--muted)}td:first-child{color:var(--ink)}table caption{margin-bottom:.35em;text-align:left;color:var(--muted)}.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid var(--mint)}.bar-set{margin:.68em 0}.bar-row{display:grid;grid-template-columns:minmax(6.8em,22%) 1fr 4em;gap:.6em;align-items:center;margin:.32em 0;font-size:.86em}.track{height:.75em;border-radius:4px;background:#20314b}.fill{height:100%;width:var(--w);background:var(--azure);border-radius:4px}.fill.win{background:var(--mint)}.fill.warn{background:var(--gold)}.value{font:700 .86em var(--mono);text-align:right;white-space:nowrap}
+details.note{font-size:.75em;margin-top:.55em;color:var(--muted)}details.note summary{cursor:pointer;color:var(--azure);width:fit-content}details.note p{margin-top:.4em;max-width:85ch}
+dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:15px;width:min(660px,calc(100% - 32px));max-height:82dvh;padding:20px 24px}dialog::backdrop{background:#0009}dialog header{display:flex;align-items:center;justify-content:space-between;gap:8px}dialog ol{padding-left:1.8em}dialog li{padding:.22em 0;font-size:.87em}.keyboard{display:block;color:var(--muted);font-size:.71em;margin-top:1.2rem}
+@media(max-width:760px){nav a{display:none}nav{justify-content:center}.page{min-height:0;padding:23px 17px;justify-content:flex-start;border-radius:14px}.hero{min-height:60dvh;justify-content:center}.grid,.three,.four{--n:1}.flow span{min-width:0}.flow i{font-size:.75em}.bar-row{grid-template-columns:minmax(5.5em,25%) 1fr 3.8em}.scroll table{min-width:530px}.keyboard{display:none}}
+@media print{@page{size:landscape;margin:0}html,body{background:#fff;color:#142039;font-size:11pt}nav,progress,dialog,.keyboard,.note{display:none!important}main{width:auto;margin:0}.page,.page[hidden]{display:flex!important;min-height:190mm;height:190mm;break-after:page;margin:0;border:0;border-radius:0;background:#fff!important;padding:11mm 16mm}.page:last-child{break-after:auto}.page::before{display:none}.eyebrow,.accent,th{color:#135c40}.box,th,.flow span{background:#e8eef6;color:#142039}.lead,.box p,.box li,td,.caption,.sources{color:#314864}.call{color:#62430c}.page a{color:#14577c}h1{font-size:31pt}h2{font-size:25pt}h3{font-size:15pt}.grid{margin:.5em 0}.box{padding:9px}.flow i{color:#135c40}}
+</style>
+</head>
+<body>
+<nav aria-label="胶片工具栏">
+<a href="https://awesome-kagent.coolgpu.cn/">COOLGPU / RESEARCH</a>
+<div class="controls" hidden><button id="prev" type="button" aria-label="上一页">←</button><output id="counter" aria-live="polite"></output><button id="next" type="button" aria-label="下一页">→</button><button id="index" type="button">目录</button><button id="all" type="button" aria-pressed="false">通览</button><button id="full" type="button">全屏</button><button id="print" type="button">打印</button></div>
+</nav>
+<progress id="progress" aria-label="放映进度" hidden></progress>
+<main id="slides">
+<section class="page hero chapter" id="cover">
+<div class="eyebrow">CoolGPU Research / 2025—2026</div>
+<h1>从生成 Kernel<br>到<span class="accent">优化推理引擎</span></h1>
+<p class="lead">GPU 工程与 Agent 工程的两年演进：从把代码写对，到用更少的 Agent token，找到更接近硬件上限的实现。</p>
+<div class="flow" aria-label="四级优化对象"><span>正确 Kernel</span><i>→</i><span>高效 Kernel</span><i>→</i><span>模型执行图</span><i>→</i><span>推理引擎</span></div>
+<p class="caption">选取能解释能力跃迁的里程碑，不做榜单。资料截至 2026-12-17。</p>
+<p class="keyboard">← → 翻页 · O 目录 · F 全屏 · 可打印为 PDF</p>
+</section>
+
+<section class="page" id="two-axes">
+<div class="eyebrow">01 / 主线</div>
+<h2>两条轴：工程化对象 × 执行方式</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="演进对照表"><table>
+<thead><tr><th scope="col">工程重心</th><th scope="col">Agent 如何工作</th><th scope="col">GPU 工程对应</th><th scope="col">典型失效点</th></tr></thead>
+<tbody>
+<tr><td>Prompt engineering</td><td>单 session，给出目标、参考和约束</td><td>从 PyTorch 参考写出 CUDA/Triton</td><td>编不过、数值错、没有硬件反馈</td></tr>
+<tr><td>Harness engineering</td><td>可重放的编译、测试、计时、profiling loop</td><td>反复改 kernel；依据证据接受或拒绝</td><td>投机通过测试、迷失在巨大搜索空间</td></tr>
+<tr><td>Graph engineering</td><td>管理任务依赖、状态、角色、并行与合并门禁</td><td>协同改算子、模型执行图、请求调度与部署</td><td>归因困难，局部增益合并后消失</td></tr>
+</tbody></table></div>
+<p class="call">这是演讲的分析框架，不是严格年表：一个 session 也能跑 loop；agent team 可优化单个算子；模型图、Agent 工作流图、CUDA Graph 三者不是同一张图。</p>
+</section>
+
+<section class="page" id="timeline">
+<div class="eyebrow">02 / 里程碑地图</div>
+<h2>每一代都换了验收线</h2>
+<div class="grid four">
+<div class="box"><small>2025 / RUN</small><h3>生成正确</h3><p>KernelBench；NVIDIA + DeepSeek-R1。编译、数值比对、重试把偶然成功变成可测能力。</p></div>
+<div class="box"><small>2025–26 / OPTIMIZE</small><h3>优化 Kernel</h3><p>GEAK 与 KDA。把工具、验证、诊断、回归纳入同一工程闭环。</p></div>
+<div class="box"><small>2026 / SEARCH</small><h3>更快、更省 token</h3><p>SOL-ExecBench 定义离上限多远；EAT 改协作方式；QiMeng 改搜索表示。</p></div>
+<div class="box"><small>2026 / COMPOSE</small><h3>优化模型与引擎</h3><p>VibeSys 与 Together 比执行计划；Hyperloom、μSmith、FleetRSI 把服务与实验本身纳入目标。</p></div>
+</div>
+<p class="call">SWE-KERNEL-BENCH 补了一条贯穿全程的证据线：用人工合入的实现验收，并把模型、harness 和硬件拆开比较。</p>
+<p class="sources"><a href="https://awesome-kagent.coolgpu.cn/">完整图谱与逐项资料 ↗</a><a href="https://arxiv.org/abs/2601.15727">Kernel 综述 ↗</a></p>
+</section>
+
+<section class="page" id="correctness">
+<div class="eyebrow">03 / 第一关 · 2025</div>
+<h2>能写出代码，和能交付正确 Kernel</h2>
+<p class="lead">KernelBench 让任务变成可判定问题：参考实现、输入、输出与计时。NVIDIA 的 DeepSeek-R1 案例把 GPU 验证结果送回模型。</p>
+<div class="flow"><span>参考实现 + Prompt</span><i>→</i><span>候选代码</span><i>→</i><span>编译 + 参考比对</span><i>↺</i><span>失败反馈与修正</span></div>
+<div class="grid"><div class="box"><h3>能证明什么</h3><p>NVIDIA 报告在 H100 闭环下，KernelBench Level 1 达到 100%、Level 2 达到 96% 数值正确率。这里是正确率，不是跑赢强基线的比例。</p></div><div class="box"><h3>仍会错在哪里</h3><p>样例通过不能覆盖变长、空张量、容差边界、非连续布局或潜在竞态。候选还可能绕回框架参考，而没有真正产生更快实现。</p></div></div>
+<p class="sources"><a href="https://arxiv.org/abs/2502.10517">KernelBench 原论文 ↗</a><a href="https://developer.nvidia.com/blog/automating-gpu-kernel-generation-with-deepseek-r1-and-inference-time-scaling/">NVIDIA 实验 ↗</a></p>
+</section>
+
+<section class="page" id="harness">
+<div class="eyebrow">04 / 第二关 · 2025–2026</div>
+<h2>优化闭环：让测量决定下一次改什么</h2>
+<div class="grid three">
+<div class="box"><small>GEAK / AMD ROCm</small><h3>把生成和验证拆开</h3><p>迭代生成、反思、评测、优化，让实际编译、正确性和 GPU timing 进入反馈环，而不是只靠代码推断。</p></div>
+<div class="box"><small>KDA / NVIDIA</small><h3>把专家工作流写进 harness</h3><p>围绕研究、实现、验证、profiling 和复盘组织工作。KDA² 是把这套方法用到 Kimi Delta Attention，算法和 Agent 同名但不同物。</p></div>
+<div class="box"><small>JUSTGOAL / 对照</small><h3>验证你的 harness 有没有用</h3><p>允许模型从目标自己搭优化 loop。至少同模型、同工具可用性、同预算对比，再决定是否保留专用流程。</p></div>
+</div>
+<p class="call">缺陷：计时给的是结果；profiling 常给的是症状。一次次改 tile、pipeline 或向量化，可能只是在局部最优附近消耗 token。</p>
+<p class="sources"><a href="https://arxiv.org/abs/2507.23194">GEAK ↗</a><a href="https://github.com/NVlabs/kda">KDA ↗</a><a href="https://arxiv.org/abs/2610.36434">JustGoal ↗</a></p>
+</section>
+
+<section class="page" id="evaluation">
+<div class="eyebrow">05 / 评测 · 2026.12</div>
+<h2>正确只是门票，下一关是追上已合入实现</h2>
+<p class="lead">IBM SWE-KERNEL-BENCH：160 个独立 Kernel 任务来自 10 个项目，带人工合入的优化实现（gold）。</p>
+<div class="grid">
+<div class="box"><h3>Harness 是自变量</h3><p>同模型、同任务，在允许 GPU 工具时改用 mini-SWE-agent：Opus 5 的 gold pass 提升 <strong>10.0 个百分点</strong>，GPT-5.6 Sol 提升 <strong>1.3 个百分点</strong>。</p></div>
+<div class="box"><h3>硬件也是自变量</h3><p>同一组 106 个兼容任务，A100 上 GPT 63% 对 Opus 48%；H100 上 GPT 39% 对 Opus 58%。次序反转。</p></div>
+</div>
+<p class="call">Gold pass 要求测试正确且几何平均性能达到 gold。它不是每个 shape 都不退化；公开 PR 也不能排除训练数据记忆。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.21630v1">IBM 原论文 · 表 12、14 ↗</a><a href="https://github.com/IBM/swe-kernel-bench/releases/tag/v0.1.1">v0.1.1 复现材料 ↗</a></p>
+</section>
+
+<section class="page" id="physics">
+<div class="eyebrow">06 / 第三关 · 2026</div>
+<h2>逼近上限：先知道还剩多少空间</h2>
+<div class="grid">
+<div class="box"><small>REFERENCE / 实测</small><h3>对强基线快几倍？</h3><p><code>T_ref / T_candidate</code>。基线分清 eager、torch.compile、厂商库和当前线上 dispatch；同精度、shape、设备和测法。</p></div>
+<div class="box"><small>BOUND / 建模</small><h3>离理论下界还有多远？</h3><p>同一工作量和计时边界下，用 <code>T_bound / T_measured</code> 判断余量。最简模型从计算与数据搬运下界取 max；依赖、同步和并行不足需额外建模，不能把估计当实测。</p></div>
+</div>
+<p class="call">SOL-ExecBench 是以硬件限制为参照的执行评测，不是优化器。对某个输入接近目标上限，不意味着服务、其他形状或其他 GPU 都接近上限。</p>
+<p class="sources"><a href="https://research.nvidia.com/benchmarks/sol-execbench/blog/introducing-sol-execbench">NVIDIA SOL-ExecBench ↗</a><a href="https://arxiv.org/abs/2606.26383">SOLAR · 端到端性能上限分析 ↗</a></p>
+</section>
+
+<section class="page" id="teams">
+<div class="eyebrow">07 / 让搜索团队也可被优化 · 2026.10</div>
+<h2>EAT：局部最优时，换的可能是团队</h2>
+<p class="lead">MLA paged decode：论文观察到单 Agent 在 WGMMA 路径反复失败后偏向较简单的 WMMA。Evolving Agent Teams 让 supervisor 按当前失败模式调整角色与工作流。</p>
+<figure class="bar-set" aria-label="EAT MLA 对照：单 Agent 0.51 倍，同预算 0.74 倍，追加预算 1.21 倍">
+<div class="bar-row"><span>Claude Code</span><div class="track"><div class="fill" style="--w:39.2%"></div></div><span class="value">0.51×</span></div>
+<div class="bar-row"><span>EAT · 同预算</span><div class="track"><div class="fill win" style="--w:56.9%"></div></div><span class="value">0.74×</span></div>
+<div class="bar-row"><span>EAT · 追加预算</span><div class="track"><div class="fill warn" style="--w:93.1%"></div></div><span class="value">1.21×</span></div>
+<figcaption class="caption">作者报告的平均速度，H100、47 个 DeepSeek-V3 MLA 工作负载，FlashInfer run() = 1；不含可缓存的 plan()。</figcaption>
+</figure>
+<p class="call">同预算下仍没赢生产实现。追加预算后赢 36/47，另外 11 个仍慢。团队规模不是指标；预算与验收条件才是。</p>
+<p class="sources"><a href="https://arxiv.org/html/2610.36848v1">Evolving Agent Teams · 图 1、§4 ↗</a></p>
+</section>
+
+<section class="page" id="tokens">
+<div class="eyebrow">08 / 省 Agent token · 2026.12</div>
+<h2>QiMeng：先搜执行计划，再写 CUDA</h2>
+<div class="flow"><span>PlanDSL 表达数据流</span><i>→</i><span>FPA 评估与剪枝</span><i>→</i><span>按计划实现</span><i>→</i><span>真实 GPU 校验与调优</span></div>
+<figure class="bar-set" aria-label="A800 DSA 案例：AKO 20.84M token，QiMeng 2.52M token">
+<div class="bar-row"><span>AKO</span><div class="track"><div class="fill" style="--w:100%"></div></div><span class="value">20.84M</span></div>
+<div class="bar-row"><span>QiMeng</span><div class="track"><div class="fill win" style="--w:12.1%"></div></div><span class="value">2.52M</span></div>
+<figcaption class="caption">A800：DeepSeek Sparse Attention 单项，按论文表 26 端到端计数，约少 88%；图 5 的终点速度提升倍数分别为 46.8× / 75.6×（沿用该图的归一基准）。这是优化过程的模型 token，不是服务输出 token。</figcaption>
+</figure>
+<p class="call">排序好不等于绝对时间准。A800 的 GDN decode 变体，B=64 预测 12.17×、实测 2.53×；B=1 基本持平。用分析剪枝，用实测晋级。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.18369v1">QiMeng-KernelAgent · 图 5、§6.2、表 26 ↗</a></p>
+</section>
+
+<section class="page" id="budget">
+<div class="eyebrow">09 / 省 token 的工程做法</div>
+<h2>别只报最优速度：画出「预算 → 最佳已验证性能」</h2>
+<div class="grid three">
+<div class="box"><small>少试无效方案</small><h3>重塑搜索空间</h3><p>让计划表达 warp 角色、搬运与同步，先排除非法和无收益变体。用静态分析或 trace 缩小候选，不让文本模型无限试错。</p></div>
+<div class="box"><small>少重复已有工作</small><h3>复用可验证的经验</h3><p>按算子、架构、shape 记录参数、收益和失败条件。换设备先验证旧策略；避免把过时经验当规则。</p></div>
+<div class="box"><small>少浪费测量资源</small><h3>分层晋级实验</h3><p>快速正确性与代表 shape → 完整隐藏矩阵 → 回放真实请求。只给有希望的候选更长上下文和完整 GPU 预算。</p></div>
+</div>
+<p class="call">建议主指标：到同一性能门槛的输入/输出 token、GPU-hours、墙钟时间；附未达标比例。缓存输入不要重复计数，跨模型另报价格与推理配置。</p>
+<p class="sources"><a href="https://arxiv.org/abs/2608.12629">CAKE · 类型化调度 ↗</a><a href="https://arxiv.org/abs/2611.19230">CompoundingKernel · 复用搜索经验 ↗</a></p>
+</section>
+
+<section class="page chapter" id="model">
+<div class="eyebrow">10 / 从一个算子到一张图 · 2026</div>
+<h2>模型级：优化的是整个 forward 或 decode step</h2>
+<div class="grid three">
+<div class="box"><small>保持边界</small><h3>更快的单算子</h3><p>换成更好的实现或 dispatch。是最易隔离、测试和回滚的起点。</p></div>
+<div class="box"><small>改变边界</small><h3>融合并重排</h3><p>减少 host launch / 中间张量 HBM 往返，调整跨算子数据布局，或重叠计算与通信。</p></div>
+<div class="box"><small>跨过边界</small><h3>选择执行方案</h3><p>原子算子、区域融合、megakernel、CUDA Graph、PDL 都是候选；看临界路径，不优化 launch 数字本身。</p></div>
+</div>
+<p class="call">模型级验收：参考输出/中间状态 + 整步时间 + shape 扫描。寄存器压力、SM 资源争用或同步等待，可能抵消少 launch 的收益。</p>
+</section>
+
+<section class="page" id="megakernel">
+<div class="eyebrow">11 / 同一时期的两条路 · 2026.11</div>
+<h2>VibeSys 做融合；Together 让融合参与竞选</h2>
+<div class="grid">
+<div class="box"><small>UW / VIBESYS</small><h3>先单 launch 跑对，再分阶段优化</h3><p>在多模型、三种设备上让 Agent 做 megakernel，以独立正确性验收和分段计时推进。作者报告 Waypoint 在 B300 和 Trainium2 仅为最强非 Agent 基线的 <strong>0.92× / 0.77×</strong>；大矩阵计算占主导时，launch 未必是痛点。</p></div>
+<div class="box"><small>TOGETHER / CONTINUAL COMPILATION</small><h3>不必把所有算子融合才消掉开销</h3><p>其 Llama 1B 对照中，用默认 Inductor kernel + CUDA Graph + PDL 获得手写 megakernel 的 <strong>98%</strong> 性能（文中 975 TPS 的对照）。再由 compiler/harness 选择跨算子的计划。</p></div>
+</div>
+<p class="call">各报各的设备、模型、配置与基线，不能当横向排名。推荐在同一 decode workload 上对比强编译基线、局部融合、整步融合，再设回退。</p>
+<p class="sources"><a href="https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/">VibeSys 技术报告 · 图 4 ↗</a><a href="https://www.together.ai/blog/road-to-together-compiler">Together 技术对照 ↗</a></p>
+</section>
+
+<section class="page" id="engine">
+<div class="eyebrow">12 / 第四关 · 推理引擎</div>
+<h2>从「给引擎换零件」到「重组引擎」</h2>
+<div class="grid">
+<div class="box"><small>HYPERLOOM / 在现有栈内优化</small><h3>Configuration → Framework → Kernel</h3><p>从服务配置、框架代码追到 AMD 热点算子，委派给 GEAK 或 KernelForge 后端，再回到端到端重测。KernelForge 是可选后端，不是必跑的第二阶段。</p></div>
+<div class="box"><small>μSMITH / 按模型与工作负载定制</small><h3>从执行计划到部署策略</h3><p>Agent 可改模型执行的融合、重叠与部署组合。比较吞吐与每用户生成速度的 Pareto 前沿；论文有同类部署拆分，也有拿已发表结果作基线的部分。</p></div>
+</div>
+<p class="call">服务验收要固定模型/权重、精度、输入输出长度或真实 trace，报 TTFT、TPOT、p95 和单位 GPU 吞吐；是否使用 MTP、TP/EP、聚合/解耦都要交代。</p>
+<p class="sources"><a href="https://github.com/AMD-AGI/Hyperloom">Hyperloom 工程与代码 ↗</a><a href="https://arxiv.org/html/2612.02898v1">μSmith 原论文 ↗</a></p>
+</section>
+
+<section class="page" id="fleet">
+<div class="eyebrow">13 / 引擎优化的下一瓶颈 · 2026.12</div>
+<h2>FleetRSI 与 RSInfer：优化「做实验」的速度</h2>
+<div class="flow"><span>Agent 并行提出改动</span><i>→</i><span>分配 GPU 验证</span><i>→</i><span>热态测试 + 合并</span><i>→</i><span>失败回滚</span></div>
+<div class="grid">
+<div class="box"><h3>22.3 vs 35.2 min</h3><p>FleetRSI 在同为 64 张 H20 的策略对照中，到达同一个 285 tok/s/GPU 门槛更快。Agent 数并未匹配。这是优化墙钟时间；最终吞吐比 stock SGLang 高 35.9% 是另一条比较。</p></div>
+<div class="box"><h3>1.00–2.22 s</h3><p>RSInfer 报告支持的单 GPU 代码/配置热更新耗时，靠常驻状态与可重载逻辑分离，配套多 rank 回滚及冷启动复核。这是迭代耗时，不是单 token 延迟。</p></div>
+</div>
+<p class="call">图工程的难题是隔离、归因和合并：两个补丁各自通过，不保证合并后仍快；保留可回滚基线并做组合回放。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.16214v1">FleetRSI · §5.2 ↗</a><a href="https://arxiv.org/abs/2612.05815v3">RSInfer v3 ↗</a></p>
+</section>
+
+<section class="page" id="practice">
+<div class="eyebrow">14 / 给算子库团队的落地顺序</div>
+<h2>先把验收做扎实，再放大 Agent 的改动范围</h2>
+<div class="grid three">
+<div class="box"><small>01 / 算子</small><h3>从两类任务起跑</h3><p>选择带变长与 cache 边界的 DSA/MLA，以及带路由负载变化的 MoE FFN。先建立独立数值验收、强基线、隐藏 shape 与耗时记录。</p></div>
+<div class="box"><small>02 / 模型</small><h3>只晋级临界路径上的收益</h3><p>固定权重和精度，对比整步 decode；覆盖 batch、context 和关键状态。只在赢的范围启用新路径，保留 dispatch fallback。</p></div>
+<div class="box"><small>03 / 引擎</small><h3>从 trace 看真实性能</h3><p>用真实请求分布扫并发，固定延迟 SLO 看吞吐。候选隔离，重放冷/热态，保留回滚和可重复实验记录。</p></div>
+</div>
+<p class="call">每次实验同时记两个账本：交付账本（正确率、p95、吞吐、覆盖）和探索账本（tokens、GPU-hours、墙钟时间、失败类型）。</p>
+<details class="note"><summary>讲者提示：下一轮该做的对照</summary><p>定同模型、同可用工具、同预算，比较一个目标型单 Agent、一个诊断闭环和一个分工团队。报告到同一门槛的成本，不只给赢家；Agent 没达标也保留曲线与失败记录。</p></details>
+</section>
+
+<section class="page chapter" id="closing">
+<div class="eyebrow">15 / 总结</div>
+<h2>真正演进的是<span class="accent">反馈、行动和验收</span></h2>
+<div class="grid three">
+<div class="box"><h3>Prompt</h3><p>把约束说清楚，写出可验证的候选。</p></div>
+<div class="box"><h3>Harness</h3><p>把编译、测量、独立校验和预算做成可信循环。</p></div>
+<div class="box"><h3>Graph</h3><p>把更多可改动对象纳入同一优化过程，同时控制依赖、风险和回退。</p></div>
+</div>
+<p class="lead">最终看的是：在相同质量与服务目标下，能不能用更少的探索成本，稳定获得更好的性能。</p>
+<p class="sources"><a href="https://awesome-kagent.coolgpu.cn/">延伸阅读 · Awesome KAgent 图谱 ↗</a><a href="#references">来源索引 →</a></p>
+</section>
+
+<section class="page" id="references">
+<div class="eyebrow">Appendix / 一手资料</div>
+<h2>来源索引与比较口径</h2>
+<div class="grid three">
+<div class="box"><h3>生成 / 闭环</h3><p><a href="https://arxiv.org/abs/2502.10517">KernelBench</a> · <a href="https://developer.nvidia.com/blog/automating-gpu-kernel-generation-with-deepseek-r1-and-inference-time-scaling/">NVIDIA workflow</a> · <a href="https://arxiv.org/abs/2507.23194">GEAK</a> · <a href="https://github.com/NVlabs/kda">KDA</a> · <a href="https://arxiv.org/abs/2610.36434">JustGoal</a></p></div>
+<div class="box"><h3>上限 / 成本</h3><p><a href="https://arxiv.org/html/2612.21630v1">SWE-KERNEL-BENCH</a> · <a href="https://arxiv.org/abs/2603.19173">SOL-ExecBench</a> · <a href="https://arxiv.org/html/2610.36848v1">EAT</a> · <a href="https://arxiv.org/html/2612.18369v1">QiMeng</a> · <a href="https://arxiv.org/abs/2608.12629">CAKE</a></p></div>
+<div class="box"><h3>模型 / 服务</h3><p><a href="https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/">VibeSys</a> · <a href="https://www.together.ai/blog/road-to-together-compiler">Together</a> · <a href="https://github.com/AMD-AGI/Hyperloom">Hyperloom</a> · <a href="https://arxiv.org/html/2612.02898v1">μSmith</a> · <a href="https://arxiv.org/html/2612.16214v1">FleetRSI</a> · <a href="https://arxiv.org/abs/2612.05815v3">RSInfer</a></p></div>
+</div>
+<p class="call">数字是作者在各自条件下的报告，未独立复跑；本胶片的阶段划分是讲解框架。快多少、离上限多远、花多少 token、服务跑多快，是四种不同问题。</p>
+<p class="sources"><a href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/docs/talks/kernel-to-inference/index.html">胶片可编辑源码 ↗</a></p>
+</section>
+</main>
+<dialog id="toc" aria-labelledby="toc-title"><header><h2 id="toc-title">胶片目录</h2><button id="close-toc" type="button">关闭</button></header><ol id="toc-links"></ol></dialog>
+<script>
+'use strict';
+(() => {
+  const by = id => document.getElementById(id);
+  const deck = [...document.querySelectorAll('.page')];
+  const toc = by('toc'), counter = by('counter'), progress = by('progress');
+  const controls = document.querySelector('.controls');
+  let current = 0, overview = false;
+  function render(scroll = false) {
+    deck.forEach((page, i) => { page.hidden = !overview && i !== current; });
+    by('prev').disabled = !overview && current === 0;
+    by('next').disabled = !overview && current === deck.length - 1;
+    by('all').setAttribute('aria-pressed', String(overview));
+    by('all').textContent = overview ? '放映' : '通览';
+    counter.textContent = (current + 1) + ' / ' + deck.length;
+    progress.max = deck.length; progress.value = current + 1;
+    if (scroll) window.scrollTo(0, 0);
+  }
+  function goto(i, updateHash = true) {
+    current = Math.min(Math.max(i, 0), deck.length - 1);
+    overview = false;
+    if (updateHash && location.hash !== '#' + deck[current].id) history.pushState(null, '', '#' + deck[current].id);
+    render(true);
+  }
+  function readHash() {
+    const pos = deck.findIndex(page => '#' + page.id === location.hash);
+    goto(pos < 0 ? 0 : pos, false);
+  }
+  deck.forEach((slide, i) => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + slide.id; a.textContent = slide.querySelector('h1,h2').innerText.replace(/\s+/g,' ').trim();
+    a.addEventListener('click', event => { event.preventDefault(); toc.close(); goto(i); });
+    li.append(a); by('toc-links').append(li);
+  });
+  function fullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+  by('prev').addEventListener('click', () => goto(current - 1));
+  by('next').addEventListener('click', () => goto(current + 1));
+  by('index').addEventListener('click', () => toc.showModal());
+  by('close-toc').addEventListener('click', () => toc.close());
+  by('all').addEventListener('click', () => { overview = !overview; render(); if (overview) deck[current].scrollIntoView({block:'start'}); else window.scrollTo(0,0); });
+  by('full').addEventListener('click', fullscreen);
+  by('full').hidden = !document.fullscreenEnabled;
+  by('print').addEventListener('click', () => window.print());
+  window.addEventListener('hashchange', readHash);
+  document.addEventListener('keydown', event => {
+    if (toc.open || event.ctrlKey || event.metaKey || event.altKey || (event.target.closest('input, textarea, select, [contenteditable]') || (event.key === ' ' && event.target.closest('button, a, summary')))) return;
+    switch (event.key) {
+      case 'ArrowLeft': case 'PageUp': goto(current - 1); break;
+      case 'ArrowRight': case 'PageDown': case ' ': goto(current + 1); break;
+      case 'Home': goto(0); break;
+      case 'End': goto(deck.length - 1); break;
+      case 'o': case 'O': toc.showModal(); break;
+      case 'f': case 'F': fullscreen(); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+  readHash(); controls.hidden = false; progress.hidden = false;
+})();
+</script>
+</body>
+</html>

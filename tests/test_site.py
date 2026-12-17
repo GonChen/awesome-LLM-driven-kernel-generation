@@ -41,9 +41,37 @@ class WebLandscapeTests(unittest.TestCase):
                            cwd=ROOT, check=True)
             expected = {p.relative_to(out) for p in out.rglob('*') if p.is_file()}
             observed = {p.relative_to(ROOT/'docs') for p in (ROOT/'docs').rglob('*') if p.is_file()}
-            self.assertEqual(expected, observed - {Path('CNAME')})
+            self.assertEqual(expected, observed - {Path('CNAME'), Path('talks/kernel-to-inference/index.html')})
             for path in expected:
                 self.assertEqual((out/path).read_bytes(), (ROOT/'docs'/path).read_bytes(), path)
+
+    def test_standalone_talk_has_unique_slides_and_valid_anchors(self):
+        talk = ROOT/'docs/talks/kernel-to-inference/index.html'
+
+        class Talk(Page):
+            def __init__(self, path):
+                self.slides = []
+                self.dependencies = []
+                super().__init__(path)
+
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if tag == 'section' and 'page' in values.get('class', '').split():
+                    self.slides.append(values['id'])
+                if tag in ('script', 'link') and ('src' in values or 'href' in values):
+                    self.dependencies.append(values)
+                super().handle_starttag(tag, attrs)
+
+        doc = Talk(talk)
+        self.assertEqual(len(doc.slides), 17)
+        self.assertEqual(len(set(doc.slides)), len(doc.slides))
+        self.assertEqual(doc.slides[0], 'cover')
+        self.assertEqual(doc.slides[-1], 'references')
+        self.assertFalse(doc.dependencies, "Deck must open without external assets")
+        self.assertGreaterEqual(len(doc.external), 15)
+        for url in doc.local:
+            if url.fragment:
+                self.assertIn(url.fragment, doc.ids)
 
     def test_every_work_has_link_summary_detail_and_references(self):
         docs = ROOT/'docs'

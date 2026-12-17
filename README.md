@@ -30,6 +30,8 @@ rollouts are identified separately from agent optimizers. See the
 
 ## Landscape maps
 
+**Tech talk (中文):** [从生成 Kernel 到优化推理引擎](https://awesome-kagent.coolgpu.cn/talks/kernel-to-inference/) · [Single-file HTML source](./docs/talks/kernel-to-inference/index.html)
+
 [**Browse the interactive Awesome KAgent landscape**](https://awesome-kagent.coolgpu.cn/): search six tracks, preview works, and open detail pages with references.
 
 <details open>
