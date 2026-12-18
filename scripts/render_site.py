@@ -146,6 +146,7 @@ def index(rows, orgs):
 <div class="filters" role="group" aria-label="Filter by research track"><button type="button" data-filter="all" aria-pressed="true">All tracks</button>{''.join(buttons)}</div>
 <p id="results" aria-live="polite">{len(rows)} works</p>
 </div>
+<p class="guide">中文导读：<a href="zh/tensorlean/" lang="zh-CN">TensorLean 与 GPU Kernel 形式化验证</a></p>
 <p class="guide">Newest first within each track. Hover or focus for a summary; open a card for notes and references.</p>
 <div class="empty" hidden>No matches. Try a different search or select All tracks.</div>
 <div class="landscape">{''.join(lanes)}</div>
@@ -220,7 +221,7 @@ def build(output):
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join(f'<url><loc>{DOMAIN}/{p}</loc></url>\n'
-                    for p in ['', *(f"works/{slug(r['name'])}/" for r in rows)])
+                    for p in ['', 'zh/tensorlean/', *(f"works/{slug(r['name'])}/" for r in rows)])
           + '</urlset>\n')
 
 

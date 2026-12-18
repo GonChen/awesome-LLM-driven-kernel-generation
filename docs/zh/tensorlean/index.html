@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TensorLean 中文导读：在 NVIDIA PTX 层验证生产级 GPU Kernel，理解张量规格、Lean 4 证明、实验结果与适用范围。">
+<title>TensorLean 中文导读：验证生产级 GPU Kernel | CoolGPU</title>
+<link rel="canonical" href="https://awesome-kagent.coolgpu.cn/zh/tensorlean/">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--paper:#fff;--text:#152a30;--muted:#486269;--line:#d3e1de;--accent:#00645e;--dark:#0b2931;--mint:#9af1ce;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--text);font-size:17px;line-height:1.72}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid #0a8679;outline-offset:3px}h1,h2,h3,p,dl,figure{margin:0}h1,h2,h3{line-height:1.24}h1{font-size:clamp(2rem,5.5vw,4.6rem);letter-spacing:-.035em;max-width:15em}h2{font-size:clamp(1.55rem,3vw,2.2rem);margin-bottom:.65rem}h3{font-size:1.13rem;margin-bottom:.4rem}p+p{margin-top:.7em}code{font-size:.87em;overflow-wrap:anywhere}.shell{width:min(1080px,calc(100% - 32px));margin-inline:auto}.mast{padding:15px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}.mast a{font-weight:700;font-size:.85rem}.hero{background:radial-gradient(circle at 93% 10%,#20605a 0,transparent 52%),var(--dark);border-radius:20px;color:#eefcf9;padding:clamp(22px,5vw,66px);margin:.25rem 0 1.15rem}.hero p{max-width:48em;color:#d1e7e4}.hero .eyebrow{color:var(--mint);margin-bottom:.7rem}.eyebrow,.kicker{font:700 .78rem/1.45 ui-monospace,monospace;letter-spacing:.10em}.hero .lead{margin:.9rem 0 1.1rem;font-size:clamp(1rem,2vw,1.25rem)}.hero a{color:var(--mint);font-weight:700}.hero .links,.toc{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem}.byline{font-size:.84rem;margin-top:.95rem}.toc{margin:0 0 1.15rem;padding:.7rem .9rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:.91rem}.panel{padding:clamp(17px,3.5vw,34px);background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:1rem}.kicker{color:var(--accent);margin-bottom:.45rem}.prose{max-width:78ch}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0 .25rem}.card{border:1px solid var(--line);padding:1rem;border-radius:10px;background:#f5f9f7}.card p,.caption,footer{color:var(--muted)}.card p{font-size:.94rem}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.66rem;list-style:none;padding:0;margin:1.05rem 0}.flow li{min-width:0;padding:.85rem .75rem;border:1px solid var(--line);background:#f1f8f4;border-radius:9px;font-size:.89rem}.flow b{display:block;color:var(--accent);margin-bottom:.26rem}.figure{margin-top:1rem}.meter{display:flex;overflow:hidden;height:13px;border-radius:99px;background:#e3e7e8}.meter span:nth-child(1){width:56.7854%;background:#02766a}.meter span:nth-child(2){width:42.7334%;background:#a45216}.meter span:nth-child(3){width:.4812%;background:#7c8890}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.85rem 0}.stats div{border-left:3px solid #02766a;padding-left:.72rem}.stats div:nth-child(2){border-color:#a45216}.stats div:nth-child(3){border-color:#7c8890}.stats dt{font-size:.9rem;color:var(--muted)}.stats dd{margin:0;font-size:clamp(1.35rem,3vw,2rem);font-weight:800;font-variant-numeric:tabular-nums}.caption{font-size:.86rem;margin-top:.55rem}.call{border-left:4px solid var(--accent);padding:.6rem .9rem;background:#eaf5ef;border-radius:0 8px 8px 0;margin-top:.9rem}.checklist{padding-left:1.4rem;margin:.7rem 0}.checklist li+li{margin-top:.4rem}footer{font-size:.86rem;padding:1rem 0 2.3rem}footer ul{padding-left:1.2rem}strong{font-weight:750}@media(max-width:660px){.grid,.flow{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero{border-radius:13px}}@media print{body{background:white}.panel{break-inside:avoid}.hero{background:white;color:var(--text);border:1px solid var(--line)}.hero .eyebrow,.hero p,.hero a{color:var(--text)}}
+</style>
+</head>
+<body>
+<header class="shell mast"><a href="../../">CoolGPU / Awesome KAgent</a><a href="https://tensorlean.ai/" hreflang="en" lang="en">Read the original ↗</a></header>
+<main class="shell">
+<header class="hero">
+<p class="eyebrow">论文与项目 · 中文导读</p>
+<h1>TensorLean：生产级 GPU Kernel 的形式化验证</h1>
+<p class="lead">随机测试回答「这些输入跑对了吗？」TensorLean 想回答的是：在满足前提的输入上，编译后的 PTX 是否在所建模的线程调度下都符合规格？</p>
+<div class="links"><a href="https://tensorlean.ai/">英文项目站 ↗</a><a href="https://arxiv.org/html/2612.05654v1">论文原文 ↗</a><a href="https://github.com/TensorLean/TensorLean">源码与证明 ↗</a></div>
+<p class="byline">原作者：Wei Qiang、Ganxiang Yang、Yi Rong、Ronghui Gu。本站为非官方中文译介。</p>
+</header>
+<nav class="toc" aria-label="本页目录"><a href="#overview">它证明什么</a><a href="#method">验证流程</a><a href="#results">论文结果</a><a href="#limits">适用边界</a><a href="#practice">工程启示</a></nav>
+<section class="panel" id="overview"><p class="kicker">01 / 证明对象</p><h2>对照张量规格，检查编译后的 PTX</h2>
+<p class="prose">给定张量级规格与编译后的 PTX，TensorLean 先检查数据竞争和终止，再验证结果及允许的内存更新是否与规格一致，最后把实数语义下的结论延伸到有舍入误差的浮点实现。PTX 语义和核心可靠性论证用 Lean 4 形式化。</p>
+<div class="grid"><div class="card"><h3>规格写的是「应当做什么」</h3><p>把 Attention 的数学运算、KV 缓存允许更新的区域、布局、误差界和输入前提写清楚。同一个计算可以复用数学部分，不必规定每个 warp 怎样分工。</p></div><div class="card"><h3>验证检查的是「实际做了什么」</h3><p>从编译产物推导可见的内存与数值效果。例如输出在容差内，还要确保不修改规格以外的内存。更换架构、数据类型或 tile，若 PTX 改变，就是不同的验证实例。</p></div></div>
+</section>
+<section class="panel" id="method"><p class="kicker">02 / 方法</p><h2>先确定并发顺序，再验证结果</h2>
+<ol class="flow"><li><b>① 编写张量规格</b>声明数学表达式、状态更新、布局、容差和前提。</li><li><b>② 构造先行关系</b>从 PTX 的同步与异步操作提取符号化 happens-before 关系，检查竞争与终止。</li><li><b>③ 重建内存效果</b>用 push/pull 模型追踪读写关系，把实际更新化为可由 SMT 求解的性质。</li><li><b>④ 检查浮点误差</b>逐步推导舍入误差界，验证其是否落在规格允许的容差内。</li></ol>
+<p class="prose">遇到循环，工具会尝试自动推导不变量；难解的证明条件可以用开发者提供的断言拆解。断言仍需验证，不能替代正确性证据。</p>
+</section>
+<section class="panel" id="results"><p class="kicker">03 / 证据</p><h2>2,078 个实例，不是 2,078 个不同算子</h2>
+<p class="prose">论文表 4 覆盖 FlashAttention-2/3/4、DeepSeek DeepGEMM 和 LinkedIn Liger Kernel 的 143 个 Kernel。不同目标架构、数据类型和编译配置会产生不同实例。</p>
+<figure class="figure"><div class="meter" aria-hidden="true"><span></span><span></span><span></span></div>
+<dl class="stats"><div><dt>完整证明通过</dt><dd>1,180</dd></div><div><dt>涉及发现缺陷的实例</dt><dd>888</dd></div><div><dt>当前不支持</dt><dd>10</dd></div></dl>
+<figcaption class="caption">按论文表 4 的实例互斥分组绘制；缺陷数与实例数不是同一口径。</figcaption></figure>
+<p class="call">作者报告在这三组算子库中发现 <strong>66 个不同的正确性缺陷</strong>；官方仓库的 <strong>72</strong> 还计入 Triton、TileLang 和 TileOPs 中另外 6 项。</p>
+</section>
+<section class="panel" id="limits"><p class="kicker">04 / 边界</p><h2>证明只覆盖指定的规格与实现</h2>
+<ul class="checklist"><li>论文的适用范围是单 GPU、确定性计算；NCCL、DeepEP 等跨卡通信，以及随机采样，不在这一版的范围内。</li><li>部分数据相关的线程分歧、运行时决定的 barrier 索引及依赖原子标志的握手，不在当前建模范围内。</li><li>验证对象是 PTX，不是最终 SASS，也不是整套推理服务。规格遗漏、过保守的误差界或求解超时，也可能使正确的实现无法完成证明。</li></ul>
+</section>
+<section class="panel" id="practice"><p class="kicker">05 / CoolGPU 工程解读</p><h2>把证明接到 Kernel Agent 的验收流程里</h2>
+<ol class="checklist"><li><strong>先固定规格。</strong>把形状、stride、别名、状态更新和数值容差交给独立验收流程管理，别让生成候选的 Agent 顺手放宽。</li><li><strong>对能建模的候选验证 PTX。</strong>记录被验证的产物和架构；将「通过」「发现反例」「不支持／超时」分开，不把后两类当作通过。</li><li><strong>保留 GPU 实跑。</strong>在真实设备上复核分发、性能和集成。形式化正确性不能证明 p95 更低，也不能替代跨卡路由和回退检查。</li></ol>
+</section>
+</main>
+<footer class="shell">
+<p><strong>来源与署名</strong></p><ul>
+<li><a href="https://tensorlean.ai/">TensorLean 官方项目页</a></li>
+<li><a href="https://arxiv.org/html/2612.05654v1">Wei Qiang、Ganxiang Yang、Yi Rong、Ronghui Gu，TensorLean: Formal Verification of Production GPU Kernels，arXiv:2612.05654v1</a>。论文标注 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；本站对论文内容作中文摘译与重述，另加独立工程点评及自绘统计图。</li>
+<li><a href="https://github.com/TensorLean/TensorLean">TensorLean 官方 GitHub</a> · <a href="https://huggingface.co/datasets/gxyang/TensorLean">评估数据集</a></li>
+</ul></footer>
+</body>
+</html>

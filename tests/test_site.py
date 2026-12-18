@@ -41,9 +41,21 @@ class WebLandscapeTests(unittest.TestCase):
                            cwd=ROOT, check=True)
             expected = {p.relative_to(out) for p in out.rglob('*') if p.is_file()}
             observed = {p.relative_to(ROOT/'docs') for p in (ROOT/'docs').rglob('*') if p.is_file()}
-            self.assertEqual(expected, observed - {Path('CNAME'), Path('talks/kernel-to-inference/index.html')})
+            self.assertEqual(expected, observed - {Path('CNAME'), Path('talks/kernel-to-inference/index.html'),
+                                                    Path('zh/tensorlean/index.html')})
             for path in expected:
                 self.assertEqual((out/path).read_bytes(), (ROOT/'docs'/path).read_bytes(), path)
+
+    def test_tensorlean_chinese_guide(self):
+        page = Page(ROOT/'docs/zh/tensorlean/index.html')
+        self.assertTrue({'overview', 'method', 'results', 'limits', 'practice'} <= page.ids)
+        self.assertIn('https://tensorlean.ai/', page.external)
+        self.assertIn('https://arxiv.org/html/2612.05654v1', page.external)
+        for link in page.local:
+            if link.fragment:
+                self.assertIn(link.fragment, page.ids)
+        homepage = Page(ROOT/'docs/index.html')
+        self.assertTrue(any(url.path == 'zh/tensorlean/' for url in homepage.local))
 
     def test_standalone_talk_has_unique_slides_and_valid_anchors(self):
         talk = ROOT/'docs/talks/kernel-to-inference/index.html'
