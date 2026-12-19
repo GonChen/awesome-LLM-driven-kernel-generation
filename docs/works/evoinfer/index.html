@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EvoInfer | Awesome KAgent</title>
-<meta name="description" content="EvoInf reference harness for tuning existing serving stacks and validating changes end to end; includes separately installable plugins.">
+<title>EvoInfer｜Awesome KAgent</title>
+<meta name="description" content="EvoInf 面向既有推理栈的参考优化工作流，带端到端验证，也提供可单独安装的服务插件。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/evoinfer/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail infra" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">End-to-end AI infra</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Serving Systems</div><h1>EvoInfer</h1>
-<p>EvoInf reference harness for tuning existing serving stacks and validating changes end to end; includes separately installable plugins.</p><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">端到端 AI 基础设施</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>推理服务系统</div><h1>EvoInfer</h1>
+<p>EvoInf 面向既有推理栈的参考优化工作流，带端到端验证，也提供可单独安装的服务插件。</p><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>The Apache-2.0 v0.0.1 reference harness profiles a live engine, captures representative workloads, tunes blocks and decoder layers (EvoKernel is the default adapter), integrates the best candidates, and runs paired end-to-end A/B checks. The Achievement serving plugins can be installed without the harness.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>In one developer-reported SGLang 0.5.23 plugin test on eight SM103 GPUs (GLM-5.3-NVFP4, TP8, concurrency 1, one 1M-token prompt, MTP k=4), decode fell from 9.25 to 5.53 ms per round while TTFT went from 140.2 to 142.5 s. This is not a 1.67× whole-request gain. Vendor Day-0 reports concern separate targets; the open harness excludes model weights and site-specific configs and needs a prepared engine plugin or editable checkout.</p><p class="reading-rule">Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://github.com/infinigence/EvoInf-EvoInfer">Primary reference</a><small>github.com</small></li><li><a class="" href="https://github.com/infinigence/EvoInf-EvoInfer/blob/main/achievement/models/sglang/nv_glm53_tp8/README.md">GLM-5.3-NVFP4 plugin benchmark</a><small>github.com</small></li><li><a class="" href="https://www.metax-tech.com/ndetail/12718.html">Organization attribution</a><small>www.metax-tech.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>Apache-2.0 的 v0.0.1 参考框架对实跑引擎采样、捕获代表负载、调优 block 和解码层，默认可接 EvoKernel；集成最佳候选后进行成对 A/B 检查。Achievement 插件不依赖参考框架即可安装。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>采样基线与捕获工作负载</b></li><li><span aria-hidden="true">02</span><b>按 block 和 layer 调优</b></li><li><span aria-hidden="true">03</span><b>集成获胜候选</b></li><li><span aria-hidden="true">04</span><b>生产式负载下交错 A/B</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://github.com/infinigence/EvoInf-EvoInfer">查阅图示来源</a></figcaption>
+</figure>
+<p>候选先在捕获的负载上调优，block 的有效种子传给 layer；最终以控制器主导的整栈 A/B 验收，避免把局部快径的收益当成服务收益。插件发布和参考工作流彼此独立。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>开发者报告：八张 SM103、SGLang 0.5.23、GLM-5.3-NVFP4、TP8、并发 1、单个 1M token 输入和 MTP k=4 时，每轮解码 9.25 → 5.53 ms，TTFT 则为 140.2 → 142.5 s，不是整请求加速 1.67×。厂商首日适配报告属于其他目标；开源框架不包含模型权重和现场配置，还需准备可编辑的引擎或插件。</p><p class="reading-rule">先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://github.com/infinigence/EvoInf-EvoInfer">首要资料</a><small>github.com</small></li><li><a class="" href="https://github.com/infinigence/EvoInf-EvoInfer/blob/main/achievement/models/sglang/nv_glm53_tp8/README.md">GLM-5.3-NVFP4 插件基准</a><small>github.com</small></li><li><a class="" href="https://www.metax-tech.com/ndetail/12718.html">机构归属</a><small>www.metax-tech.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>
-<dt>Track</dt><dd>End-to-end AI infra</dd><dt>Focus</dt><dd>Serving Systems</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>EvoInf ecosystem</h2><p>EvoInf is the community. ApxInf is a related edge runtime.</p><ul class="related"><li><a class="" href="../evokernel/">EvoKernel</a></li><li><a class="" href="../evoengine/">EvoEngine</a></li><li><a class="" href="../apxinf/">ApxInf</a></li></ul></section><section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../rsinfer/">RSInfer</a></li><li><a class="" href="../fleetrsi/">FleetRSI</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-12">2026-12</time></dd>
+<dt>类别</dt><dd>端到端 AI 基础设施</dd><dt>方向</dt><dd>推理服务系统</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>EvoInf 社区项目</h2><p>EvoInf 是社区名称，ApxInf 是相关的端侧引擎。</p><ul class="related"><li><a class="" href="../evokernel/">EvoKernel</a></li><li><a class="" href="../evoengine/">EvoEngine</a></li><li><a class="" href="../apxinf/">ApxInf</a></li></ul></section><section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../rsinfer/">RSInfer</a></li><li><a class="" href="../fleetrsi/">FleetRSI</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

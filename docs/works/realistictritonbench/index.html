@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RealisticTritonBench | Awesome KAgent</title>
-<meta name="description" content="Tests kernels mined from deployed AI frameworks rather than toy operators alone.">
+<title>RealisticTritonBench｜Awesome KAgent</title>
+<meta name="description" content="从真实 AI 框架 PR 抽取 Triton 编程任务，并回到原框架评测。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/realistictritonbench/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail bench" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">Kernel evaluation</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Benchmarks</div><h1>RealisticTritonBench</h1>
-<p>Tests kernels mined from deployed AI frameworks rather than toy operators alone.</p><span class="orgs"><span class="org"><img src="../../marks/zju.png" width="22" height="22" alt="" loading="lazy">Zhejiang University</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">算子评测与验证</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>基准与验证</div><h1>RealisticTritonBench</h1>
+<p>从真实 AI 框架 PR 抽取 Triton 编程任务，并回到原框架评测。</p><span class="orgs"><span class="org"><img src="../../marks/zju.png" width="22" height="22" alt="" loading="lazy">Zhejiang University</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Mines Triton work from deployed AI frameworks to test more representative kernel patterns.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Account for the originating frameworks and hardware configurations and check for overlap with published implementation examples.</p><p class="reading-rule">Check the strongest comparison baseline, test distributions, tolerance, timing protocol and robustness beyond the published test inputs.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2608.12004">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>将含 Triton 变更的开源 PR 转成有工程上下文的任务，按给定需求和仓库状态实现 Kernel。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>框架中的 Triton PR</b></li><li><span aria-hidden="true">02</span><b>工程需求与可复现环境</b></li><li><span aria-hidden="true">03</span><b>生成并集成候选</b></li><li><span aria-hidden="true">04</span><b>原框架端到端测试</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2608.12004">查阅图示来源</a></figcaption>
+</figure>
+<p>验收对象是集成回原框架的实现，不只是在孤立脚本里运行的算子。</p><figure class="original-figure"><img src="../../work-figures/realistictritonbench-original.webp" alt="图 3：真实仓库任务的评测框架" loading="lazy"><figcaption>图 3：真实仓库任务的评测框架（附原文；仅裁取图面或转换尺寸、格式）。 <a class="figure-source" href="https://arxiv.org/html/2608.12004v1#S3.F3">原图</a> · Huang, Jinjun, Wen, Zhongzhen, Xu, Tongtong 等 · <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>核对原项目版本、硬件与输入；真实 PR 也可能与已公开的实现例子重叠。</p><p class="reading-rule">核对基线、输入分布、容差和计时方法。固定测试集上的结果不自动覆盖其他输入。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2608.12004">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-08">2026-08</time></dd>
-<dt>Track</dt><dd>Kernel evaluation</dd><dt>Focus</dt><dd>Benchmarks</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/zju.png" width="22" height="22" alt="" loading="lazy">Zhejiang University</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../correct-but-unsafe/">Correct but Unsafe</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-08">2026-08</time></dd>
+<dt>类别</dt><dd>算子评测与验证</dd><dt>方向</dt><dd>基准与验证</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/zju.png" width="22" height="22" alt="" loading="lazy">Zhejiang University</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../correct-but-unsafe/">Correct but Unsafe</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

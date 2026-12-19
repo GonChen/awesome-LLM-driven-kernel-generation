@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KernelLLM | Awesome KAgent</title>
-<meta name="description" content="Domain-specialized Triton model.">
+<title>KernelLLM｜Awesome KAgent</title>
+<meta name="description" content="面向 Triton 编程做过领域微调的代码模型。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/kernelllm/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail llm" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-llm">LLMs for kernels</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>SFT</div><h1>KernelLLM</h1>
-<p>Domain-specialized Triton model.</p><span class="orgs"><span class="org"><img src="../../marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta Platforms</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-llm">算子模型训练</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>监督微调</div><h1>KernelLLM</h1>
+<p>面向 Triton 编程做过领域微调的代码模型。</p><span class="orgs"><span class="org"><img src="../../marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta Platforms</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Extend a general code model toward Triton generation with domain-specific training.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Treat the model card as the specification for the released checkpoint, and distinguish inference on Triton problems from general kernel portability.</p><p class="reading-rule">Compare the execution reward, data provenance and correctness rate before comparing latency. Check whether held-out tasks and devices differ from training.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://huggingface.co/facebook/KernelLLM">Primary reference</a><small>huggingface.co</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>Meta 用 PyTorch 模块与等价 Triton 实现的配对样本监督微调 Llama 3.1 8B Instruct。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>PyTorch 与 Triton 配对样本</b></li><li><span aria-hidden="true">02</span><b>监督微调</b></li><li><span aria-hidden="true">03</span><b>生成算子及调用代码</b></li><li><span aria-hidden="true">04</span><b>随机输入单测</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://huggingface.co/facebook/KernelLLM/blob/main/README.md">查阅图示来源</a></figcaption>
+</figure>
+<p>训练侧用配对代码教模型改写，推理侧按 PyTorch 参考生成。增加候选可测 pass@k，不能把多样本结果当成单次生成能力。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>以发布模型卡为准。KernelBench-Triton 表现不等于对其他设备或后端的可移植性。</p><p class="reading-rule">对比延迟之前，先看执行奖励、数据来源和正确率，并确认测试任务与设备是否独立于训练。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://huggingface.co/facebook/KernelLLM">首要资料</a><small>huggingface.co</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2025-06">2025-06</time></dd>
-<dt>Track</dt><dd>LLMs for kernels</dd><dt>Focus</dt><dd>SFT</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta Platforms</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../kernelmosaic-sft/">KernelMosaic SFT</a></li><li><a class="" href="../amdkernelvault-training/">AMDKernelVault training</a></li><li><a class="" href="../incoder-32b/">InCoder-32B</a></li><li><a class="" href="../drtriton-v3/">DRTriton v3</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2025-06">2025-06</time></dd>
+<dt>类别</dt><dd>算子模型训练</dd><dt>方向</dt><dd>监督微调</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta Platforms</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../kernelmosaic-sft/">KernelMosaic SFT</a></li><li><a class="" href="../amdkernelvault-training/">AMDKernelVault training</a></li><li><a class="" href="../incoder-32b/">InCoder-32B</a></li><li><a class="" href="../drtriton-v3/">DRTriton v3</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

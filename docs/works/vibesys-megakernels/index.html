@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VibeSys megakernels | Awesome KAgent</title>
-<meta name="description" content="Builds a correct model-level megakernel before phase-guided optimization on B300, MI350X and Trainium2. Reports regressions on some platform/workload pairs.">
+<title>VibeSys megakernels｜Awesome KAgent</title>
+<meta name="description" content="先让模型级巨型内核以单次启动正确运行，再按执行阶段剖析与优化。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/vibesys-megakernels/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail model" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-model">Model optimization</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Graph Compilation and Fusion</div><h1>VibeSys megakernels</h1>
-<p>Builds a correct model-level megakernel before phase-guided optimization on B300, MI350X and Trainium2. Reports regressions on some platform/workload pairs.</p><span class="orgs"><span class="org"><img src="../../marks/uw.png" width="22" height="22" alt="" loading="lazy">University of Washington</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-model">模型级优化</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>图编译与融合</div><h1>VibeSys megakernels</h1>
+<p>先让模型级巨型内核以单次启动正确运行，再按执行阶段剖析与优化。</p><span class="orgs"><span class="org"><img src="../../marks/uw.png" width="22" height="22" alt="" loading="lazy">University of Washington</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>First seeks a correct one-launch model execution, then uses phase-level profiling and an independent evaluator to optimize it.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Batch-1 decode and selected hardware results are not a blanket win: the authors also report platform/workload regressions.</p><p class="reading-rule">Compare the entire measured model region or step at the same precision, batch, context and quality. An individual operator gain does not establish end-to-end benefit.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/">Primary reference</a><small>syfi.cs.washington.edu</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>主 Agent 先建立可用的单次启动版本，再按测得的阶段耗时拆解工作，分派子 Agent 并行探索，并由独立评估器检查结果。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>建立正确的单次启动版本</b></li><li><span aria-hidden="true">02</span><b>测量各执行阶段</b></li><li><span aria-hidden="true">03</span><b>子 Agent 并行优化</b></li><li><span aria-hidden="true">04</span><b>独立验收并整合</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/">查阅图示来源</a></figcaption>
+</figure>
+<p>先把功能可用和性能搜索分开。阶段图让子 Agent 针对实际耗时最大的部分工作，而不是盲目重写整步。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>B300、MI350X 和 Trainium2 的选定负载含 batch-1 decode；性能并非各处都占优，作者也报告特定平台与工作负载组合上的退化。</p><p class="reading-rule">在相同精度、批大小、上下文和质量下比较整个区域或模型步骤；单算子加速不等于端到端提速。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/">首要资料</a><small>syfi.cs.washington.edu</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-11">2026-11</time></dd>
-<dt>Track</dt><dd>Model optimization</dd><dt>Focus</dt><dd>Graph Compilation and Fusion</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/uw.png" width="22" height="22" alt="" loading="lazy">University of Washington</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../together-compiler/">Together Compiler</a></li><li><a class="" href="../forgemegakernel/">ForgeMegakernel</a></li><li><a class="" href="../automegakernel/">AutoMegaKernel</a></li><li><a class="" href="../agentcompile/">AgentCompile</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-11">2026-11</time></dd>
+<dt>类别</dt><dd>模型级优化</dd><dt>方向</dt><dd>图编译与融合</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/uw.png" width="22" height="22" alt="" loading="lazy">University of Washington</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../together-compiler/">Together Compiler</a></li><li><a class="" href="../forgemegakernel/">ForgeMegakernel</a></li><li><a class="" href="../automegakernel/">AutoMegaKernel</a></li><li><a class="" href="../agentcompile/">AgentCompile</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

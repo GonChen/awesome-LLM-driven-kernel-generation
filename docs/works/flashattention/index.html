@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlashAttention | Awesome KAgent</title>
-<meta name="description" content="Source corpus: exact, IO-aware attention.">
+<title>FlashAttention｜Awesome KAgent</title>
+<meta name="description" content="以分块和访存优化实现精确注意力，是可复用手写内核及对照基线。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/flashattention/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail data" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">Datasets &amp; libraries</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Operator and Kernel Libraries</div><h1>FlashAttention</h1>
-<p>Source corpus: exact, IO-aware attention.</p><span class="orgs"><span class="org"><img src="../../marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford University</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">数据集与算子库</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>算子与内核库</div><h1>FlashAttention</h1>
+<p>以分块和访存优化实现精确注意力，是可复用手写内核及对照基线。</p><span class="orgs"><span class="org"><img src="../../marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford University</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Provides exact attention implementations built around data movement and tiling, making it useful as source and as a comparison baseline.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>This is a hand-engineered library entry, not an agent-generated result; match attention mode, precision, and shape when citing timing.</p><p class="reading-rule">Check what the artifact actually offers: task definitions, reference implementations, traces or an implementation library. Availability does not imply training-set use.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2205.14135">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/Dao-AILab/flash-attention">Source code</a><small>github.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>将 Q、K、V 分块搬入片上存储，在块内计算注意力得分，并用逐块更新的 softmax 统计量累加输出，避免把完整注意力矩阵写回 HBM。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>Q/K/V 从 HBM 分块读入</b></li><li><span aria-hidden="true">02</span><b>片上计算分块得分</b></li><li><span aria-hidden="true">03</span><b>更新在线 softmax 与输出累积</b></li><li><span aria-hidden="true">04</span><b>写回最终注意力输出</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2205.14135">查阅图示来源</a></figcaption>
+</figure>
+<p>分块没有改变注意力的数学定义。跨块保存统计量即可精确归一化，从而省去完整中间得分矩阵的读写。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>这是人工设计的内核，不是 Agent 生成结果。比较性能时应匹配注意力模式、精度、形状和实现版本。</p><p class="reading-rule">先确认资源是任务定义、实现、轨迹还是算子库。公开可用不代表被用作训练数据。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2205.14135">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/Dao-AILab/flash-attention">源代码</a><small>github.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2022-05">2022-05</time></dd>
-<dt>Track</dt><dd>Datasets &amp; libraries</dd><dt>Focus</dt><dd>Operator and Kernel Libraries</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford University</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../tilekernels/">TileKernels</a></li><li><a class="" href="../deepgemm/">DeepGEMM</a></li><li><a class="" href="../flaggems/">FlagGems</a></li><li><a class="" href="../kernelmosaic-corpus/">KernelMosaic corpus</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2022-05">2022-05</time></dd>
+<dt>类别</dt><dd>数据集与算子库</dd><dt>方向</dt><dd>算子与内核库</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford University</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../tilekernels/">TileKernels</a></li><li><a class="" href="../deepgemm/">DeepGEMM</a></li><li><a class="" href="../flaggems/">FlagGems</a></li><li><a class="" href="../kernelmosaic-corpus/">KernelMosaic corpus</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Warpline | Awesome KAgent</title>
-<meta name="description" content="Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.">
+<title>Warpline｜Awesome KAgent</title>
+<meta name="description" content="把 warp 级二进制追踪与硬件性能计数器对齐，帮助 Agent 诊断瓶颈。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/warpline/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail agent" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">Kernel agents</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Hardware Profiling Integration</div><h1>Warpline</h1>
-<p>Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.</p><span class="orgs"><span class="org"><img src="../../marks/gmu.png" width="22" height="22" alt="" loading="lazy">George Mason University</span><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">算子 Agent</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>硬件性能分析</div><h1>Warpline</h1>
+<p>把 warp 级二进制追踪与硬件性能计数器对齐，帮助 Agent 诊断瓶颈。</p><span class="orgs"><span class="org"><img src="../../marks/gmu.png" width="22" height="22" alt="" loading="lazy">George Mason University</span><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Combines instruction-level traces with hardware counters so an optimization agent can attribute stalls to particular warp behavior.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>It produces diagnostic evidence. Whether that evidence leads to faster kernels depends on subsequent edits and measurements.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2611.04331">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>在不重新编译的情况下分析并插桩内核二进制，将追踪与 profiler 指标对齐到同一条时间线；候选实现更新后可重新生成证据。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>分析内核二进制</b></li><li><span aria-hidden="true">02</span><b>插桩记录 warp 事件</b></li><li><span aria-hidden="true">03</span><b>对齐硬件计数器</b></li><li><span aria-hidden="true">04</span><b>给 Agent 统一时间线</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2611.04331">查阅图示来源</a></figcaption>
+</figure>
+<p>把硬件单元何时繁忙与哪个 warp 在何处等待放在同一视图中，使性能计数有执行上下文。</p><figure class="original-figure"><img src="../../work-figures/warpline-original.webp" alt="图 2：Warpline 的自动追踪和优化闭环" loading="lazy"><figcaption>图 2：Warpline 的自动追踪和优化闭环（附原文；仅裁取图面或转换尺寸、格式）。 <a class="figure-source" href="https://arxiv.org/html/2611.04331v2#S1.F2">原图</a> · Yin, Junyu, Grover, Vinod, Zhou, Keren · <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>追踪结果反映可能的停顿和等待原因，不等于自动加速。实际优化仍要看后续改动与同条件实测。</p><p class="reading-rule">看清候选生成、正确性检查、计时与晋级的闭环。比较最佳内核时，也要对齐搜索预算和总耗时。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2611.04331">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-11">2026-11</time></dd>
-<dt>Track</dt><dd>Kernel agents</dd><dt>Focus</dt><dd>Hardware Profiling Integration</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/gmu.png" width="22" height="22" alt="" loading="lazy">George Mason University</span><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../qimeng-kernelagent/">QiMeng-KernelAgent</a></li><li><a class="" href="../kernelopt/">KernelOPT</a></li><li><a class="" href="../kernelforge-amd/">KernelForge (AMD)</a></li><li><a class="" href="../atrex-kernel-agent/">Atrex-Kernel-Agent</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-11">2026-11</time></dd>
+<dt>类别</dt><dd>算子 Agent</dd><dt>方向</dt><dd>硬件性能分析</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/gmu.png" width="22" height="22" alt="" loading="lazy">George Mason University</span><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../qimeng-kernelagent/">QiMeng-KernelAgent</a></li><li><a class="" href="../kernelopt/">KernelOPT</a></li><li><a class="" href="../kernelforge-amd/">KernelForge (AMD)</a></li><li><a class="" href="../atrex-kernel-agent/">Atrex-Kernel-Agent</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

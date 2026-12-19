@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EvoEngine | Awesome KAgent</title>
-<meta name="description" content="EvoInf release of EngineTailor: agents build and optimize minimal complete inference engines for specific model, device and workload targets.">
+<title>EvoEngine｜Awesome KAgent</title>
+<meta name="description" content="EngineTailor 的 EvoInf 社区发行版本：让 Agent 面向特定模型、设备和工作负载构建并优化小而完整的推理引擎。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/evoengine/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail infra" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">End-to-end AI infra</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Serving Systems</div><h1>EvoEngine</h1>
-<p>EvoInf release of EngineTailor: agents build and optimize minimal complete inference engines for specific model, device and workload targets.</p><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span><span class="org"><img src="../../marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang University</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">端到端 AI 基础设施</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>推理服务系统</div><h1>EvoEngine</h1>
+<p>EngineTailor 的 EvoInf 社区发行版本：让 Agent 面向特定模型、设备和工作负载构建并优化小而完整的推理引擎。</p><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span><span class="org"><img src="../../marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang University</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>This Apache-2.0 December community release builds on the November EngineTailor paper; the Python package is still enginetailor. It starts from a minimal but complete engine for one model, device and workload. A manager assigns measured bottlenecks to coding agents; an independent gate checks correctness and performance before admitting changes. Reuse is conditional on requalification for the new target.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>The paper reports strict-BF16 Pi0.5 action latency of 333.9 → 190.3 ms against PhyAI on Jetson AGX Orin, and Qwen3-4B BF16 serving throughput of 3,078.6 → 4,654.8 tok/s at concurrency 16 on SM100 against its own previous build. Those are different baselines and metrics, not a universal comparison with vLLM or SGLang.</p><p class="reading-rule">Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://github.com/infinigence/EvoInf-EvoEngine">Primary reference</a><small>github.com</small></li><li><a class="" href="https://arxiv.org/html/2611.37129v1">EngineTailor paper and original artifacts</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/infinigence/EvoInf-EvoEngine/blob/main/CITATION.cff">Organization attribution</a><small>github.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>Apache-2.0 的 12 月版本延续 11 月 EngineTailor 论文，Python 包仍叫 enginetailor。管理 Agent 根据测到的瓶颈分配有边界的任务；独立门槛同时检查正确性和性能，跨目标复用前须重新验收。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>固定模型、设备与工作负载</b></li><li><span aria-hidden="true">02</span><b>建立最小完整执行路径</b></li><li><span aria-hidden="true">03</span><b>管理 Agent 分派实测瓶颈</b></li><li><span aria-hidden="true">04</span><b>工作 Agent 提交候选</b></li><li><span aria-hidden="true">05</span><b>独立门槛验收与复验</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2611.37129v1">查阅图示来源</a></figcaption>
+</figure>
+<p>只去掉与指定目标无关的通用功能，保留完整执行、采样和验证路径。验收层不把 Agent 的自测当成晋级凭据，移植到新目标也要重新获取端到端证据。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>论文报告 Jetson AGX Orin 上严格 BF16 Pi0.5 动作延迟相对 PhyAI 从 333.9 降至 190.3 ms；SM100 上 Qwen3-4B BF16、并发 16 相对自身旧版从 3,078.6 升至 4,654.8 tok/s。两组指标和基线不同，不是对 vLLM 或 SGLang 的普遍结论。</p><p class="reading-rule">先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://github.com/infinigence/EvoInf-EvoEngine">首要资料</a><small>github.com</small></li><li><a class="" href="https://arxiv.org/html/2611.37129v1">EngineTailor 论文与原始材料</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/infinigence/EvoInf-EvoEngine/blob/main/CITATION.cff">机构归属</a><small>github.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>
-<dt>Track</dt><dd>End-to-end AI infra</dd><dt>Focus</dt><dd>Serving Systems</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span><span class="org"><img src="../../marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang University</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>EvoInf ecosystem</h2><p>EvoInf is the community. ApxInf is a related edge runtime.</p><ul class="related"><li><a class="" href="../evokernel/">EvoKernel</a></li><li><a class="" href="../evoinfer/">EvoInfer</a></li><li><a class="" href="../apxinf/">ApxInf</a></li></ul></section><section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../rsinfer/">RSInfer</a></li><li><a class="" href="../fleetrsi/">FleetRSI</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-12">2026-12</time></dd>
+<dt>类别</dt><dd>端到端 AI 基础设施</dd><dt>方向</dt><dd>推理服务系统</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span><span class="org"><img src="../../marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang University</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>EvoInf 社区项目</h2><p>EvoInf 是社区名称，ApxInf 是相关的端侧引擎。</p><ul class="related"><li><a class="" href="../evokernel/">EvoKernel</a></li><li><a class="" href="../evoinfer/">EvoInfer</a></li><li><a class="" href="../apxinf/">ApxInf</a></li></ul></section><section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../rsinfer/">RSInfer</a></li><li><a class="" href="../fleetrsi/">FleetRSI</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

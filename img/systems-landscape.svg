@@ -313,7 +313,7 @@
 <text x="333" y="1472" fill="#394d65" font-size="11" font-weight="700">Tsinghua</text>
 </a>
 <a xlink:href="https://arxiv.org/abs/2606.12563">
-<title>Arbor — Compares search policies over a reversible tree of system changes with common tools and end-to-end validation; covers both serving and training. | Selected organizations: Advanced Micro Devices</title>
+<title>Arbor — Compares search policies over a reversible tree of system changes with common tools and end-to-end validation for LLM inference serving. | Selected organizations: Advanced Micro Devices</title>
 <path d="M 588 1310 H 601" stroke="#424680" stroke-width="1.5"/>
 <circle cx="588" cy="1310" r="4" stroke="#424680" stroke-width="1.5" fill="#424680"/>
 <rect x="600" y="1291" width="385" height="58" rx="6" fill="#eff0fb" stroke="#424680" stroke-opacity=".3"/>

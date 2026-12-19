@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RSInfer | Awesome KAgent</title>
-<meta name="description" content="Serving engine for rapid agent experiments: keeps GPU state resident, reloads logic transactionally and checks results from a cold start.">
+<title>RSInfer｜Awesome KAgent</title>
+<meta name="description" content="面向高频 Agent 实验的推理引擎：GPU 状态常驻，逻辑事务式热更新，并以冷启动独立复验。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/rsinfer/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail infra" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">End-to-end AI infra</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Serving Systems</div><h1>RSInfer</h1>
-<p>Serving engine for rapid agent experiments: keeps GPU state resident, reloads logic transactionally and checks results from a cold start.</p><span class="orgs"><span class="org"><img src="../../marks/hkust.png" width="22" height="22" alt="" loading="lazy">Hong Kong University of Science and Technology</span><span class="org"><img src="../../marks/alibaba.png" width="22" height="22" alt="" loading="lazy">Alibaba Group</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">端到端 AI 基础设施</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>推理服务系统</div><h1>RSInfer</h1>
+<p>面向高频 Agent 实验的推理引擎：GPU 状态常驻，逻辑事务式热更新，并以冷启动独立复验。</p><span class="orgs"><span class="org"><img src="../../marks/hkust.png" width="22" height="22" alt="" loading="lazy">Hong Kong University of Science and Technology</span><span class="org"><img src="../../marks/alibaba.png" width="22" height="22" alt="" loading="lazy">Alibaba Group</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Separates resident GPU state from reloadable serving logic. The engine checks GPU binding changes, coordinates commits and rollbacks across ranks, and compares warm experiments with asynchronous cold-start checks.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>The v3 report measures 1.00–2.22 s to commit one-GPU edits and a 5.18 s median for four-GPU graph reloads. Those measure experiment iteration, not token latency. The serving-throughput experiments use separately specified models, traces and baselines.</p><p class="reading-rule">Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/html/2612.05815v3">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/open-agent-infra/RSInfer">Open-source engine and artifacts</a><small>github.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>将驻留状态与可重载逻辑分开，检查 GPU 绑定变动，按 rank 协调提交和回滚，并用异步冷启动检查对照热态实验。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>Agent 提交代码或配置</b></li><li><span aria-hidden="true">02</span><b>绑定检查与离线准备</b></li><li><span aria-hidden="true">03</span><b>各 rank 对齐提交或回滚</b></li><li><span aria-hidden="true">04</span><b>异步冷启动复验</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2612.05815v3">查阅图示来源</a></figcaption>
+</figure>
+<p>可改变的逻辑与难搬动的权重、KV 等状态具有不同生命周期。控制面只计划必要的重载和图重捕获，多 rank 统一切换；冷启动再核对结果，以区分改动与热态残留的影响。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>v3 报告单卡改动提交 1.00–2.22 秒，四卡图重载中位数 5.18 秒。这是实验迭代成本，不是 token 延迟。服务吞吐来自使用另行指定模型、请求轨迹和基线的实验。</p><p class="reading-rule">先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/html/2612.05815v3">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/open-agent-infra/RSInfer">引擎源码和复现材料</a><small>github.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>
-<dt>Track</dt><dd>End-to-end AI infra</dd><dt>Focus</dt><dd>Serving Systems</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/hkust.png" width="22" height="22" alt="" loading="lazy">Hong Kong University of Science and Technology</span><span class="org"><img src="../../marks/alibaba.png" width="22" height="22" alt="" loading="lazy">Alibaba Group</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../fleetrsi/">FleetRSI</a></li><li><a class="" href="../evoinfer/">EvoInfer</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-12">2026-12</time></dd>
+<dt>类别</dt><dd>端到端 AI 基础设施</dd><dt>方向</dt><dd>推理服务系统</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/hkust.png" width="22" height="22" alt="" loading="lazy">Hong Kong University of Science and Technology</span><span class="org"><img src="../../marks/alibaba.png" width="22" height="22" alt="" loading="lazy">Alibaba Group</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../fleetrsi/">FleetRSI</a></li><li><a class="" href="../evoinfer/">EvoInfer</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

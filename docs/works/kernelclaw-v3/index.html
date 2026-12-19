@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KernelClaw v3 | Awesome KAgent</title>
-<meta name="description" content="December revision of the existing KernelSkill entry: separates expert knowledge from search experience.">
+<title>KernelClaw v3｜Awesome KAgent</title>
+<meta name="description" content="KernelSkill 的 v3 修订采用双层记忆，将可复用专家规则与单次搜索轨迹分开。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/kernelclaw-v3/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail agent" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">Kernel agents</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>External Memory / Experience / Skill Management</div><h1>KernelClaw v3</h1>
-<p>December revision of the existing KernelSkill entry: separates expert knowledge from search experience.</p><span class="orgs"><span class="org"><img src="../../marks/zhejianglab.png" width="22" height="22" alt="" loading="lazy">Zhejiang Lab</span><span class="org"><img src="../../marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang University</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">算子 Agent</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>外部记忆、经验与技能</div><h1>KernelClaw v3</h1>
+<p>KernelSkill 的 v3 修订采用双层记忆，将可复用专家规则与单次搜索轨迹分开。</p><span class="orgs"><span class="org"><img src="../../marks/zhejianglab.png" width="22" height="22" alt="" loading="lazy">Zhejiang Lab</span><span class="org"><img src="../../marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang University</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>The revised KernelSkill line separates expert knowledge from experience accumulated during optimization search.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Compare the v3 design and results directly; do not count it as an independent replication of earlier versions.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2603.10085v3">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/0satan0/KernelMem/">Source code</a><small>github.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>用静态代码特征和性能信号检索专家优化规则；短期记忆独立记录当前任务的修复与优化过程，避免反复走回同一条路。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ul class="diagram-nodes components" style="--nodes:4" aria-label="核心组件"><li><span aria-hidden="true">01</span><b>代码特征与性能信号</b></li><li><span aria-hidden="true">02</span><b>长期专家规则</b></li><li><span aria-hidden="true">03</span><b>当前任务短期轨迹</b></li><li><span aria-hidden="true">04</span><b>多 Agent 优化决策</b></li></ul>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2603.10085v3">查阅图示来源</a></figcaption>
+</figure>
+<p>长期记忆对应适合这种瓶颈的策略，短期记忆记录当前任务已经试过什么，把跨任务知识和局部试错解耦。</p><figure class="original-figure"><img src="../../work-figures/kernelclaw-v3-original.webp" alt="图 1：KernelClaw 的双记忆多 Agent 优化流程" loading="lazy"><figcaption>图 1：KernelClaw 的双记忆多 Agent 优化流程（附原文；仅裁取图面或转换尺寸、格式）。 <a class="figure-source" href="https://arxiv.org/html/2603.10085v3#S4.F1">原图</a> · Sun, Qitong, Han, Jun, Li, Tianlin 等 · <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>以 v3 的机制和实验为准，不要将同一论文的修订当作独立复现。规则检索与历史记录各自的收益也应分别看。</p><p class="reading-rule">看清候选生成、正确性检查、计时与晋级的闭环。比较最佳内核时，也要对齐搜索预算和总耗时。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2603.10085v3">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/0satan0/KernelMem/">源代码</a><small>github.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>
-<dt>Track</dt><dd>Kernel agents</dd><dt>Focus</dt><dd>External Memory / Experience / Skill Management</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/zhejianglab.png" width="22" height="22" alt="" loading="lazy">Zhejiang Lab</span><span class="org"><img src="../../marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang University</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../forgekernel-openbmb/">ForgeKernel (OpenBMB)</a></li><li><a class="" href="../compoundingkernel/">CompoundingKernel</a></li><li><a class="" href="../davinci-kernel/">daVinci-kernel</a></li><li><a class="" href="../kernelevolve/">KernelEvolve</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-12">2026-12</time></dd>
+<dt>类别</dt><dd>算子 Agent</dd><dt>方向</dt><dd>外部记忆、经验与技能</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/zhejianglab.png" width="22" height="22" alt="" loading="lazy">Zhejiang Lab</span><span class="org"><img src="../../marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang University</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../forgekernel-openbmb/">ForgeKernel (OpenBMB)</a></li><li><a class="" href="../compoundingkernel/">CompoundingKernel</a></li><li><a class="" href="../davinci-kernel/">daVinci-kernel</a></li><li><a class="" href="../kernelevolve/">KernelEvolve</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

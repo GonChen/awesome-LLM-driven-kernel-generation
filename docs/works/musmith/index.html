@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>μSmith | Awesome KAgent</title>
-<meta name="description" content="Agents assemble per-model, hardware- and workload-specialized engines and optimize fusion and overlap. Published comparisons include throughput at matched per-user speed; not all baselines are same-run measurements.">
+<title>μSmith｜Awesome KAgent</title>
+<meta name="description" content="针对特定模型、GPU 和流量构建推理引擎，跨层搜索融合、重叠和调度策略。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/musmith/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail infra" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">End-to-end AI infra</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Serving Systems</div><h1>μSmith</h1>
-<p>Agents assemble per-model, hardware- and workload-specialized engines and optimize fusion and overlap. Published comparisons include throughput at matched per-user speed; not all baselines are same-run measurements.</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="../../marks/toronto.png" width="22" height="22" alt="" loading="lazy">University of Toronto</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">端到端 AI 基础设施</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>推理服务系统</div><h1>μSmith</h1>
+<p>针对特定模型、GPU 和流量构建推理引擎，跨层搜索融合、重叠和调度策略。</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="../../marks/toronto.png" width="22" height="22" alt="" loading="lazy">University of Toronto</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Specializes a complete inference engine to model, deployment hardware and workload, with optimizations spanning fusion and scheduling overlap.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Favor the matched per-user speed comparison and distinguish authors&#x27; measurements from externally published baseline figures.</p><p class="reading-rule">Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2612.02898">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>Agent 改写专用方案，只有正确且性能更好的改动才保留；运行时按请求数和预填充 token 数建整步 CUDA Graph，并回传节点计时。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>给定模型、硬件与流量</b></li><li><span aria-hidden="true">02</span><b>Agent 编辑专用执行方案</b></li><li><span aria-hidden="true">03</span><b>正确性与性能验收</b></li><li><span aria-hidden="true">04</span><b>运行整步 CUDA Graph</b></li><li><span aria-hidden="true">05</span><b>记录实验与节点计时</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2612.02898v1">查阅图示来源</a></figcaption>
+</figure>
+<p>跨过通用引擎的组件边界做取舍，后续 Agent 用实验记录继续改善吞吐与交互速度的权衡。</p><figure class="original-figure"><img src="../../work-figures/musmith-original.webp" alt="图 1：专用推理引擎的自动构建与调优" loading="lazy"><figcaption>图 1：专用推理引擎的自动构建与调优（附原文；仅裁取图面或转换尺寸、格式）。 <a class="figure-source" href="https://arxiv.org/html/2612.02898v1#S1.F1">原图</a> · Ding, Yaoyao, Su, Qidong, Mu, Baorun 等 · <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>优先在相近单用户速度下比较吞吐。实测和外部发表的基线并不总是同一轮实验。</p><p class="reading-rule">先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2612.02898">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>
-<dt>Track</dt><dd>End-to-end AI infra</dd><dt>Focus</dt><dd>Serving Systems</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="../../marks/toronto.png" width="22" height="22" alt="" loading="lazy">University of Toronto</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../rsinfer/">RSInfer</a></li><li><a class="" href="../fleetrsi/">FleetRSI</a></li><li><a class="" href="../evoinfer/">EvoInfer</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-12">2026-12</time></dd>
+<dt>类别</dt><dd>端到端 AI 基础设施</dd><dt>方向</dt><dd>推理服务系统</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="../../marks/toronto.png" width="22" height="22" alt="" loading="lazy">University of Toronto</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../rsinfer/">RSInfer</a></li><li><a class="" href="../fleetrsi/">FleetRSI</a></li><li><a class="" href="../evoinfer/">EvoInfer</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

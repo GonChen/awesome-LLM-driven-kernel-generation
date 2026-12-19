@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QiMeng-KernelAgent | Awesome KAgent</title>
-<meta name="description" content="Uses PlanDSL to search kernel execution plans with analytic performance feedback before writing GPU code; evaluated on A800 and H100.">
+<title>QiMeng-KernelAgent｜Awesome KAgent</title>
+<meta name="description" content="先用 PlanDSL 与解析模型搜索内核执行计划，再生成和实测 GPU 代码。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/qimeng-kernelagent/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail agent" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">Kernel agents</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Hardware Profiling Integration</div><h1>QiMeng-KernelAgent</h1>
-<p>Uses PlanDSL to search kernel execution plans with analytic performance feedback before writing GPU code; evaluated on A800 and H100.</p><span class="orgs"><span class="org">Institute of Software, Chinese Academy of Sciences</span><span class="org"><img src="../../marks/ictcas.png" width="22" height="22" alt="" loading="lazy">Institute of Computing Technology, Chinese Academy of Sciences</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">算子 Agent</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>硬件性能分析</div><h1>QiMeng-KernelAgent</h1>
+<p>先用 PlanDSL 与解析模型搜索内核执行计划，再生成和实测 GPU 代码。</p><span class="orgs"><span class="org">Institute of Software, Chinese Academy of Sciences</span><span class="org"><img src="../../marks/ictcas.png" width="22" height="22" alt="" loading="lazy">Institute of Computing Technology, Chinese Academy of Sciences</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Uses an explicit plan representation to bridge high-level decisions and individual kernel edits, combining it with analytic feedback.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Read A800 and H100 experiments in context; PlanDSL describes a kernel execution plan, not a whole-model graph.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2612.18369">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://arxiv.org/html/2612.18369v1">Paper: PlanDSL and A800/H100 experiments</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>上层在 PlanDSL 表达算子并行、数据复用和流水，借助形式化性能分析反馈筛选计划；下层把选定计划实现成 CUDA，并经过正确性检查和真机剖析。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>算子契约与硬件描述</b></li><li><span aria-hidden="true">02</span><b>PlanDSL 候选计划</b></li><li><span aria-hidden="true">03</span><b>解析分析与计划迭代</b></li><li><span aria-hidden="true">04</span><b>CUDA 实现与分关验收</b></li><li><span aria-hidden="true">05</span><b>真机剖析与调优</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2612.18369v1">查阅图示来源</a></figcaption>
+</figure>
+<p>先用结构化反馈缩小计划搜索空间，再把昂贵的编译和实测留给选定的设计；下层调优不能擅自替换已经锁定的计划。</p><figure class="original-figure"><img src="../../work-figures/qimeng-kernelagent-original.webp" alt="图 2：上层 PlanDSL 搜索和下层 CUDA 验收" loading="lazy"><figcaption>图 2：上层 PlanDSL 搜索和下层 CUDA 验收（附原文；仅裁取图面或转换尺寸、格式）。 <a class="figure-source" href="https://arxiv.org/html/2612.18369v1#S3.F2">原图</a> · Li, Wenyi, Peng, Shaohui, Liu, Jiangwei 等 · <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>PlanDSL 描述内核执行计划而非整模型图。A800 与 H100 数据要按任务和对照解读；预测延迟不是实测性能。</p><p class="reading-rule">看清候选生成、正确性检查、计时与晋级的闭环。比较最佳内核时，也要对齐搜索预算和总耗时。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2612.18369">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://arxiv.org/html/2612.18369v1">论文：PlanDSL 与 A800/H100 实验</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>
-<dt>Track</dt><dd>Kernel agents</dd><dt>Focus</dt><dd>Hardware Profiling Integration</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org">Institute of Software, Chinese Academy of Sciences</span><span class="org"><img src="../../marks/ictcas.png" width="22" height="22" alt="" loading="lazy">Institute of Computing Technology, Chinese Academy of Sciences</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../warpline/">Warpline</a></li><li><a class="" href="../kernelopt/">KernelOPT</a></li><li><a class="" href="../kernelforge-amd/">KernelForge (AMD)</a></li><li><a class="" href="../atrex-kernel-agent/">Atrex-Kernel-Agent</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-12">2026-12</time></dd>
+<dt>类别</dt><dd>算子 Agent</dd><dt>方向</dt><dd>硬件性能分析</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org">Institute of Software, Chinese Academy of Sciences</span><span class="org"><img src="../../marks/ictcas.png" width="22" height="22" alt="" loading="lazy">Institute of Computing Technology, Chinese Academy of Sciences</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../warpline/">Warpline</a></li><li><a class="" href="../kernelopt/">KernelOPT</a></li><li><a class="" href="../kernelforge-amd/">KernelForge (AMD)</a></li><li><a class="" href="../atrex-kernel-agent/">Atrex-Kernel-Agent</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOL-ExecBench | Awesome KAgent</title>
-<meta name="description" content="Kernel performance relative to hardware limits.">
+<title>SOL-ExecBench｜Awesome KAgent</title>
+<meta name="description" content="以硬件建模性能界为参照评估真实 GPU Kernel。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/sol-execbench/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail bench" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">Kernel evaluation</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Benchmarks</div><h1>SOL-ExecBench</h1>
-<p>Kernel performance relative to hardware limits.</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">算子评测与验证</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>基准与验证</div><h1>SOL-ExecBench</h1>
+<p>以硬件建模性能界为参照评估真实 GPU Kernel。</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Uses hardware performance limits as an additional point of comparison for candidate kernels.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>A fraction of a modeled limit is not a measured end-to-end speedup; verify the assumed hardware ceilings and the measurement.</p><p class="reading-rule">Check the strongest comparison baseline, test distributions, tolerance, timing protocol and robustness beyond the published test inputs.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2603.19173">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://research.nvidia.com/benchmarks/sol-execbench">Project resource</a><small>research.nvidia.com</small></li><li><a class="" href="https://research.nvidia.com/benchmarks/sol-execbench/blog/introducing-sol-execbench">Organization attribution</a><small>research.nvidia.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>同时使用版本固定的基线及 SOLAR 推导的 Speed-of-Light 性能界，测量候选缩小多少差距。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>工作负载和硬件约束</b></li><li><span aria-hidden="true">02</span><b>SOLAR 推导性能界</b></li><li><span aria-hidden="true">03</span><b>隔离计时和正确性检验</b></li><li><span aria-hidden="true">04</span><b>对固定基线计算 SOL Score</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2603.19173">查阅图示来源</a></figcaption>
+</figure>
+<p>硬件建模给出剩余空间，受控计时定位真实候选，两者通过固定基线归一化。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>得分不是端到端速度，也不是实测峰值比例；检查硬件假设、基线和实测条件。</p><p class="reading-rule">核对基线、输入分布、容差和计时方法。固定测试集上的结果不自动覆盖其他输入。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2603.19173">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://research.nvidia.com/benchmarks/sol-execbench">配套资料</a><small>research.nvidia.com</small></li><li><a class="" href="https://research.nvidia.com/benchmarks/sol-execbench/blog/introducing-sol-execbench">机构归属</a><small>research.nvidia.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-03">2026-03</time></dd>
-<dt>Track</dt><dd>Kernel evaluation</dd><dt>Focus</dt><dd>Benchmarks</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../correct-but-unsafe/">Correct but Unsafe</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-03">2026-03</time></dd>
+<dt>类别</dt><dd>算子评测与验证</dd><dt>方向</dt><dd>基准与验证</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../correct-but-unsafe/">Correct but Unsafe</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

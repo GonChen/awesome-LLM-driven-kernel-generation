@@ -112,3 +112,21 @@ When updating the kernel-to-inference talk, index works cited in its per-slide
 source links in the same change. The site tests compare those links with
 catalog sources and edition aliases; the upstream survey and navigation links
 are excluded.
+
+## Localized work pages and design diagrams
+
+Each catalog work requires one matching record in
+[data/work-details.zh.json](data/work-details.zh.json). The Chinese summary,
+contribution, evidence caveats and design explanation are independent fields.
+Each explanation has a source-backed redraw with short, work-specific nodes.
+Choose `process` only for steps with a meaningful order; use `components`
+for parallel components, comparisons, or independent evaluation criteria.
+For a benchmark or dataset, diagram its actual construction or acceptance
+protocol rather than inventing an optimizer.
+
+Optional licensed artwork goes in `site/work-figures/`. Record the paper's
+figure link, attribution, license and Chinese caption in the work record.
+Use a static image, not third-party scripts or embedded markup. Where no
+reuse permission is clear, link the primary source and use the redraw only.
+The generator and tests check that every work has a Chinese detail page,
+one to three figures and attributed sources.

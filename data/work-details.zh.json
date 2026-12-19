@@ -1,0 +1,1758 @@
+{
+  "KernelLLM": {
+    "summary": "面向 Triton 编程做过领域微调的代码模型。",
+    "contribution": "Meta 用 PyTorch 模块与等价 Triton 实现的配对样本监督微调 Llama 3.1 8B Instruct。",
+    "evidence": "以发布模型卡为准。KernelBench-Triton 表现不等于对其他设备或后端的可移植性。",
+    "flow": [
+      "PyTorch 与 Triton 配对样本",
+      "监督微调",
+      "生成算子及调用代码",
+      "随机输入单测"
+    ],
+    "design": "训练侧用配对代码教模型改写，推理侧按 PyTorch 参考生成。增加候选可测 pass@k，不能把多样本结果当成单次生成能力。",
+    "source": "https://huggingface.co/facebook/KernelLLM/blob/main/README.md",
+    "kind": "process"
+  },
+  "Kevin": {
+    "summary": "用多轮强化学习生成和优化 CUDA 算子。",
+    "contribution": "把优化视为一连串 CUDA 改动，从执行反馈学习如何改进前一轮草稿。",
+    "evidence": "对比串行改写与一次性采样时需匹配预算；编译、数值正确和性能是不同指标。",
+    "flow": [
+      "算子任务与初稿",
+      "GPU 执行反馈",
+      "修改 CUDA",
+      "跨轮奖励归因"
+    ],
+    "design": "把编写、验收和修订放进同一轨迹，学习利用上一轮的错误和速度反馈。",
+    "source": "https://arxiv.org/abs/2507.11948",
+    "kind": "process"
+  },
+  "TritonRL": {
+    "summary": "结合多层验证与分层奖励的 Triton 强化学习。",
+    "contribution": "用执行反馈训练 Triton 生成，同时着重处理奖励规则被钻空子的问题。",
+    "evidence": "候选对独立验证输入仍然正确时，训练奖励上升才有意义。",
+    "flow": [
+      "生成推理与 Triton",
+      "多层语法与功能验证",
+      "分离高层与实现奖励",
+      "更新模型"
+    ],
+    "design": "多层验证提升奖励信号可靠性；分层奖励给高层推理和底层实现分别分配信号。",
+    "source": "https://arxiv.org/abs/2510.17891",
+    "kind": "process"
+  },
+  "CUDA-L2": {
+    "summary": "面向半精度矩阵乘法的 CUDA 强化学习。",
+    "contribution": "聚焦矩阵乘而非通用算子，用 CUDA 实际执行速度作优化反馈。",
+    "evidence": "相对 cuBLAS 的比较限于测试形状、设备和计时场景，不能据此认定可替代整个库。",
+    "flow": [
+      "HGEMM 形状和布局",
+      "生成 CUDA",
+      "真机计时奖励",
+      "按目标持续改进"
+    ],
+    "design": "把同一算子的不同配置纳入反馈；连续执行的离线计时与随机间隔的服务器式计时分别解读。",
+    "source": "https://arxiv.org/abs/2512.02551",
+    "kind": "process"
+  },
+  "Dr. Kernel": {
+    "summary": "让模型在真实 Triton 执行反馈下学习优化。",
+    "contribution": "用分布式 KernelGYM 收集 GPU 多轮轨迹，结合正确性、计时和性能剖析。",
+    "evidence": "看奖励能否排除虚假正确性和计时偏差，以及训练与测试的任务差异。",
+    "flow": [
+      "KernelGYM 执行与检查",
+      "剖析奖励与筛选",
+      "TRLOO 多轮更新",
+      "继续优化"
+    ],
+    "design": "TRLOO 处理多轮优势估计；剖析奖励与筛选减少模型停在正确但不快的实现上的概率。",
+    "source": "https://arxiv.org/abs/2602.05885",
+    "kind": "process"
+  },
+  "CUDA Agent": {
+    "summary": "用大规模 Agent 强化学习训练 CUDA 优化能力。",
+    "contribution": "在技能增强的开发环境里反复用工具和验收，不只从静态代码学习。",
+    "evidence": "区分训练后模型能力与追加测试时搜索，并核对未优化基线。",
+    "flow": [
+      "规模化合成任务",
+      "带技能的 CUDA 开发环境",
+      "执行和性能验收",
+      "强化学习更新"
+    ],
+    "design": "数据合成提供任务，可执行环境允许 Agent 反复写、测和改；验收及性能反馈驱动训练。",
+    "source": "https://arxiv.org/abs/2602.24286",
+    "kind": "process"
+  },
+  "InCoder-32B": {
+    "summary": "面向多种工业场景的通用代码基础模型。",
+    "contribution": "该模型覆盖 GPU 算子、芯片设计、嵌入式和编译器；图谱将它视为专项工程的起点。",
+    "evidence": "用具体算子任务看结果，参数量或通用代码榜单不是算子质量证据。",
+    "flow": [
+      "通用代码预训练",
+      "工业代码退火",
+      "工业推理中训",
+      "执行验证后训练"
+    ],
+    "design": "逐步加入工业数据和可执行验证；这条链是模型训练路线，不是算子优化 Agent。",
+    "source": "https://arxiv.org/abs/2603.16790",
+    "kind": "process"
+  },
+  "Kernel-Smith": {
+    "summary": "把 GPU 算子优化做成可持续演化的候选搜索。",
+    "contribution": "维护可执行候选档案，让较佳版本和结构化执行反馈引导后续搜索。",
+    "evidence": "核对未见算子及总评估次数，不能只看最终赢家；不同设备后端分别看。",
+    "flow": [
+      "挑选档案候选",
+      "生成局部改进",
+      "编译核对与计时",
+      "更新多样性档案"
+    ],
+    "design": "演化产生可复用的高收益改动，后训练再把改动转为逐步优化的学习信号。",
+    "source": "https://arxiv.org/abs/2603.28342",
+    "kind": "process",
+    "original": [
+      {
+        "file": "kernel-smith-original.webp",
+        "credit": "Du, He, Ge, Qiming, Hu, Jiakai 等",
+        "alt": "图 2：候选演化与验证反馈",
+        "caption": "图 2：候选演化与验证反馈（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2603.28342v2#S3.F2",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "MusaCoder": {
+    "summary": "面向 CUDA 与 MUSA 的原生 GPU 算子后训练。",
+    "contribution": "把渐进数据合成、保留多样性的微调和执行反馈强化学习接到一起。",
+    "evidence": "按设备、工具链和语言看结果，不能横比不同后端的不同基准。",
+    "flow": [
+      "渐进合成算子任务",
+      "多样性保留微调",
+      "MooreEval 真机验收",
+      "执行反馈强化学习"
+    ],
+    "design": "MooreEval 为生成轨迹提供实际运行反馈；训练侧通过重试和轨迹过滤减少稀疏信号。",
+    "source": "https://arxiv.org/abs/2606.04847",
+    "kind": "process"
+  },
+  "AMDKernelVault training": {
+    "summary": "用 AMD CDNA 的 HIP 与 Triton 样本训练 Qwen3-8B。",
+    "contribution": "结合监督微调和执行感知强化学习；培养出的模型与配套语料是不同交付物。",
+    "evidence": "按 AMD 后端、架构与绝对用时比，不能直接套用 CUDA 预期。",
+    "flow": [
+      "PyTorch 参考",
+      "HIP 与 Triton 样本",
+      "ROCm 验证及计时",
+      "监督微调",
+      "执行感知强化学习"
+    ],
+    "design": "前半段生成和查验语料，后半段才改变模型；已验证代码不等于模型在新任务上的质量。",
+    "source": "https://arxiv.org/abs/2609.12471",
+    "kind": "process"
+  },
+  "Ascend Triton RL": {
+    "summary": "昇腾上的上下文压缩感知、分段多轮强化学习。",
+    "contribution": "对长优化轨迹做压缩与分段训练；工具环境提供编译、正确性和剖析反馈。",
+    "evidence": "检查压缩是否保留诊断和归因需要的编译错误、数值偏差和性能观测。",
+    "flow": [
+      "昇腾知识与算子要求",
+      "编译、校验与剖析",
+      "长轨迹上下文压缩",
+      "分段目标更新"
+    ],
+    "design": "压缩减少工具日志对上下文的占用；分段目标降低仅凭终局奖励做长轨迹归因的难度。",
+    "source": "https://arxiv.org/abs/2610.23950",
+    "kind": "process"
+  },
+  "KernelMosaic SFT": {
+    "summary": "用已验证 CUDA 解法和修改轨迹微调小型模型。",
+    "contribution": "把多种算子规格和含中间改动的轨迹用于监督微调；配套语料另列。",
+    "evidence": "生成、纠错与优化的起点不同，不可混报；各难度也应分开。",
+    "flow": [
+      "筛选多种规格",
+      "生成初始 CUDA",
+      "执行反馈纠错与调优",
+      "归档验证轨迹",
+      "监督微调"
+    ],
+    "design": "监督信号不仅是最终正确代码，也包括测试和修订，让模型学习持续验收与迭代。",
+    "source": "https://arxiv.org/abs/2611.14604",
+    "kind": "process"
+  },
+  "DRTriton v3": {
+    "summary": "用大规模合成任务与分离奖励训练 Triton 生成。",
+    "contribution": "配对样本预热后，用可控制难度的 CSP-DAG 合成任务，并采用课程强化学习与测试时搜索。",
+    "evidence": "按 v3 解读；对比旧版本要核对任务、奖励和搜索预算。",
+    "flow": [
+      "配对样本预热",
+      "CSP-DAG 合成任务",
+      "正确性与速度分离奖励",
+      "课程强化学习",
+      "测试时搜索"
+    ],
+    "design": "奖励拆分让正确转换和随后求快分别可测；报告时应分清训练和测试时额外搜索。",
+    "source": "https://arxiv.org/abs/2603.21465v3",
+    "kind": "process"
+  },
+  "NVIDIA Workflow": {
+    "summary": "让 DeepSeek-R1 在推理阶段反复生成和改写 GPU 算子。",
+    "contribution": "不另训算子模型，通过实际运行反馈和再次调用模型形成工程闭环。",
+    "evidence": "这是厂商工程案例；设备、算子、试验次数和基线决定适用范围。",
+    "flow": [
+      "PyTorch 参考与提示",
+      "DeepSeek-R1 生成候选",
+      "GPU 编译和数值对比",
+      "反馈失败并重试"
+    ],
+    "design": "验证在真机进行；反馈带来额外修订机会，不代表基础模型被重新训练。",
+    "source": "https://developer.nvidia.com/blog/automating-gpu-kernel-generation-with-deepseek-r1-and-inference-time-scaling/",
+    "kind": "process"
+  },
+  "IntelliPerf": {
+    "summary": "由性能剖析驱动的 AMD GPU 自动优化框架。",
+    "contribution": "把分析器的观察转成可操作反馈，从已发现的瓶颈出发优化。",
+    "evidence": "在相同 AMD GPU 和形状下比较剖析成本与最终速度；诊断正确不等于一定加速。",
+    "flow": [
+      "rocprofiler-compute 采样",
+      "分类瓶颈",
+      "Omniprobe 定位代码",
+      "LLM 修改",
+      "Accordo 验收"
+    ],
+    "design": "计数器缩小瓶颈范围，插桩进一步定位源码，由独立验收验证正确性和性能。",
+    "source": "https://github.com/AMDResearch/intelliperf#overview",
+    "kind": "process"
+  },
+  "GEAK": {
+    "summary": "在 ROCm 上迭代生成和验证 Triton 算子。",
+    "contribution": "在 AMD GPU 上构建和执行候选，用真实失败和观测引导搜索。",
+    "evidence": "结果来自选择的 AMD 任务，不等同于与 CUDA Agent 的同环境对比。",
+    "flow": [
+      "算子规格与提示",
+      "生成 Triton",
+      "ROCm 编译与运行",
+      "反思并改写"
+    ],
+    "design": "利用编译、运行和计时反馈反复修订，额外计算发生在推理阶段而不是训练模型。",
+    "source": "https://arxiv.org/abs/2507.23194",
+    "kind": "process"
+  },
+  "Astra": {
+    "summary": "对现有 CUDA 算子执行多 Agent 协同优化。",
+    "contribution": "从 SGLang 已有实现出发，分工规划、编码、测试和剖析。",
+    "evidence": "同时间、模型调用量和硬件预算才可归因；算子结果不等于服务吞吐。",
+    "flow": [
+      "现有 SGLang CUDA",
+      "规划变换",
+      "生成并测试",
+      "剖析并反馈"
+    ],
+    "design": "专业角色接手不同环节；真实反馈指导下一轮，但数值和完整系统收益仍须验收。",
+    "source": "https://arxiv.org/html/2509.07506",
+    "kind": "process",
+    "original": [
+      {
+        "file": "astra-original.webp",
+        "credit": "Wei, Anjiang, Sun, Tianran, Seenichamy, Yogesh 等",
+        "alt": "图 1：面向已有内核的多 Agent 优化工作流",
+        "caption": "图 1：面向已有内核的多 Agent 优化工作流（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2509.07506v2#S1.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "STARK": {
+    "summary": "分工编码、调试与规划，以树记忆管理搜索。",
+    "contribution": "专门角色生成或修复内核，并以源码位置和候选树组织多轮尝试。",
+    "evidence": "核对验证步骤；分工收益需和额外尝试的预算效应区分。",
+    "flow": [
+      "从候选树选节点",
+      "规划源码改动",
+      "编码或调试",
+      "验证并计时",
+      "写回树记忆"
+    ],
+    "design": "候选和可追溯的诊断保存在树中，后续可从不同分支继续，不必只改上一版。",
+    "source": "https://arxiv.org/html/2510.16996",
+    "kind": "process",
+    "original": [
+      {
+        "file": "stark-original.webp",
+        "credit": "Dong, Juncheng, Yang, Yang, Liu, Tao 等",
+        "alt": "图 2：搜索结构与角色分工",
+        "caption": "图 2：搜索结构与角色分工（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2510.16996v1#S1.F2",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "KernelEvolve": {
+    "summary": "面向推荐模型异构加速器的算子生成与优化。",
+    "contribution": "按算子规格，用多种编程抽象和设备执行反馈搜索。",
+    "evidence": "跨硬件汇总前检查设备代码、工具链和任务选择，一处胜出不保证迁移。",
+    "flow": [
+      "算子规格与运行语境",
+      "检索增强提示",
+      "搜索图生成候选",
+      "目标后端给适应度",
+      "选择下一节点"
+    ],
+    "design": "检索和搜索图结合；运行语境影响搜索路线，Triton 或 CuTe DSL 是不同的实现路径。",
+    "source": "https://arxiv.org/abs/2512.23236",
+    "kind": "process"
+  },
+  "AutoKernel": {
+    "summary": "用真实观测迭代优化 PyTorch 模型的热点算子。",
+    "contribution": "先分析热点，再循环生成 Triton 或 CUDA C++ 候选，用运行反馈决定改动。",
+    "evidence": "区分特定形状与实际分派覆盖，核对基线和负载；热点算子加速不等于整模型加速。",
+    "flow": [
+      "分析 PyTorch 模型",
+      "按 Amdahl 影响排序",
+      "生成候选",
+      "分阶段正确性检查",
+      "计时"
+    ],
+    "design": "先以模型级潜在收益挑优化对象，然后单独设置正确性关卡，避免把错误候选计入收益。",
+    "source": "https://arxiv.org/abs/2603.21331",
+    "kind": "process"
+  },
+  "daVinci-kernel": {
+    "summary": "跨算子积累、检索与更新优化技能。",
+    "contribution": "把技能检索、多轮 CUDA 或 Triton 生成，以及成功经验归纳放在同一学习框架。",
+    "evidence": "在未见算子或设备上验证迁移，并与无技能库的版本同条件对照。",
+    "flow": [
+      "检索并排序技能",
+      "按技能多轮优化",
+      "归纳成功轨迹",
+      "复验后回写"
+    ],
+    "design": "技能库不是只读提示集，归纳后的变换要能重现实测收益才会写回。",
+    "source": "https://arxiv.org/abs/2606.16497",
+    "kind": "process"
+  },
+  "KernelArc": {
+    "summary": "并行策略 Agent 共享结论，以确定性基准筛选候选内核。",
+    "contribution": "不同策略的 Agent 并行探索，只共享结论，并通过只读状态观察彼此进展；搜索停滞时可触发新草案。晋级由独立确定性基准判定。",
+    "evidence": "阅读 H100、B200 特定 SOL-ExecBench 工作负载的结果时，应同时看候选预算及准入条件。并行探索会影响墙钟时间和总工作量；榜单是论文记录的快照。",
+    "flow": [
+      "按策略并行试验",
+      "共享结论与只读状态",
+      "确定性基准验收",
+      "保留最佳候选"
+    ],
+    "design": "搜索侧可以并行交换经验，但不能自行决定结果是否有效。共享的是结论而非整段会话，晋级统一交给基准测试。",
+    "source": "https://arxiv.org/abs/2608.17071",
+    "kind": "process",
+    "original": [
+      {
+        "file": "kernelarc-original.webp",
+        "credit": "Kundu, Joyjit, Stoffelen, Ben, Wang, Kaili 等",
+        "alt": "图 1：KernelArc 多策略 Agent 与确定性验收架构",
+        "caption": "图 1：KernelArc 多策略 Agent 与确定性验收架构（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2608.17071v2#S3.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "MaxKernel": {
+    "summary": "面向 TPU 的 Pallas 内核开发框架，利用编译器反馈、真机指标和执行追踪。",
+    "contribution": "共享的专职 Agent 负责规划、实现、调试、测试及性能剖析，支持人工协同、全自动指标驱动循环和图搜索三种开发方式。",
+    "evidence": "在 JaxBench 和论文选取的真实模型负载中，按 TPU 型号、Pallas/JAX 编译配置和专家实现比较，不宜与 CUDA 数据直接比较。",
+    "flow": [
+      "人工协同开发",
+      "指标驱动自动循环",
+      "图式全局搜索",
+      "共享 Pallas 专职 Agent"
+    ],
+    "design": "三个入口复用同一组专职 Agent。人工模式保留逐步控制，图搜索在自动循环之上探索更多设计路径。",
+    "source": "https://arxiv.org/abs/2609.04523",
+    "kind": "components",
+    "original": [
+      {
+        "file": "maxkernel-original.webp",
+        "credit": "Wang, Shangkun, Cai, Nina, Hong, Charles 等",
+        "alt": "图 1：共享 Agent 和三种协作方式",
+        "caption": "图 1：共享 Agent 和三种协作方式（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2609.04523v3#S1.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "KernelOPT": {
+    "summary": "从编译器生成的 Triton 子内核入手，同时验证局部 dispatch 和模型整体收益。",
+    "contribution": "先分析编译后程序的 dispatch，定位值得优化的子内核，再由 Agent 搜索实现，并将候选回接到原始计算路径。后续版本也支持独立 Triton 与 Helion 内核。",
+    "evidence": "单个 dispatch 加速未必改变模型瓶颈。应分开读内核计时和模型端到端数据，并注明采用 11 月的 v3 修订或其他版本。",
+    "flow": [
+      "PyTorch 编译与 dispatch",
+      "识别待优化子内核",
+      "Agent 搜索与测试",
+      "回接并测整模型"
+    ],
+    "design": "先用真实 dispatch 定位优化对象，再回到原调用路径验收；因此能看出局部加速有没有传导到模型。",
+    "source": "https://arxiv.org/html/2609.30059",
+    "kind": "process",
+    "original": [
+      {
+        "file": "kernelopt-original.webp",
+        "credit": "Poddar, Aheli, Prasad, Sanskar, Samanta, Arindam 等",
+        "alt": "图 1：KernelOPT 的 PyTorch 追踪、优化及回接",
+        "caption": "图 1：KernelOPT 的 PyTorch 追踪、优化及回接（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2609.30059v3#S4.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "KernelZero": {
+    "summary": "让任务提议器和内核编写器共同演进，随当前能力生成训练题。",
+    "contribution": "任务提议器产生内核任务，当前编写器尝试解决；执行反馈更新编写能力，并让后续任务适应新的能力水平。",
+    "evidence": "应核查无效或过于简单的题如何被过滤，以及最终评测与自生成训练任务是否独立。",
+    "flow": [
+      "提议器生成任务",
+      "编写器生成内核",
+      "执行与判分",
+      "更新编写器及提题策略"
+    ],
+    "design": "内核解题与训练任务生成形成相互反馈，试图持续提供符合当前能力的监督。",
+    "source": "https://arxiv.org/html/2609.33074",
+    "kind": "process",
+    "original": [
+      {
+        "file": "kernelzero-original.webp",
+        "credit": "Ke, Changxin, Zhang, Rui, Fang, Zixiang 等",
+        "alt": "图 1：提议器和编写器的共同演进流程",
+        "caption": "图 1：提议器和编写器的共同演进流程（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2609.33074v2#S1.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "Warpline": {
+    "summary": "把 warp 级二进制追踪与硬件性能计数器对齐，帮助 Agent 诊断瓶颈。",
+    "contribution": "在不重新编译的情况下分析并插桩内核二进制，将追踪与 profiler 指标对齐到同一条时间线；候选实现更新后可重新生成证据。",
+    "evidence": "追踪结果反映可能的停顿和等待原因，不等于自动加速。实际优化仍要看后续改动与同条件实测。",
+    "flow": [
+      "分析内核二进制",
+      "插桩记录 warp 事件",
+      "对齐硬件计数器",
+      "给 Agent 统一时间线"
+    ],
+    "design": "把硬件单元何时繁忙与哪个 warp 在何处等待放在同一视图中，使性能计数有执行上下文。",
+    "source": "https://arxiv.org/abs/2611.04331",
+    "kind": "process",
+    "original": [
+      {
+        "file": "warpline-original.webp",
+        "credit": "Yin, Junyu, Grover, Vinod, Zhou, Keren",
+        "alt": "图 2：Warpline 的自动追踪和优化闭环",
+        "caption": "图 2：Warpline 的自动追踪和优化闭环（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2611.04331v2#S1.F2",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "CompoundingKernel": {
+    "summary": "将通过验证的历史内核和搜索谱系存档，供后续候选复用。",
+    "contribution": "每个任务有模型外档案，记录通过验证的版本和谱系。控制器可选取已有版本作为父代或启动新设计，把不同方向交给并行 Agent。",
+    "evidence": "SOL-ExecBench 名次是特定日期快照。区分同一任务内的谱系复用与跨任务泛化；后者需在留出任务或新形状上另外检验。",
+    "flow": [
+      "读取任务与已验证档案",
+      "选择父代或全新设计",
+      "并行生成候选",
+      "外部验收并写回谱系"
+    ],
+    "design": "档案只接受通过独立检查的实现，并保留亲缘关系，使搜索可以积累已经证实的进展而不是重复试错。",
+    "source": "https://arxiv.org/abs/2611.19230",
+    "kind": "process"
+  },
+  "VibeSys megakernels": {
+    "summary": "先让模型级巨型内核以单次启动正确运行，再按执行阶段剖析与优化。",
+    "contribution": "主 Agent 先建立可用的单次启动版本，再按测得的阶段耗时拆解工作，分派子 Agent 并行探索，并由独立评估器检查结果。",
+    "evidence": "B300、MI350X 和 Trainium2 的选定负载含 batch-1 decode；性能并非各处都占优，作者也报告特定平台与工作负载组合上的退化。",
+    "flow": [
+      "建立正确的单次启动版本",
+      "测量各执行阶段",
+      "子 Agent 并行优化",
+      "独立验收并整合"
+    ],
+    "design": "先把功能可用和性能搜索分开。阶段图让子 Agent 针对实际耗时最大的部分工作，而不是盲目重写整步。",
+    "source": "https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/",
+    "kind": "process"
+  },
+  "KernelClaw v3": {
+    "summary": "KernelSkill 的 v3 修订采用双层记忆，将可复用专家规则与单次搜索轨迹分开。",
+    "contribution": "用静态代码特征和性能信号检索专家优化规则；短期记忆独立记录当前任务的修复与优化过程，避免反复走回同一条路。",
+    "evidence": "以 v3 的机制和实验为准，不要将同一论文的修订当作独立复现。规则检索与历史记录各自的收益也应分别看。",
+    "flow": [
+      "代码特征与性能信号",
+      "长期专家规则",
+      "当前任务短期轨迹",
+      "多 Agent 优化决策"
+    ],
+    "design": "长期记忆对应适合这种瓶颈的策略，短期记忆记录当前任务已经试过什么，把跨任务知识和局部试错解耦。",
+    "source": "https://arxiv.org/html/2603.10085v3",
+    "kind": "components",
+    "original": [
+      {
+        "file": "kernelclaw-v3-original.webp",
+        "credit": "Sun, Qitong, Han, Jun, Li, Tianlin 等",
+        "alt": "图 1：KernelClaw 的双记忆多 Agent 优化流程",
+        "caption": "图 1：KernelClaw 的双记忆多 Agent 优化流程（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2603.10085v3#S4.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "QiMeng-KernelAgent": {
+    "summary": "先用 PlanDSL 与解析模型搜索内核执行计划，再生成和实测 GPU 代码。",
+    "contribution": "上层在 PlanDSL 表达算子并行、数据复用和流水，借助形式化性能分析反馈筛选计划；下层把选定计划实现成 CUDA，并经过正确性检查和真机剖析。",
+    "evidence": "PlanDSL 描述内核执行计划而非整模型图。A800 与 H100 数据要按任务和对照解读；预测延迟不是实测性能。",
+    "flow": [
+      "算子契约与硬件描述",
+      "PlanDSL 候选计划",
+      "解析分析与计划迭代",
+      "CUDA 实现与分关验收",
+      "真机剖析与调优"
+    ],
+    "design": "先用结构化反馈缩小计划搜索空间，再把昂贵的编译和实测留给选定的设计；下层调优不能擅自替换已经锁定的计划。",
+    "source": "https://arxiv.org/html/2612.18369v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "qimeng-kernelagent-original.webp",
+        "credit": "Li, Wenyi, Peng, Shaohui, Liu, Jiangwei 等",
+        "alt": "图 2：上层 PlanDSL 搜索和下层 CUDA 验收",
+        "caption": "图 2：上层 PlanDSL 搜索和下层 CUDA 验收（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2612.18369v1#S3.F2",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "FlashAttention": {
+    "summary": "以分块和访存优化实现精确注意力，是可复用手写内核及对照基线。",
+    "contribution": "将 Q、K、V 分块搬入片上存储，在块内计算注意力得分，并用逐块更新的 softmax 统计量累加输出，避免把完整注意力矩阵写回 HBM。",
+    "evidence": "这是人工设计的内核，不是 Agent 生成结果。比较性能时应匹配注意力模式、精度、形状和实现版本。",
+    "flow": [
+      "Q/K/V 从 HBM 分块读入",
+      "片上计算分块得分",
+      "更新在线 softmax 与输出累积",
+      "写回最终注意力输出"
+    ],
+    "design": "分块没有改变注意力的数学定义。跨块保存统计量即可精确归一化，从而省去完整中间得分矩阵的读写。",
+    "source": "https://arxiv.org/abs/2205.14135",
+    "kind": "process"
+  },
+  "FlagGems": {
+    "summary": "用 Triton 实现的大模型算子库，可供选取参考实现、工作负载和基线。",
+    "contribution": "项目提供多种 Triton 算子，可作为 PyTorch 运行路径中的替代实现；源码、测试和基准资料可用来研究具体算子的工程约束。",
+    "evidence": "应逐个核对设备支持及正确性条件。库里有某个算子，并不等同于已有定义完整、带标注的评测任务。",
+    "flow": [
+      "PyTorch 算子接口",
+      "可替换的 Triton 实现",
+      "目标设备执行",
+      "算子正确性与性能对照"
+    ],
+    "design": "上层保留熟悉的 PyTorch 算子调用，底层可以换用针对设备编写的内核。",
+    "source": "https://github.com/flagos-ai/FlagGems",
+    "kind": "process"
+  },
+  "KernelBench Samples": {
+    "summary": "公开 KernelBench 实验生成样例及评测结果，与评测协议单独索引。",
+    "contribution": "数据卡按基线评测、重复采样和迭代改写三个实验方式组织；内部按难度、模型、题目和样例定位 JSON，包含生成内核及其评测记录。",
+    "evidence": "作为训练数据复用时，按题目隔离未来留出的 KernelBench 测试，不应只按样例编号随机切分。",
+    "flow": [
+      "实验方式目录",
+      "难度与模型",
+      "题目与样例 ID",
+      "生成内核及评测 JSON"
+    ],
+    "design": "目录结构保留生成条件到候选实现、评测结果的对应关系；这是一批实验记录，不是另一套题目。",
+    "source": "https://huggingface.co/datasets/ScalingIntelligence/kernelbench-samples",
+    "kind": "process"
+  },
+  "KernelBook": {
+    "summary": "提供成对的 PyTorch 与 Triton 实现，可研究从框架参考代码到 GPU 内核的翻译。",
+    "contribution": "记录包含 PyTorch 功能代码、对应 Triton 实现及原始 Triton 内容，并提供上游仓库、提交和许可等溯源字段。",
+    "evidence": "复用前应核对配对筛选、源码来源及许可，避免同一工作负载的多个变体跨训练和测试集泄漏。",
+    "flow": [
+      "PyTorch 参考代码",
+      "配对的 Triton 代码",
+      "原始 Triton 与入口信息",
+      "仓库提交及许可元数据"
+    ],
+    "design": "样本以成对实现为中心，同时保留来源线索；既能监督代码翻译，也能按上游项目、版本和工作负载去重。",
+    "source": "https://huggingface.co/datasets/GPUMODE/KernelBook",
+    "kind": "components"
+  },
+  "DeepGEMM": {
+    "summary": "面向 GPU Tensor Core 的低精度 GEMM 实现库，可作为内核工程参考。",
+    "contribution": "项目提供 FP8、FP4、BF16 等矩阵乘，以及融合 MoE 等邻近计算路径。DeepJIT 在运行时编译内核，安装阶段不预编译 CUDA。",
+    "evidence": "作为性能对照时应匹配精度、缩放布局、GPU 架构和输入形状；首次 JIT 开销与编译后运行延迟应分开报告。",
+    "flow": [
+      "输入矩阵与量化缩放",
+      "适用的 GEMM 接口",
+      "DeepJIT 编译专用内核",
+      "Tensor Core 执行"
+    ],
+    "design": "运行时编译允许按实际入口及参数生成对应实现。低精度路径除了数值格式，还要求明确缩放张量与内存布局契约。",
+    "source": "https://github.com/deepseek-ai/DeepGEMM",
+    "kind": "process"
+  },
+  "cuTile": {
+    "summary": "NVIDIA 的 tile 级 Python 编程抽象，可作为生成 GPU 算子的目标语言。",
+    "contribution": "开发者用 tile 表达数据装载、运算与存储，而不是手动逐线程描述全部映射；编译器将 tile 程序降到面向目标 GPU 的实现。",
+    "evidence": "它是编程接口与文档，不是通过验收的生成样本数据集。使用前需查阅编译器、CUDA 与目标架构的支持范围。",
+    "flow": [
+      "Python 定义 tile 内核",
+      "以 tile 装载与计算",
+      "编译器完成底层映射",
+      "在 NVIDIA GPU 上启动"
+    ],
+    "design": "用逻辑线程块级工作单元处理 tile，以内建矩阵或逐元素运算表达意图，编译器负责底层线程组织。",
+    "source": "https://docs.nvidia.com/cuda/cutile-python/",
+    "kind": "process"
+  },
+  "TileKernels": {
+    "summary": "以 TileLang 实现的算子库，可复用为模板与性能比较基线。",
+    "contribution": "项目公开 MoE 路由、量化、Engram 和 mHC 等算子，并提供 PyTorch 参考与测试工具。后续版本新增昇腾后端，按平台选择实现。",
+    "evidence": "引用性能时应注明具体后端、版本和形状，并区分库中公开实现与另行调优的变体。",
+    "flow": [
+      "MoE / 量化 / Engram / mHC",
+      "TileLang 针对后端的实现",
+      "PyTorch 对照实现",
+      "共用测试与基准工具"
+    ],
+    "design": "以算子家族组织高性能实现，同时保留可读的 PyTorch 对照；在支持的平台上，可在统一 Python 入口之后分派到不同的后端。",
+    "source": "https://github.com/deepseek-ai/TileKernels",
+    "kind": "components"
+  },
+  "AMDKernelVault corpus": {
+    "summary": "面向 AMD CDNA 的 HIP 与 Triton 语料，包含 ROCm 真机执行验证。",
+    "contribution": "HIPKernelGen 和 TritonKernelGen 从 PyTorch 参考实现出发生成候选，在 ROCm 编译、对照校验，并在 AMD 设备上采集延迟。语料可独立于训练出的模型复用。",
+    "evidence": "复用前核查数据来源、GPU 目标和任务划分。报告的正确率不能自动外推到编译成功率、执行速度或其他后端。",
+    "flow": [
+      "PyTorch 参考实现",
+      "HIP / Triton 候选生成",
+      "ROCm 编译与校验",
+      "AMD CDNA 计时",
+      "实现记录进入语料"
+    ],
+    "design": "将得到候选代码与获得可执行证据分开；真实 ROCm 环境为样本提供后端和性能上下文。",
+    "source": "https://aclanthology.org/2026.findings-emnlp.1493/",
+    "kind": "process",
+    "original": [
+      {
+        "file": "amd-kernel-vault-original.webp",
+        "credit": "Liu, Ji, Majumder, Saptarshi, Huang, Yiqing 等",
+        "alt": "图 1：HIP 和 Triton 数据生成与验证",
+        "caption": "图 1：HIP 和 Triton 数据生成与验证（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2609.12471v1#S2.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "KernelMosaic corpus": {
+    "summary": "把多类 CUDA 任务与验证过的解答、调试和优化轨迹一起发布。",
+    "contribution": "通过人工指导和多样性筛选收集自然语言、参考程序、数学规范等任务。Agent 在可复用 CUDA 指南和执行反馈下依次实现、修复及优化。",
+    "evidence": "区分完整解答与中间轨迹。作为训练数据复用时，应排查任务或工作负载与评测集的重叠。",
+    "flow": [
+      "筛选多种规范形式的任务",
+      "生成 CUDA 初稿",
+      "反馈驱动正确性修复",
+      "执行反馈驱动调优",
+      "归档解答与完整轨迹"
+    ],
+    "design": "把测试、失败和修订纳入监督信号，而不仅保存最后一份代码；模型可从多步工程过程学习。",
+    "source": "https://arxiv.org/abs/2611.14604",
+    "kind": "process"
+  },
+  "ParEval": {
+    "summary": "多种并行编程模型下的科学计算代码生成评测，不局限于 GPU 张量内核。",
+    "contribution": "通过 420 个任务提示覆盖 12 类计算问题与六种并行编程模型，针对语言模型生成的并行程序同时检查正确性与运行性能。",
+    "evidence": "与 Triton/CUDA 专项评测比较前，先确认语言、编程模型、硬件平台和加速指标的基准定义。",
+    "flow": [
+      "科学计算任务与并行模型",
+      "语言模型生成程序",
+      "编译运行及正确性检查",
+      "按模型和题型汇总性能"
+    ],
+    "design": "将计算问题类别和并行编程模型都纳入评测，使结果能够区分一般编程困难和特定并行环境的困难。",
+    "source": "https://arxiv.org/abs/2401.12554",
+    "kind": "process"
+  },
+  "KernelBench": {
+    "summary": "用分级的 PyTorch 工作负载测量生成内核的正确性和速度。",
+    "contribution": "参考任务按单个算子、组合算子和模型结构等层级组织。给定固定形状和精度的输入，候选先对照参考输出，再按速度阈值统计正确且够快的比例。",
+    "evidence": "应分层报告正确率与加速，并注明 PyTorch eager、编译模式或厂商库等对照，不能将正确率当成加速比例。",
+    "flow": [
+      "选择层级与 PyTorch 任务",
+      "生成候选 GPU 实现",
+      "固定形状做数值对照",
+      "同条件计时并算 fastₚ"
+    ],
+    "design": "fastₚ 把正确性和性能门槛串联：先要求结果正确，再判断是否跑过设定的加速阈值。",
+    "source": "https://arxiv.org/html/2502.10517",
+    "kind": "process",
+    "original": [
+      {
+        "file": "kernelbench-original.webp",
+        "credit": "Ouyang, Anne, Guo, Simon, Arora, Simran 等",
+        "alt": "图 1：KernelBench 任务设计和自动评测流程",
+        "caption": "图 1：KernelBench 任务设计和自动评测流程（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2502.10517v1#S1.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "TritonBench": {
+    "summary": "面向 Triton 算子生成，结合功能测试与真实 GPU 性能评测。",
+    "contribution": "一条任务线来自 GitHub 的真实 Triton 算子，另一条对齐 PyTorch 接口。对生成实现进行测试，并在 GPU 上测量运行效率。",
+    "evidence": "比较时应核对任务来源、版本、硬件和计时口径；总体均值可能掩盖某些复杂算子家族上的失败。",
+    "flow": [
+      "真实 GitHub 算子 / PyTorch 接口",
+      "生成 Triton 候选",
+      "运行正确性测试",
+      "真机计时并分组汇总"
+    ],
+    "design": "双任务来源分别考察复现真实实现与按框架接口写算子的能力，两条线都不把能编译误作能交付。",
+    "source": "https://arxiv.org/abs/2502.14752",
+    "kind": "process"
+  },
+  "robust-kbench": {
+    "summary": "稳健性导向的 CUDA Kernel 正确性和性能评测。",
+    "contribution": "用显式验证和计时框架考察生成的 CUDA Kernel，同时从 PyTorch 参考实现出发提供生成与优化流程。",
+    "evidence": "关注失败类别和随机用例；不正确的候选不能靠速度得分。",
+    "flow": [
+      "PyTorch 参考实现",
+      "生成 CUDA 候选",
+      "多场景行为校验",
+      "合格候选计时"
+    ],
+    "design": "先对齐参考行为，再对合格实现计时，把真提速与错误候选分开。",
+    "source": "https://arxiv.org/abs/2509.14279",
+    "kind": "process"
+  },
+  "FlashInfer-Bench": {
+    "summary": "用真实 LLM 服务追踪把 Kernel 生成、评测和部署连起来。",
+    "contribution": "FlashInfer Trace 用统一结构保存 Kernel 定义、工作负载、实现和评测。",
+    "evidence": "真实追踪改善形状覆盖，但 Kernel 计时不等于高并发的端到端吞吐。",
+    "flow": [
+      "真实服务追踪",
+      "FlashInfer Trace 统一描述",
+      "正确性与性能评测",
+      "apply() 运行时替换"
+    ],
+    "design": "统一结构让验证结果可以随候选实现一起进入 SGLang 或 vLLM 的运行时派发；端到端效果仍需实测。",
+    "source": "https://arxiv.org/abs/2601.00227",
+    "kind": "process"
+  },
+  "ISO-Bench": {
+    "summary": "用 vLLM 和 SGLang 的真实推理优化任务评估编码 Agent。",
+    "contribution": "从已合并的 PR 提取任务，给 Agent 源码和瓶颈描述，要求输出可实际运行的优化补丁。",
+    "evidence": "逐题检查仓库版本、负载约定、正确性、工具权限和计时限制，不是只写孤立 Kernel。",
+    "flow": [
+      "已合入优化 PR",
+      "源码与瓶颈描述",
+      "Agent 产出补丁",
+      "执行检查并比较专家方案"
+    ],
+    "design": "真实 PR 提供对照，执行指标和对改动意图的判读互补；找到瓶颈不等于交付补丁。",
+    "source": "https://arxiv.org/abs/2602.19594",
+    "kind": "process"
+  },
+  "SOL-ExecBench": {
+    "summary": "以硬件建模性能界为参照评估真实 GPU Kernel。",
+    "contribution": "同时使用版本固定的基线及 SOLAR 推导的 Speed-of-Light 性能界，测量候选缩小多少差距。",
+    "evidence": "得分不是端到端速度，也不是实测峰值比例；检查硬件假设、基线和实测条件。",
+    "flow": [
+      "工作负载和硬件约束",
+      "SOLAR 推导性能界",
+      "隔离计时和正确性检验",
+      "对固定基线计算 SOL Score"
+    ],
+    "design": "硬件建模给出剩余空间，受控计时定位真实候选，两者通过固定基线归一化。",
+    "source": "https://arxiv.org/abs/2603.19173",
+    "kind": "process"
+  },
+  "KernelBenchX": {
+    "summary": "按类别考察生成 Triton Kernel 的正确性和硬件效率。",
+    "contribution": "将 176 项任务分到 15 类，分别分析任务结构、迭代修复和硬件迁移对结果的影响。",
+    "evidence": "分开看编译、语义正确和提速；对比旧基准先看共享任务子集。",
+    "flow": [
+      "任务类别",
+      "编译结果",
+      "语义正确性",
+      "跨设备效率"
+    ],
+    "design": "分类报告能暴露融合、量化等任务的瓶颈；修复编译也可能伴随合格候选平均性能下降。",
+    "source": "https://arxiv.org/abs/2605.04956",
+    "kind": "components",
+    "original": [
+      {
+        "file": "kernelbenchx-original.webp",
+        "credit": "Wang, Han, Zhang, Jintao, Jiang, Kai 等",
+        "alt": "图 1：评测与分析流程",
+        "caption": "图 1：评测与分析流程（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2605.04956v1#S3.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "JAXBench": {
+    "summary": "采用 JAX/Pallas 工作负载的 TPU 原生 Kernel 优化基准。",
+    "contribution": "混合 MaxText 真实算子与从 KernelBench 移植的用例，比较 Pallas 候选、XLA 和可用的专家实现。",
+    "evidence": "核对 TPU 世代、编译配置、形状和所用版本；不要把 TPU 测得的速度外推到 CUDA。",
+    "flow": [
+      "MaxText 算子与移植用例",
+      "生成 Pallas 候选",
+      "TPU 上校验与计时",
+      "比较 XLA 和专家基线"
+    ],
+    "design": "生产负载和移植用例走同一评测，部分任务另设手工 Pallas 参照，基线强度与默认 XLA 不同。",
+    "source": "https://arxiv.org/abs/2607.20466",
+    "kind": "process",
+    "original": [
+      {
+        "file": "jaxbench-original.webp",
+        "credit": "Tschand, Arya, Hong, Charles, Walker, Julian 等",
+        "alt": "图 1：TPU 算子评测方法",
+        "caption": "图 1：TPU 算子评测方法（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2607.20466v1#S1.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "Atrex-Bench": {
+    "summary": "从生产推理追踪采样真实算子形状，并按 GPU 时间贡献加权。",
+    "contribution": "从全量集群追踪中选择 30 个算子与 440 个形状，提供分服务阶段权重和各任务 Roofline 界。",
+    "evidence": "追踪加权总分与均匀采样口径不同；区分真实生成 Kernel 和框架回退，配套 Agent 单独收录。",
+    "flow": [
+      "生产推理追踪",
+      "按服务阶段采样形状",
+      "用 GPU 时间计算权重",
+      "结合 Roofline 聚合评测"
+    ],
+    "design": "重点是现实中耗费 GPU 时间的形状，而非在汇总里让所有形状权重相同。",
+    "source": "https://arxiv.org/abs/2607.14541",
+    "kind": "process",
+    "original": [
+      {
+        "file": "atrex-bench-original.webp",
+        "credit": "Yang, Lingyun, Wang, Yuxiao, Liang, Shenghao 等",
+        "alt": "图 1：从生产追踪构建基准",
+        "caption": "图 1：从生产追踪构建基准（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2607.14541v1#S3.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "KernelGenBench": {
+    "summary": "用统一 Triton 协议对照多种算子来源和加速器。",
+    "contribution": "多来源评测覆盖 ATen、vLLM 等；多芯片评测用语义稳定的算子子集做跨平台对照。",
+    "evidence": "在同一版本及同后端基线下对比；协议统一不代表生成代码同样容易移植。",
+    "flow": [
+      "多来源算子集合",
+      "稳定语义的跨芯片子集",
+      "统一 Triton 接口",
+      "各设备独立评测"
+    ],
+    "design": "把来源和设备拆成两个受控视角，比较它们对成功率、速度和搜索成本的影响。",
+    "source": "https://arxiv.org/abs/2607.27231",
+    "kind": "components"
+  },
+  "RealisticTritonBench": {
+    "summary": "从真实 AI 框架 PR 抽取 Triton 编程任务，并回到原框架评测。",
+    "contribution": "将含 Triton 变更的开源 PR 转成有工程上下文的任务，按给定需求和仓库状态实现 Kernel。",
+    "evidence": "核对原项目版本、硬件与输入；真实 PR 也可能与已公开的实现例子重叠。",
+    "flow": [
+      "框架中的 Triton PR",
+      "工程需求与可复现环境",
+      "生成并集成候选",
+      "原框架端到端测试"
+    ],
+    "design": "验收对象是集成回原框架的实现，不只是在孤立脚本里运行的算子。",
+    "source": "https://arxiv.org/abs/2608.12004",
+    "kind": "process",
+    "original": [
+      {
+        "file": "realistictritonbench-original.webp",
+        "credit": "Huang, Jinjun, Wen, Zhongzhen, Xu, Tongtong 等",
+        "alt": "图 3：真实仓库任务的评测框架",
+        "caption": "图 3：真实仓库任务的评测框架（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2608.12004v1#S3.F3",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "LARK": {
+    "summary": "用 Lean 证明 GPU Kernel 与参考实现的功能及内存等价性。",
+    "contribution": "复用形式化的 GPU 机器和算子语义，由 Agent 拆分程序语义并写分段证明，由 Lean 检查。",
+    "evidence": "保证限于工具支持的语义及精确算术，不等同于验证浮点误差界或设备速度。",
+    "flow": [
+      "预建 GPU 与算子语义",
+      "导出候选形式化语义",
+      "Lean 核对分段",
+      "检查分段与整体等价"
+    ],
+    "design": "把较难的整体等价性分解成可验证的目标，拆分和证明均由检查器验收。",
+    "source": "https://arxiv.org/abs/2611.02028",
+    "kind": "process",
+    "original": [
+      {
+        "file": "lark-original.webp",
+        "credit": "Zhang, Zixi, Nie, Jiayi, Wu, Haoran 等",
+        "alt": "图 3：形式化等价性验证流程",
+        "caption": "图 3：形式化等价性验证流程（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2611.02028v1#S4.F3",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "Omokage": {
+    "summary": "观察编码 Agent 如何把串行 C 的 HPC Kernel 移植并优化成 CUDA。",
+    "contribution": "在隔离环境内布置移植任务；独立做正确性验证和 Roofline 对照，分析候选代码与执行记录。",
+    "evidence": "算法和输入口径需对齐再比较；行为观察只适用于给定任务和 harness。",
+    "flow": [
+      "串行 C / PolyBench 任务",
+      "隔离运行 Agent",
+      "独立正确性与 Roofline 对照",
+      "分析代码和执行记录"
+    ],
+    "design": "运行轨迹可帮助区分 Agent 实施的是算法更改，还是硬件相关的局部 Kernel 优化。",
+    "source": "https://arxiv.org/abs/2611.39217",
+    "kind": "process"
+  },
+  "KACoBench": {
+    "summary": "在明确的质量约束下评测算法和 Kernel 的联合优化。",
+    "contribution": "设置模型、模块与局部算子三级用例；模型级用下游任务表现，另外两级用参考结果的数值误差。",
+    "evidence": "近似算法加速需在质量门槛、负载已披露且匹配的条件下比较。",
+    "flow": [
+      "模型任务、模块追踪和算子输入",
+      "联合改算法与 Kernel",
+      "质量或误差门槛",
+      "对合格方案计时"
+    ],
+    "design": "按层级设不同质量约束，再衡量推理性能，避免把放宽精度混算为优化。",
+    "source": "https://arxiv.org/abs/2612.05286",
+    "kind": "process"
+  },
+  "Correct but Unsafe": {
+    "summary": "研究生成的 CUDA Kernel 通过数值测试后仍可能存在的内存或线程安全问题。",
+    "contribution": "把输出比对与安全检查分开，分别评价固定输入和更广输入下的候选，并考察优化循环中引入安全门槛的影响。",
+    "evidence": "有限样例正确不能证明运行时安全；安全审计的覆盖和开销也应独立报告。",
+    "flow": [
+      "数值输出比对",
+      "独立安全性检查",
+      "补充输入覆盖",
+      "比较验收结果与成本"
+    ],
+    "design": "正确性和安全性是独立验收项；在迭代中做检查，避免只看最终候选的输出。",
+    "source": "https://arxiv.org/abs/2612.06798",
+    "kind": "components"
+  },
+  "Beyond Speedups": {
+    "summary": "评价 Agent 生成 Kernel 时，不能只看相对基线的加速倍数。",
+    "contribution": "用能力、正确性和覆盖面三个维度重整评估：物理上限、生产契约、跨形状表现。",
+    "evidence": "这是评估主张与经验总结，不是某个 Agent 或 Kernel 在所有条件下获胜的证据。",
+    "flow": [
+      "能力：相对硬件性能上限",
+      "正确性：满足生产契约",
+      "覆盖：多个真实形状"
+    ],
+    "design": "独立报告三项，防止弱基线、只对样例正确或针对单一形状调优制造误导。",
+    "source": "https://arxiv.org/abs/2612.15895",
+    "kind": "components"
+  },
+  "KDA (Kernel Design Agents)": {
+    "summary": "把资料研究、实现、验收和性能诊断连成可反复迭代的 CUDA Kernel 工程流程。",
+    "contribution": "将编译验证、测量、profiling 和晋级做成 Agent 工作流；KDA² 是它在 Kimi Delta Attention 上的应用。",
+    "evidence": "区分工作流与目标 Attention 算法；跨 Agent 对比应采用匹配的预算和独立验收。",
+    "flow": [
+      "任务与验证契约",
+      "研究并实现候选",
+      "正确性与计时门槛",
+      "profiling 定位瓶颈",
+      "保留证据并迭代"
+    ],
+    "design": "先建立参考与验收标准，再用性能分析决定下一次修改；候选、证据和晋级理由均可追溯。",
+    "source": "https://github.com/NVlabs/kda",
+    "kind": "process"
+  },
+  "Kernel Forge (Michigan)": {
+    "summary": "用蒙特卡洛树搜索探索 CUDA 改动，再把优化算子集成回 PyTorch 模型。",
+    "contribution": "接受未修改的 PyTorch 模型，在单 Kernel 上搜索多个分支、测量候选并提供观察与调试界面。",
+    "evidence": "GB10 上的单算子性能不是服务吞吐；模型集成和算子微基准要分开读。",
+    "flow": [
+      "现有 PyTorch 模型",
+      "定位待优化 Kernel",
+      "MCTS 探索改动分支",
+      "验证并测量候选",
+      "集成回模型"
+    ],
+    "design": "搜索可回到有希望的历史状态、追踪多个方向，而不是把所有改动锁在一条迭代链。",
+    "source": "https://arxiv.org/abs/2607.24762",
+    "kind": "process",
+    "original": [
+      {
+        "file": "kernel-forge-michigan-original.webp",
+        "credit": "Brodsky, Joshua, Kumar, Dhravid, Kashmira, Savini 等",
+        "alt": "图 2：内核优化系统架构",
+        "caption": "图 2：内核优化系统架构（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2607.24762v1#S1.F2",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "KernelForge (AMD)": {
+    "summary": "Hyperloom 的可选 ROCm Kernel 优化后端，可替代 GEAK。",
+    "contribution": "从 Hyperloom 的追踪所选的热点出发，运行调参、融合、重写或集合通信等有界流程。",
+    "evidence": "它不是 GEAK 后必经的第二阶段；不能把局部收益再加到整栈总收益上。",
+    "flow": [
+      "Hyperloom profiling",
+      "按 GPU 时间筛选热点",
+      "KernelForge 专项优化",
+      "整栈重测并验收"
+    ],
+    "design": "上层根据负载选择目标，KernelForge 处理局部候选，Hyperloom 重测端到端吞吐和准确性。",
+    "source": "https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-optimization/README.html",
+    "kind": "process"
+  },
+  "ForgeKernel (OpenBMB)": {
+    "summary": "跨轮次积累硬件机制知识，把通过验证的 Kernel 晋级为下一轮参考。",
+    "contribution": "分析高性能参考的硬件行为，提取可复用的架构决策，再对新候选验收正确性和性能。",
+    "evidence": "NVIDIA 与昇腾结果使用不同设备、任务和验收范围；比较迁移要核对输入与基线。",
+    "flow": [
+      "参考 Kernel 与硬件行为",
+      "提炼已验证的架构知识",
+      "生成并验收新候选",
+      "封存为下一轮参考"
+    ],
+    "design": "用新的已验证实现更新搜索起点；下一轮既可以复用知识，也能重新评估上一轮架构决策。",
+    "source": "https://arxiv.org/abs/2611.04998",
+    "kind": "process",
+    "original": [
+      {
+        "file": "forgekernel-openbmb-original.webp",
+        "credit": "Chen, Yaojian, Peng, Dazhi, Zheng, Yiyun 等",
+        "alt": "图 2：经验学习与优化架构",
+        "caption": "图 2：经验学习与优化架构（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2611.04998v1#S3.F2",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "Evolving Agent Teams": {
+    "summary": "优化停滞时，由监督 Agent 诊断并重组团队；论文以 MLA decode 等任务验证。",
+    "contribution": "中央监督者诊断局部最优并调整分工；共享文件系统记录学习材料、演化历史和团队交付物。",
+    "evidence": "区分团队改动和 Kernel 改动；不要把追加预算后胜过生产基线理解为同预算达到该结果。",
+    "flow": [
+      "团队执行 Kernel 搜索",
+      "监督者诊断停滞",
+      "读取经验与产物",
+      "重新编排角色",
+      "新团队继续验证"
+    ],
+    "design": "可演化的是优化团队本身，不只是一段代码；持久化经验让重组不必从头再来。",
+    "source": "https://arxiv.org/abs/2610.36848",
+    "kind": "process"
+  },
+  "JustGoal": {
+    "summary": "只提供目标和约束，让通用 Agent 自己搭建搜索与评测循环。",
+    "contribution": "提供不预置 Kernel 专用知识库和流程的对照，用来检验专用 harness 是否带来净收益。",
+    "evidence": "归因给 harness 前应固定模型、工具和任务，并尽量匹配搜索预算。",
+    "flow": [
+      "提供目标与约束",
+      "通用 Agent 组装评测循环",
+      "编写、验证和迭代",
+      "对照同模型专用工具"
+    ],
+    "design": "方案并非不用工具，而是不让研究者预设专用流程，由 Agent 自己组织所需的工作。",
+    "source": "https://arxiv.org/abs/2610.36434",
+    "kind": "process"
+  },
+  "Humanize (KDA companion)": {
+    "summary": "通用编码 harness：由不同角色实施与复核，并由确定性规则控制验收。",
+    "contribution": "人审批计划契约，构建 Agent 实施，由另一 Agent 复核，确定性钩子负责流程路由和规则执行。",
+    "evidence": "KDA 是此通用流程的一个应用，不应把两者当成两个独立的 Kernel Agent 结果。",
+    "flow": [
+      "人工确认计划契约",
+      "构建 Agent 分轮实施",
+      "独立复核 Agent 判定",
+      "确定性验收门槛"
+    ],
+    "design": "将编写与判断是否完成交给不同角色，用可机械检查的规则约束交接，而不是让作者单独决定晋级。",
+    "source": "https://arxiv.org/abs/2610.08900",
+    "kind": "process"
+  },
+  "Atrex-Kernel-Agent": {
+    "summary": "以真实推理形状为目标，用 GPU 剖析驱动搜索并复用分层优化知识。它是独立于 Atrex-Bench 的优化器。",
+    "contribution": "把资料检索、实现、真机评测与性能诊断接成反复测量和修改的过程。",
+    "evidence": "按生产形状分布核对正确性与性能，不要把生成候选的 Agent 和用来评分的 Atrex-Bench 混为一谈。",
+    "flow": [
+      "PyTorch 参考或现有算子",
+      "检索优化知识",
+      "生成并运行候选",
+      "GPU 剖析与评测",
+      "按反馈修改"
+    ],
+    "design": "运行反馈进入下一轮搜索；知识库提供已有内核、优化经验和上游 API／指令集参考。",
+    "source": "https://github.com/alibaba/atrex-kernel-agent/blob/main/docs/design.md",
+    "kind": "process"
+  },
+  "CAKE": {
+    "summary": "带类型的调度 IR 显式表达 warp 角色、数据搬运和同步，让诊断能回到具体调度决策。",
+    "contribution": "Agent 写调度，IR 保留硬件约束，编译器做验证与诊断，再将合法调度降低为目标代码。",
+    "evidence": "固定形状上的搜索不等同于跨形状分派，也不能外推到任意硬件；比较需匹配实现、预算和硬件。",
+    "flow": [
+      "Agent 提出调度",
+      "调度 IR 表达 warp 与同步",
+      "验证并定位约束问题",
+      "降低为目标代码"
+    ],
+    "design": "把 tile DSL 常隐藏的分工、内存层级和同步暴露出来，编译诊断能回指调度，而不只报告整体计时或失败。",
+    "source": "https://arxiv.org/html/2608.12629v1",
+    "kind": "process"
+  },
+  "SOLAR": {
+    "summary": "从 PyTorch 或 JAX 源程序推导理论最短执行时间，估计优化余量而非报告 Agent 实测加速。",
+    "contribution": "LLM 先转为可执行的仿射循环 IR，用输出对比校验；确定性变换再生成 einsum 图，分析后端推导性能界。",
+    "evidence": "时间下界既不等于预测的真实延迟，也不是已实现优化的加速比，结果依赖硬件和缓存假设。",
+    "flow": [
+      "PyTorch／JAX 源程序",
+      "仿射循环 IR 与校验",
+      "确定性生成 einsum 图",
+      "未融合、融合与缓存感知下界"
+    ],
+    "design": "先验证可执行 IR，再从同一表示计算多个细化程度的下界。",
+    "source": "https://arxiv.org/html/2606.26383v1",
+    "kind": "process"
+  },
+  "KForge (2026 follow-up)": {
+    "summary": "Gimlet Labs 对跨加速器内核生成的后续研究，以生成和硬件分析两个 Agent 协作。",
+    "contribution": "先根据编译与数值反馈修到可运行，再让分析 Agent 解读剖析数据，提出下一轮建议。",
+    "evidence": "B200 的整栈吞吐和 Arc B580 的算子实验使用不同指标和基线。不要与 Michigan、AMD 或 OpenBMB 的同名工作混淆。",
+    "flow": [
+      "选择目标硬件与算子",
+      "生成 Agent 修正代码",
+      "通过功能与数值验证",
+      "分析 Agent 解读剖析",
+      "下一轮生成优化"
+    ],
+    "design": "功能阶段解决编译和正确性；性能阶段才借助分析 Agent 的诊断针对该平台优化。",
+    "source": "https://arxiv.org/html/2606.02963v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "kforge-original.webp",
+        "credit": "Sereda, Taras, Bartan, Burak, Nayak, Ankita 等",
+        "alt": "图 1：面向不同硬件的 Agent 工作流",
+        "caption": "图 1：面向不同硬件的 Agent 工作流（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2606.02963v1#S0.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "CudaForge": {
+    "summary": "把 CUDA 编写和评审分工，用真实运行信息和硬件指标指导改写。",
+    "contribution": "Coder 依据任务与参考生成候选；Judge 针对失败检查编译和输出，对正确候选借助 Nsight Compute 找瓶颈。",
+    "evidence": "除最佳候选外，也要看验证门槛与总搜索预算。",
+    "flow": [
+      "PyTorch 参考与任务约束",
+      "Coder 写 CUDA",
+      "编译与正确性测试",
+      "Judge 读错误或 NCU 指标",
+      "反馈给下一轮 Coder"
+    ],
+    "design": "正确性门槛决定评审反馈类型：先修不正确，再根据硬件剖析优化。",
+    "source": "https://arxiv.org/html/2511.01884v1",
+    "kind": "process"
+  },
+  "K-Search": {
+    "summary": "把结构规划与代码实现分开，用与探索同步更新的世界模型追踪可能先变慢、后变快的优化路径。",
+    "contribution": "上层提出算法和结构变换，低层生成可测代码，运行反馈更新搜索世界模型。",
+    "evidence": "FlashInfer 的 GQA、MLA、MoE 等任务只是实验范围；比较非单调路径要看完整轨迹和一致预算。",
+    "flow": [
+      "结构假设与先验",
+      "规划优化路径",
+      "实现候选内核",
+      "收集性能与失败反馈",
+      "更新世界模型"
+    ],
+    "design": "不把当前实现质量等同于结构方向的价值，从而保留需要多步变换的方向。",
+    "source": "https://arxiv.org/html/2602.19128v1",
+    "kind": "process"
+  },
+  "KernelFalcon": {
+    "summary": "通过分级任务拆解、并行搜索与持久状态组织 GPU 内核生成。",
+    "contribution": "FuserAgent 划定可融合子图，ExtractorAgent 生成规格，KernelAgent 并行探索，ComposerAgent 拼装与验证。",
+    "evidence": "在相同模型及预算下比较到达正确候选的时间、并行成本和状态复用；正确率不能换算成加速。",
+    "flow": [
+      "PyTorch 模块",
+      "FuserAgent 划分融合子图",
+      "ExtractorAgent 生成规格",
+      "多个 KernelAgent 并行",
+      "ComposerAgent 拼装验证"
+    ],
+    "design": "确定性编排器管理预算与提前停止，持久存储记录中间产物以支持观测和恢复。",
+    "source": "https://pytorch.org/blog/kernelfalcon-autonomous-gpu-kernel-generation-via-deep-agents/",
+    "kind": "process"
+  },
+  "AccelOpt": {
+    "summary": "在 AWS Trainium 搜索内核，并跨任务积累优化经验而不是每次从空白开始。",
+    "contribution": "束搜索保留多个 NKI 候选；Agent 读取旧经验、实施改写并实测，再将新经验写回。",
+    "evidence": "论文使用从 LLM 任务抽取的 NKIBench。核对 Trainium 代际与实验设置，不能据此断言迁移到任意未见算子。",
+    "flow": [
+      "保留一束 NKI 候选",
+      "读取优化记忆",
+      "Agent 改写并运行",
+      "真机评分与筛选",
+      "更新经验记录"
+    ],
+    "design": "束搜索提供多个探索方向；共享记忆跨任务减少重复试错。",
+    "source": "https://arxiv.org/html/2511.15915v1",
+    "kind": "process"
+  },
+  "ARGUS": {
+    "summary": "用数据流不变量描述内核运行必须满足的数据编排约束，指导 Agent 优化 GPU 内核。",
+    "contribution": "把约束写为编译期可检验的描述，限制会破坏数据流的改写，把搜索资源用于合法候选。",
+    "evidence": "不变量仅覆盖已规定的性质；还需核查数值正确性与真机性能。",
+    "flow": [
+      "数据流不变量",
+      "候选程序变换",
+      "编译期合法性检查",
+      "数值与性能评估"
+    ],
+    "design": "把数据编排约束变成可检验条件，不只靠模型凭自然语言记住约束。",
+    "source": "https://arxiv.org/abs/2604.18616",
+    "kind": "process"
+  },
+  "KernelCraft": {
+    "summary": "用带工具反馈的闭环评测 Agent 能否为新兴加速器编写贴近硬件的内核。",
+    "contribution": "Agent 根据目标 ISA 和任务生成候选，利用工具返回的反馈修订；分别检验可运行、功能正确与性能竞争力。",
+    "evidence": "逐设备核对参考代码、目标 ISA 和工具链支持；聚合结果可能掩盖特定后端不足。",
+    "flow": [
+      "目标 ISA 与内核任务",
+      "Agent 生成低层候选",
+      "编译与执行反馈",
+      "按反馈修订",
+      "对比对应后端基线"
+    ],
+    "design": "评测的不只是一段静态代码，也包括 Agent 能否利用工具适应不熟悉的硬件约束。",
+    "source": "https://arxiv.org/html/2603.08721v1",
+    "kind": "process"
+  },
+  "SpecGen": {
+    "summary": "让候选的试探生成与验证、性能剖析并行，减少推理与 GPU 互相等待。",
+    "contribution": "主推理尚未结束时，在选定节点分支生成候选，交给验证和剖析队列；发现达标候选时可提前结束主推理。",
+    "evidence": "应比较固定时间、token 或资源预算下的搜索产出，不仅是最佳内核延迟。论文数据来自 H200。",
+    "flow": [
+      "主推理到达触发点",
+      "分支生成候选",
+      "并行验证与剖析",
+      "达标则提前停止"
+    ],
+    "design": "利用主推理仍在运行的时间产出候选；GPU 池可随验证和剖析队列负载动态分配。",
+    "source": "https://arxiv.org/html/2606.17518v1",
+    "kind": "process"
+  },
+  "AI as a Compiler": {
+    "summary": "研究让语言模型绕过传统优化后端，把一个个 Triton 内核直接降低为 NVIDIA PTX。",
+    "contribution": "模型生成 PTX 候选，在独立环境检查数值与性能；可加符号验证，再将反馈送回模型。",
+    "evidence": "这些结果来自选定内核与验证条件，不代表覆盖生产编译器全部语言、设备和稳定性要求。",
+    "flow": [
+      "Triton 源程序",
+      "LLM 直接生成 PTX",
+      "独立数值或符号检查",
+      "GPU 性能评估",
+      "按反馈修改"
+    ],
+    "design": "模型直接创建 PTX，而不是仅处理传统编译结果；可信度依赖独立验证和实测。",
+    "source": "https://arxiv.org/html/2609.36800v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "ai-as-a-compiler-original.webp",
+        "credit": "Costa, François, Castes, Charly, Bourgeat, Thomas 等",
+        "alt": "图 1：传统后端与模型直接降低的对照",
+        "caption": "图 1：传统后端与模型直接降低的对照（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2609.36800v1#S1.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "AutoMegaKernel": {
+    "summary": "把模型前向变成单个持久 CUDA 大内核，启动前做静态调度检查，再迭代调优。",
+    "contribution": "将前向表达成 SM 级任务 DAG 的带类型调度 IR，以同步计数器管理依赖，检查死锁和竞态后运行候选。",
+    "evidence": "静态图检查依赖可信手写组件，不是机械证明。batch 1 解码不代表混合流量或高并发服务。",
+    "flow": [
+      "模型前向",
+      "SM 任务 DAG 和调度 IR",
+      "静态检查同步与依赖",
+      "执行持久 CUDA 大内核",
+      "调参、实测与筛选"
+    ],
+    "design": "调优器能修改调度，但所有候选经过同一静态检查；仍须用实测检查数值与性能。",
+    "source": "https://arxiv.org/html/2606.09682v1",
+    "kind": "process"
+  },
+  "AgentCompile": {
+    "summary": "让 LLM 只为编译器限定的候选空间提供搜索建议，不直接定义可执行语义。",
+    "contribution": "编译器划分区域、限定候选；模型提供优先级与参数提示，再由编译器按模板生成并验证 CUDA。",
+    "evidence": "分开看生成内核、CUDA 运行时集成和 LLM 提示本身的增益，避免将多个因素合并归因。",
+    "flow": [
+      "捕获模型图并划分区域",
+      "LLM 给出候选建议",
+      "编译器生成 CUDA",
+      "正确性与性能实测",
+      "通过后替换，否则回退"
+    ],
+    "design": "编译器保留代码生成与验收权，LLM 只改变搜索元数据；不满足条件时保留原路径。",
+    "source": "https://arxiv.org/html/2606.07665v1",
+    "kind": "process"
+  },
+  "ForgeMegakernel": {
+    "summary": "用结构里程碑和独立中间状态检查，逐步生成模型专用的自回归解码大内核。",
+    "contribution": "从模型配置导出所需参数并逐个实现里程碑；独立判定器检查包括 KV cache 在内的中间状态，并回传真机剖析和时间。",
+    "evidence": "中间状态对照有助于定位错误。性能需核查完整 SGLang 插入路径和对应基线。",
+    "flow": [
+      "读取模型配置",
+      "按里程碑生成候选",
+      "独立检查 KV 等中间状态",
+      "真机计时与计数器反馈",
+      "接入 SGLang"
+    ],
+    "design": "里程碑可跨模型复用，评估所需参数由模型配置独立导出，不随 Agent 的改动漂移。",
+    "source": "https://arxiv.org/html/2609.12379v1",
+    "kind": "process"
+  },
+  "Together Compiler": {
+    "summary": "持续优化模型执行，用实测比较大内核、CUDA Graph 和 PDL，不默认融合越多越快。",
+    "contribution": "在匹配模型和负载时，以 Inductor 为参照，分别考察宽融合、图重放和 Programmatic Dependent Launch。",
+    "evidence": "比较时需匹配硬件、批次、形状和实际输入。启动次数较少不保证资源争用更少或整体更快。",
+    "flow": [
+      "Inductor 编译对照",
+      "完整大内核",
+      "CUDA Graph 图重放",
+      "PDL 调节相邻启动",
+      "匹配工作负载实测"
+    ],
+    "design": "图展示的是比较维度，不是运行顺序；将启动开销和融合收益拆开看。",
+    "source": "https://www.together.ai/blog/road-to-together-compiler",
+    "kind": "components"
+  },
+  "μSmith": {
+    "summary": "针对特定模型、GPU 和流量构建推理引擎，跨层搜索融合、重叠和调度策略。",
+    "contribution": "Agent 改写专用方案，只有正确且性能更好的改动才保留；运行时按请求数和预填充 token 数建整步 CUDA Graph，并回传节点计时。",
+    "evidence": "优先在相近单用户速度下比较吞吐。实测和外部发表的基线并不总是同一轮实验。",
+    "flow": [
+      "给定模型、硬件与流量",
+      "Agent 编辑专用执行方案",
+      "正确性与性能验收",
+      "运行整步 CUDA Graph",
+      "记录实验与节点计时"
+    ],
+    "design": "跨过通用引擎的组件边界做取舍，后续 Agent 用实验记录继续改善吞吐与交互速度的权衡。",
+    "source": "https://arxiv.org/html/2612.02898v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "musmith-original.webp",
+        "credit": "Ding, Yaoyao, Su, Qidong, Mu, Baorun 等",
+        "alt": "图 1：专用推理引擎的自动构建与调优",
+        "caption": "图 1：专用推理引擎的自动构建与调优（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2612.02898v1#S1.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "Hyperloom": {
+    "summary": "在 AMD GPU 上，从推理配置、框架代码到热点内核逐层优化，并重新测量端到端收益。",
+    "contribution": "按服务负载建基线和剖析；将热点交给框架或内核优化路径，再端到端实测。可选后端 KernelForge 另有条目。",
+    "evidence": "注明设备、框架和负载。不能把可选 KernelForge 后端的收益与整栈结果机械相加。",
+    "flow": [
+      "测量原始服务基线",
+      "配置与框架剖析",
+      "热点内核候选优化",
+      "端到端重新验证",
+      "记录有效配方"
+    ],
+    "design": "以真实服务性能做最后验收，避免因某个内核变快就直接判定整栈改动有效。",
+    "source": "https://rocm.docs.amd.com/projects/hyperloom/en/docs-1.0.0/what-is-hyperloom.html",
+    "kind": "process"
+  },
+  "SEIS": {
+    "summary": "固定 Agent，在多个会话之间继承代码与报告，演进 mini-sglang 推理引擎。",
+    "contribution": "保留通过门槛的改动，下一会话继续探索。并行会话链可定期互换代码与报告，并选择采纳。",
+    "evidence": "主要性能结果对应 H100 上 Qwen3-0.6B 单请求；开发门槛通过不保证更快，应独立检查自然请求速度和准确率。",
+    "flow": [
+      "固定起始引擎、模型与 GPU",
+      "会话继承代码和报告",
+      "实施改动并过开发门槛",
+      "链间交换实验经验",
+      "独立检查速度与准确率"
+    ],
+    "design": "发生演进的是推理引擎源码，不是 Agent 自身；继承机制保留跨会话的累积收益。",
+    "source": "https://arxiv.org/html/2610.04646v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "seis-original.webp",
+        "credit": "Xu, Zhen, Liu, Jingyu, Li, Zongze 等",
+        "alt": "图 2：跨会话代码和报告继承",
+        "caption": "图 2：跨会话代码和报告继承（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2610.04646v1#S2.F2",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "A2Optimizer": {
+    "summary": "用 CPU 服务模拟器筛选大部分代码和配置候选，再由真实 GPU 验证。",
+    "contribution": "Agent 将改动同步进 A2Sim；模拟初筛并诊断瓶颈后，把入选候选成批送到 GPU，实测用来重新校准模拟器。",
+    "evidence": "比较达到相同目标吞吐和时延的时间，也要检查模拟排序与实机结论是否一致。正确性和超出模型范围的候选仍要在 GPU 上验证。",
+    "flow": [
+      "A2Sim 搜索初始配置",
+      "Agent 修改代码并同步模拟",
+      "CPU 筛选与诊断",
+      "批量 GPU 验证",
+      "实测校准 A2Sim"
+    ],
+    "design": "把多数测试和诊断从稀缺 GPU 转到 CPU；GPU 仍是最终依据。这衡量搜索过程，不等同于服务内核加速。",
+    "source": "https://arxiv.org/html/2611.36831v1",
+    "kind": "process"
+  },
+  "TimelyRT": {
+    "summary": "非 Agent 的编译器对照：显式表示逻辑时间，联合生成主机调度与融合 GPU 算子，并规划缓冲区生命周期和流同步事件。",
+    "contribution": "将逻辑时间纳入中间表示，让编译器在一个优化空间内规划主机任务、调度事件和设备端融合，不再把这些决策留在分离的手写层中。",
+    "evidence": "这是编译器方案而不是 Agent。比较相同模型时，除吞吐外，还要检查软件栈如何处理跨流同步、状态页释放和缓冲区复用。",
+    "flow": [
+      "模型、时序与硬件描述",
+      "逻辑时间中间表示",
+      "主机与 GPU 联合规划",
+      "专用运行时与融合 Kernel"
+    ],
+    "design": "逻辑时间把值可用的时点与内存可以安全复用的时点区分开。联合规划据此处理请求分块、内存预算、同步与融合，同时保留调用厂商库的路径。",
+    "source": "https://arxiv.org/html/2612.14413v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "timelyrt-paper.webp",
+        "credit": "Zhuohang Bian 等",
+        "alt": "图 5：逻辑时间编译与运行时调度设计",
+        "caption": "图 5：逻辑时间编译与运行时调度设计（论文原图，截取或转码）。",
+        "source": "https://arxiv.org/html/2612.14413v1#S2.F5",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "Herschel": {
+    "summary": "按需采集在线推理跟踪数据，恢复跨进程依赖，再由 Agent 实现并测试改动，经专家复核后才考虑部署。",
+    "contribution": "主控指定需要采集的进程和时窗；跟踪记录经分析器还原依赖关系，将已经确认的低效模式及其证据交给优化 Agent。",
+    "evidence": "自动定位、Agent 编写改动、专家审核上线是三个环节。在线采集到证据不等于自动发布，缺少关键依赖时还要补采。",
+    "flow": [
+      "Hprof 按需采样",
+      "Analyzer 还原跨进程依赖",
+      "Optimizer 受控实验",
+      "专家复核与部署决策"
+    ],
+    "design": "把采集和诊断留在在线系统，把高风险改动转入保留触发条件的受控实验。证据不足时先补采，不直接把相关性当成瓶颈原因。",
+    "source": "https://arxiv.org/html/2609.40247v1",
+    "kind": "process"
+  },
+  "Arbor": {
+    "summary": "把跨层性能优化表示为可回退的搜索树；候选用共同的诊断与测试工具验证，实测覆盖 AMD GPU 上的大模型推理。",
+    "contribution": "每个树节点对应可探索的系统改动。协调 Agent 调用领域专家推进搜索，评审 Agent 检查稳定性和测量可信度；实际测试结果用于更新搜索树。",
+    "evidence": "所引论文的实测是 AMD Instinct 上的推理服务，不是训练系统。比较搜索策略时要匹配探索预算，并以端到端负载验收，不能用局部 Kernel 峰值替代。",
+    "flow": [
+      "采样定位跨层瓶颈",
+      "搜索树按优先级选分支",
+      "领域 Agent 执行改动",
+      "评审验证端到端结果",
+      "回退失败项或重新诊断"
+    ],
+    "design": "搜索树让多种跨层动作共享可追溯的状态；失败会约束后续分支，成功则重新采样、寻找移动后的瓶颈。执行与稳定性审查分工，避免只凭一个局部指标晋级。",
+    "source": "https://arxiv.org/html/2606.12563v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "arbor-paper.webp",
+        "credit": "Neha Prakriya 等",
+        "alt": "图 1：系统优化的可回溯搜索",
+        "caption": "图 1：系统优化的可回溯搜索（论文原图，截取或转码）。",
+        "source": "https://arxiv.org/html/2606.12563v1#S3.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "ASAP": {
+    "summary": "结合训练采样、Roofline 分析和 Agent，建议如何调整多 GPU 大模型训练的分片与执行方案。",
+    "contribution": "协调 Agent 用实验编号取得采样信息，分析 Agent 识别计算、内存或通信瓶颈，建议 Agent 结合经验库给出有依据的分片配置。",
+    "evidence": "应区分 Agent 给出的建议、建议落地后的实测、以及专家进一步修订后的结果，不把后者完整归因于 Agent。",
+    "flow": [
+      "实验编号与采样记录",
+      "分析 Agent 定位瓶颈",
+      "经验库辅助分片建议",
+      "运行训练对照验证"
+    ],
+    "design": "ASAP 用 Roofline 和运行记录判断主要约束，再让独立的建议 Agent 查阅既有分片经验。日志、工具调用和建议保留在持久记忆中，方便追溯和复查。",
+    "source": "https://arxiv.org/html/2511.03844v1",
+    "kind": "process"
+  },
+  "A-Train": {
+    "summary": "协同优化训练配方与实现，让训练更快达到相同的质量目标；结合隐藏验证轨迹和不同精度的分级评估。",
+    "contribution": "一个编码 Agent 同时探索学习算法与系统实现。评估器掌控训练配方和隐藏验证轨迹，异步把候选从低成本近似评估提升到更真实的验证。",
+    "evidence": "重点是达到同一质量门槛所用的墙钟时间，并检查留出设置上的验证。每步更快并不必然代表训练更早达标。",
+    "flow": [
+      "固定质量目标",
+      "Agent 联合修改配方与实现",
+      "低成本近似评估",
+      "分级验证与隐藏轨迹"
+    ],
+    "design": "算法与实现共同改变，收敛速度也可能改变，因此不能只比较单步延迟。分层评估降低探索成本，隐藏验证用于检验训练器在未用于搜索的设置上是否仍能达标。",
+    "source": "https://arxiv.org/abs/2611.35680",
+    "kind": "process"
+  },
+  "LinkedIn training agent stack": {
+    "summary": "AutoTorch 负责 PyTorch 流水线生成与迁移，AutoResearch 负责训练性能与模型质量实验，两条回路均可独立运行。",
+    "contribution": "AutoTorch 用可执行检查反复修复平台接口、可训练性和迁移一致性问题。AutoResearch 从已验证流水线出发，由外部编排器管理并行试验、历史、候选选择和墙钟预算。",
+    "evidence": "需要查看哪些任务进入真实生产工程流程、哪些经过工程师复核。AutoTorch 的训练完成率和 AutoResearch 的留出集指标提升来自不同样本，不能合为一个自动上线率。",
+    "flow": [
+      "AutoTorch：生成与迁移",
+      "AutoResearch：预算内实验",
+      "共享运行时：状态与 GPU 资源",
+      "工程师复核与全量训练"
+    ],
+    "design": "代码生成与开放式优化有不同的验收目标。共享运行时把执行状态和 GPU 调度与 Agent 推理会话分开，两条回路可串接，但不是必须同时运行。",
+    "source": "https://arxiv.org/html/2611.00384v1",
+    "kind": "components",
+    "original": [
+      {
+        "file": "linkedin-training-agent-stack-paper.webp",
+        "credit": "Jaideep Ray 等",
+        "alt": "图 1：LinkedIn 训练工程自动化总览",
+        "caption": "图 1：LinkedIn 训练工程自动化总览（论文原图，截取或转码）。",
+        "source": "https://arxiv.org/html/2611.00384v1#S1.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "InferenceBench": {
+    "summary": "在一张 H100 和固定时间预算内优化推理服务器，分别衡量预填充、解码和并发吞吐，并设置简单的超参数搜索对照。",
+    "contribution": "给 Agent 提供目标模型、硬件和优化场景，要求交付兼容 OpenAI API 的服务；不同场景单独考核预填充、解码、并发吞吐或综合目标。",
+    "evidence": "保持单卡 H100、时间预算和优化目标一致，才有意义地比较 Agent、默认引擎与非 Agent 搜索。通过质量和评估完整性检查之后才计性能。",
+    "flow": [
+      "目标模型与单张 H100",
+      "限时构建与调优服务",
+      "质量和完整性验收",
+      "按场景测量推理性能"
+    ],
+    "design": "不规定使用哪个引擎或哪种参数组合，但用统一服务接口和验收约束结果。把单场景与综合场景分开，可看到局部调优是否牺牲了另一项指标。",
+    "source": "https://arxiv.org/html/2607.20468v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "inferencebench-paper.webp",
+        "credit": "Jehyeok Yeon 等",
+        "alt": "图 1：面向服务优化 Agent 的评测框架",
+        "caption": "图 1：面向服务优化 Agent 的评测框架（论文原图，截取或转码）。",
+        "source": "https://arxiv.org/html/2607.20468v1#S0.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "SWE-Serve": {
+    "summary": "在真实 SGLang 仓库上评估多文件改动，以隐藏功能验证和回归检查验收，部分任务还要求端到端服务或性能达标。",
+    "contribution": "将已合入的 SGLang 工程工作改造成仓库级任务。Agent 从指定基线提交出发生成补丁，评测按可执行行为验收，不要求补丁与参考实现逐行一致。",
+    "evidence": "并非所有任务都有端到端或性能门槛。读结果时要看该任务的实际验证集、CPU 或 H100 环境以及基线服务配置。",
+    "flow": [
+      "已合入的 SGLang 工程改动",
+      "定格基线与任务说明",
+      "Agent 提交仓库级补丁",
+      "隐藏功能、回归与适用的整机验收"
+    ],
+    "design": "任务资格先用未改动基线与参考补丁校验。正式评测再分别检查新增功能和原有行为，只有适用任务附加服务级或性能门槛。",
+    "source": "https://arxiv.org/html/2609.26777v1",
+    "kind": "process"
+  },
+  "InfraDev": {
+    "summary": "从 Megatron-LM、vLLM 和 verl 的真实 PR 提炼跨文件任务，用隐藏探针检测普通测试遗漏的集成和资源回归。",
+    "contribution": "基准让 Agent 在 PR 前的快照上实现真实基础设施改动；设计者联合编写任务说明和隐藏探针，避免有效接口及非功能性要求被忽略。",
+    "evidence": "不要把官方测试全过等同于任务完全解决。隐藏检查还关注数值、状态、资源和集成行为，论文中两种口径给出的通过率不同。",
+    "flow": [
+      "真实合入 PR 与基线快照",
+      "联合设计任务说明和探针",
+      "Agent 生成多文件补丁",
+      "官方测试加隐藏行为检查"
+    ],
+    "design": "探针先校验自己能接受参考改动、拒绝无效对照，再用来检查候选。目标是捕获接口表面正确但跨模块行为、资源消耗或状态仍不合格的情况。",
+    "source": "https://arxiv.org/html/2610.36589v1",
+    "kind": "process"
+  },
+  "TraceLens Agent": {
+    "summary": "将框架和 GPU 跟踪数据变成算子归因、Roofline 分析、通信诊断和可验证的优先改进建议；它不直接交付优化代码。",
+    "contribution": "通过结构化分析流程，把跟踪记录整理为有证据的瓶颈报告，按 Kernel、算子融合以及系统级优化三个层面给出建议。",
+    "evidence": "建议来自已观测的工作负载，但仍是需要在目标机器上验证的假设。报告和优先级并非已经测试或部署的代码。",
+    "flow": [
+      "输入框架与 GPU 跟踪",
+      "提取算子和通信证据",
+      "按 Kernel、融合和系统归类",
+      "输出带证据的优先建议"
+    ],
+    "design": "TraceLens 的固化分析先把原始事件转成可归因的性能证据，Agent 再整理诊断和建议。一份报告同时保留问题、依据和后续验证方向。",
+    "source": "https://rocm.docs.amd.com/projects/tracelens/en/docs-1.0.0/how-to/agent.html",
+    "kind": "process"
+  },
+  "DiffAgent / DiffBench": {
+    "summary": "DiffAgent 搜索并组合扩散模型加速技术，DiffBench 则用端到端图像质量与延迟评估这些方案。",
+    "contribution": "规划、生成和调试组件反复改进可执行候选；DiffBench 对不同扩散架构与部署场景做三阶段评估，执行结果可进入后续搜索。",
+    "evidence": "要在相当图像质量和可比的完整生成延迟下比较。单独去噪器的加速倍数不能和包含其他步骤的整条生成流水线直接对照。",
+    "flow": [
+      "生成加速策略组合",
+      "生成并调试实现",
+      "执行质量与延迟评估",
+      "反馈后续组合搜索"
+    ],
+    "design": "DiffAgent 负责提出和修复实现，DiffBench 负责独立地测量可运行性、质量和效率。执行反馈帮助下一轮搜索，不只依赖模型对方案的文字判断。",
+    "source": "https://arxiv.org/html/2601.03178v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "diffagent-diffbench-paper.webp",
+        "credit": "Jiajun Jiao 等",
+        "alt": "图 3：DiffAgent 组合并评测加速策略",
+        "caption": "图 3：DiffAgent 组合并评测加速策略（论文原图，截取或转码）。",
+        "source": "https://arxiv.org/html/2601.03178v1#Sx3.F3",
+        "license": "CC BY 4.0"
+      },
+      {
+        "file": "diffagent-diffbench-2-paper.webp",
+        "credit": "Jiajun Jiao 等",
+        "alt": "图 1：扩散加速与质量可控评测",
+        "caption": "图 1：扩散加速与质量可控评测（论文原图，截取或转码）。",
+        "source": "https://arxiv.org/html/2601.03178v1#Sx3.F1",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "EvoKernel": {
+    "summary": "EvoInf 的算子优化工作台：支持可配置的编码 Agent 流程、真机 GPU 测试和独立的提交评分。",
+    "contribution": "Apache-2.0 开源的 hiker 命令行框架允许单 Agent 循环，也允许用 Python 编排多 Agent。主机 GPU 守护进程执行设备任务，独立评测器对不可变提交评分并记账。SOL-ExecBench 评分参照基线与性能上限估计。",
+    "evidence": "公开报告在单个 L2 算子上比较了 42 次八小时运行；一次写作者与顾问协作将 SOL 分数从 0.5212 提升到 0.9316，估计模型 API 花费 5.60 美元。SOL 分数不等于加速比或峰值百分比，单次运行不能分离模型、流程和预算的影响，估计美元数也不是 token 节省或 GPU 成本。",
+    "flow": [
+      "hiker 编排单人或多人流程",
+      "隔离工作区提交候选",
+      "主机 GPU 守护进程实测",
+      "独立评分并写入运行账本"
+    ],
+    "design": "Agent 迭代用的自测和主机正式评测是两条不同路径。正式结果绑定提交快照，而不是可持续编辑的目录，因此可以复查是哪一版代码获得分数。",
+    "source": "https://github.com/infinigence/EvoInf-EvoKernel/blob/main/DESIGN.md",
+    "kind": "process"
+  },
+  "EvoInfer": {
+    "summary": "EvoInf 面向既有推理栈的参考优化工作流，带端到端验证，也提供可单独安装的服务插件。",
+    "contribution": "Apache-2.0 的 v0.0.1 参考框架对实跑引擎采样、捕获代表负载、调优 block 和解码层，默认可接 EvoKernel；集成最佳候选后进行成对 A/B 检查。Achievement 插件不依赖参考框架即可安装。",
+    "evidence": "开发者报告：八张 SM103、SGLang 0.5.23、GLM-5.3-NVFP4、TP8、并发 1、单个 1M token 输入和 MTP k=4 时，每轮解码 9.25 → 5.53 ms，TTFT 则为 140.2 → 142.5 s，不是整请求加速 1.67×。厂商首日适配报告属于其他目标；开源框架不包含模型权重和现场配置，还需准备可编辑的引擎或插件。",
+    "flow": [
+      "采样基线与捕获工作负载",
+      "按 block 和 layer 调优",
+      "集成获胜候选",
+      "生产式负载下交错 A/B"
+    ],
+    "design": "候选先在捕获的负载上调优，block 的有效种子传给 layer；最终以控制器主导的整栈 A/B 验收，避免把局部快径的收益当成服务收益。插件发布和参考工作流彼此独立。",
+    "source": "https://github.com/infinigence/EvoInf-EvoInfer",
+    "kind": "process"
+  },
+  "EvoEngine": {
+    "summary": "EngineTailor 的 EvoInf 社区发行版本：让 Agent 面向特定模型、设备和工作负载构建并优化小而完整的推理引擎。",
+    "contribution": "Apache-2.0 的 12 月版本延续 11 月 EngineTailor 论文，Python 包仍叫 enginetailor。管理 Agent 根据测到的瓶颈分配有边界的任务；独立门槛同时检查正确性和性能，跨目标复用前须重新验收。",
+    "evidence": "论文报告 Jetson AGX Orin 上严格 BF16 Pi0.5 动作延迟相对 PhyAI 从 333.9 降至 190.3 ms；SM100 上 Qwen3-4B BF16、并发 16 相对自身旧版从 3,078.6 升至 4,654.8 tok/s。两组指标和基线不同，不是对 vLLM 或 SGLang 的普遍结论。",
+    "flow": [
+      "固定模型、设备与工作负载",
+      "建立最小完整执行路径",
+      "管理 Agent 分派实测瓶颈",
+      "工作 Agent 提交候选",
+      "独立门槛验收与复验"
+    ],
+    "design": "只去掉与指定目标无关的通用功能，保留完整执行、采样和验证路径。验收层不把 Agent 的自测当成晋级凭据，移植到新目标也要重新获取端到端证据。",
+    "source": "https://arxiv.org/html/2611.37129v1",
+    "kind": "process"
+  },
+  "ApxInf": {
+    "summary": "EvoInf 生态中独立可部署的 Rust 端侧推理运行时，可承接经过 Agent 优化的快径，不是另一个优化 Agent。",
+    "contribution": "Apache-2.0 的 ApxInf 于 9 月首次开源，当时支持 Pi0.5。项目是运行时而非第四个首发 Agent；公开特性矩阵按模型与后端组合列出实际支持。",
+    "evidence": "确认目标代码路径和已合并版本，不把 EvoEngine 的试验直接算作 ApxInf 的发布能力。图谱核对时，Inkling-2-Mini 移植仍是单独的开放 PR，不计入主分支结果。",
+    "flow": [
+      "输入与模型加载",
+      "共享张量和模型层",
+      "CPU / GPU 后端分派",
+      "原生库或设备专用 Kernel"
+    ],
+    "design": "Rust 模型层组织前向、状态与算子调用；设备后端负责各自的缓冲区、计算库和定制 Kernel。图描述运行时的层次，不暗示每个模型都能在所有后端执行。",
+    "source": "https://github.com/infinigence/ApxInf/blob/main/system_design.md",
+    "kind": "components"
+  },
+  "SWE-KERNEL-BENCH": {
+    "summary": "取自 10 个开源项目的 160 个真实 CUDA 与 Triton 优化任务，衡量 Agent 是否能追平维护者评审并合入的实现。",
+    "contribution": "IBM Research 把真实 PR 中的优化改动提炼成独立任务，分别保留起点实现和经维护者审查后合入的 gold 实现，再独立验证功能正确性并测量 GPU 延迟。",
+    "evidence": "通过 gold 门槛要求正确，并且 gold 延迟除以候选延迟的几何平均至少为 1.0，仍可能有单独负载退化。须注明硬件和工作流设置。v0.1.1 为保持原论文队列保留了 13 道后来重测时 gold 相对起点不足 1× 的任务。",
+    "flow": [
+      "筛选已合入的优化 PR",
+      "提炼起点、gold 与测试负载",
+      "执行正确性检查",
+      "候选与 gold 在 GPU 上计时"
+    ],
+    "design": "检查和计时是两道门槛：候选先符合功能要求，再和已经合入的实现比较。起点、gold 以及硬件性能上限是不同的基准，不能混用。",
+    "source": "https://arxiv.org/html/2612.21630v1",
+    "kind": "process"
+  },
+  "FleetRSI": {
+    "summary": "将编码 Agent 与可复用 GPU 和常驻推理引擎解耦，提高已验证的端到端优化实验效率。",
+    "contribution": "多个 Agent 基于固定快照并行探索，编排层按设备与常驻引擎的亲和性安排短租实验；系统预先检查候选组合，再把通过者合入经过验证的优化主线。",
+    "evidence": "报告在最多 64 张 H20 的条件下，达到 285 tok/s/GPU 耗时 22.3 分钟，静态多 Agent 基线中最快的工作者用 35.2 分钟。这是到同一目标的搜索时间，不是推理吞吐增 1.58 倍；相对原版 SGLang 的 35.9% 吞吐提升是另一组结果。",
+    "flow": [
+      "固定快照并行探索",
+      "编排短时 GPU 租约",
+      "复用亲和的设备组或引擎",
+      "验证候选组合并推进主线"
+    ],
+    "design": "Agent 不必等待模型决策时还占住 GPU。保持合适的引擎常驻可减少反复启动，而验证层确认并行找到的改动组合起来仍能安全提升结果。",
+    "source": "https://arxiv.org/html/2612.16214v1",
+    "kind": "process"
+  },
+  "RSInfer": {
+    "summary": "面向高频 Agent 实验的推理引擎：GPU 状态常驻，逻辑事务式热更新，并以冷启动独立复验。",
+    "contribution": "将驻留状态与可重载逻辑分开，检查 GPU 绑定变动，按 rank 协调提交和回滚，并用异步冷启动检查对照热态实验。",
+    "evidence": "v3 报告单卡改动提交 1.00–2.22 秒，四卡图重载中位数 5.18 秒。这是实验迭代成本，不是 token 延迟。服务吞吐来自使用另行指定模型、请求轨迹和基线的实验。",
+    "flow": [
+      "Agent 提交代码或配置",
+      "绑定检查与离线准备",
+      "各 rank 对齐提交或回滚",
+      "异步冷启动复验"
+    ],
+    "design": "可改变的逻辑与难搬动的权重、KV 等状态具有不同生命周期。控制面只计划必要的重载和图重捕获，多 rank 统一切换；冷启动再核对结果，以区分改动与热态残留的影响。",
+    "source": "https://arxiv.org/html/2612.05815v3",
+    "kind": "process"
+  },
+  "TensorLean": {
+    "summary": "面向生产 GPU Kernel 的形式化验证工具，不是生成基准；检查编译后的 PTX 是否满足张量层规格。",
+    "contribution": "基于 Lean，将张量运算规格与内存布局分离，并检查 PTX 的无竞态、终止性及在给定浮点误差容限下的功能正确性。",
+    "evidence": "论文报告在评估的 2,078 个实例中证明了 1,180 个。已证明、发现反例和不支持必须分开记；证明目标是 PTX，不是最终 SASS，也不是整个服务的性能。",
+    "flow": [
+      "张量规格与编译产出的 PTX",
+      "分析并发顺序与内存更新",
+      "证明功能等价并确定误差界",
+      "输出证明、反例或不支持"
+    ],
+    "design": "先用 happens-before 约束可见的内存更新，再将更新表示为符号项检查实数语义。单独推导浮点误差上界，为实际 PTX 的输出提供可审查的容差保证。",
+    "source": "https://arxiv.org/html/2612.05654v1",
+    "kind": "process",
+    "original": [
+      {
+        "file": "tensorlean-original.webp",
+        "credit": "Qiang, Wei, Yang, Ganxiang, Rong, Yi 等",
+        "alt": "图 3：从输入到证明的 TensorLean 总览",
+        "caption": "图 3：从输入到证明的 TensorLean 总览（附原文；仅裁取图面或转换尺寸、格式）。",
+        "source": "https://arxiv.org/html/2612.05654v1#S2.F3",
+        "license": "CC BY 4.0"
+      }
+    ]
+  }
+}

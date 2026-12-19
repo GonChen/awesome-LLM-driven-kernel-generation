@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EvoKernel | Awesome KAgent</title>
-<meta name="description" content="EvoInf kernel harness: configurable coding-agent flows, real-device benchmarking and independently scored submissions.">
+<title>EvoKernel｜Awesome KAgent</title>
+<meta name="description" content="EvoInf 的算子优化工作台：支持可配置的编码 Agent 流程、真机 GPU 测试和独立的提交评分。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/evokernel/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail agent" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">Kernel agents</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Multi-Agent Orchestration</div><h1>EvoKernel</h1>
-<p>EvoInf kernel harness: configurable coding-agent flows, real-device benchmarking and independently scored submissions.</p><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">算子 Agent</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>多 Agent 编排</div><h1>EvoKernel</h1>
+<p>EvoInf 的算子优化工作台：支持可配置的编码 Agent 流程、真机 GPU 测试和独立的提交评分。</p><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>An Apache-2.0 harness around the hiker CLI. Python flows can run one agent in a loop or coordinate several agents. A host GPU daemon runs device jobs; a separate evaluator scores immutable submissions and records them in a ledger. SOL-ExecBench scoring uses benchmark baselines and speed-of-light estimates.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>The public benchmark report compares 42 eight-hour runs on a single L2 operator. One writer–advisor run moved from 0.5212 to 0.9316 SOL score at an estimated $5.60 in model API cost. The score is not a speedup or a literal percentage of hardware peak; single runs do not isolate the effects of model, flow, or budget. Estimated dollars are not token savings or GPU cost.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://github.com/infinigence/EvoInf-EvoKernel">Primary reference</a><small>github.com</small></li><li><a class="" href="https://github.com/infinigence/EvoInf-EvoKernel/blob/main/docs/benchmarks.md">Public benchmark runs</a><small>github.com</small></li><li><a class="" href="https://github.com/infinigence/EvoInf-EvoKernel/blob/main/DESIGN.md">Organization attribution</a><small>github.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>Apache-2.0 开源的 hiker 命令行框架允许单 Agent 循环，也允许用 Python 编排多 Agent。主机 GPU 守护进程执行设备任务，独立评测器对不可变提交评分并记账。SOL-ExecBench 评分参照基线与性能上限估计。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>hiker 编排单人或多人流程</b></li><li><span aria-hidden="true">02</span><b>隔离工作区提交候选</b></li><li><span aria-hidden="true">03</span><b>主机 GPU 守护进程实测</b></li><li><span aria-hidden="true">04</span><b>独立评分并写入运行账本</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://github.com/infinigence/EvoInf-EvoKernel/blob/main/DESIGN.md">查阅图示来源</a></figcaption>
+</figure>
+<p>Agent 迭代用的自测和主机正式评测是两条不同路径。正式结果绑定提交快照，而不是可持续编辑的目录，因此可以复查是哪一版代码获得分数。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>公开报告在单个 L2 算子上比较了 42 次八小时运行；一次写作者与顾问协作将 SOL 分数从 0.5212 提升到 0.9316，估计模型 API 花费 5.60 美元。SOL 分数不等于加速比或峰值百分比，单次运行不能分离模型、流程和预算的影响，估计美元数也不是 token 节省或 GPU 成本。</p><p class="reading-rule">看清候选生成、正确性检查、计时与晋级的闭环。比较最佳内核时，也要对齐搜索预算和总耗时。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://github.com/infinigence/EvoInf-EvoKernel">首要资料</a><small>github.com</small></li><li><a class="" href="https://github.com/infinigence/EvoInf-EvoKernel/blob/main/docs/benchmarks.md">公开评测记录</a><small>github.com</small></li><li><a class="" href="https://github.com/infinigence/EvoInf-EvoKernel/blob/main/DESIGN.md">机构归属</a><small>github.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>
-<dt>Track</dt><dd>Kernel agents</dd><dt>Focus</dt><dd>Multi-Agent Orchestration</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>EvoInf ecosystem</h2><p>EvoInf is the community. ApxInf is a related edge runtime.</p><ul class="related"><li><a class="" href="../evoinfer/">EvoInfer</a></li><li><a class="" href="../evoengine/">EvoEngine</a></li><li><a class="" href="../apxinf/">ApxInf</a></li></ul></section><section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../humanize-kda-companion/">Humanize (KDA companion)</a></li><li><a class="" href="../evolving-agent-teams/">Evolving Agent Teams</a></li><li><a class="" href="../maxkernel/">MaxKernel</a></li><li><a class="" href="../kernelarc/">KernelArc</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-12">2026-12</time></dd>
+<dt>类别</dt><dd>算子 Agent</dd><dt>方向</dt><dd>多 Agent 编排</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI (无问芯穹)</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>EvoInf 社区项目</h2><p>EvoInf 是社区名称，ApxInf 是相关的端侧引擎。</p><ul class="related"><li><a class="" href="../evoinfer/">EvoInfer</a></li><li><a class="" href="../evoengine/">EvoEngine</a></li><li><a class="" href="../apxinf/">ApxInf</a></li></ul></section><section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../humanize-kda-companion/">Humanize (KDA companion)</a></li><li><a class="" href="../evolving-agent-teams/">Evolving Agent Teams</a></li><li><a class="" href="../maxkernel/">MaxKernel</a></li><li><a class="" href="../kernelarc/">KernelArc</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

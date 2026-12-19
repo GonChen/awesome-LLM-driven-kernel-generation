@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FleetRSI | Awesome KAgent</title>
-<meta name="description" content="Disaggregates coding agents from a pool of reusable GPUs and resident engines to speed up verified serving optimization.">
+<title>FleetRSI｜Awesome KAgent</title>
+<meta name="description" content="将编码 Agent 与可复用 GPU 和常驻推理引擎解耦，提高已验证的端到端优化实验效率。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/fleetrsi/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail infra" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">End-to-end AI infra</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Serving Systems</div><h1>FleetRSI</h1>
-<p>Disaggregates coding agents from a pool of reusable GPUs and resident engines to speed up verified serving optimization.</p><span class="orgs"><span class="org"><img src="../../marks/xiaohongshu.png" width="22" height="22" alt="" loading="lazy">Xiaohongshu Inc.</span><span class="org"><img src="../../marks/sjtu.png" width="22" height="22" alt="" loading="lazy">Shanghai Jiao Tong University</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">端到端 AI 基础设施</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>推理服务系统</div><h1>FleetRSI</h1>
+<p>将编码 Agent 与可复用 GPU 和常驻推理引擎解耦，提高已验证的端到端优化实验效率。</p><span class="orgs"><span class="org"><img src="../../marks/xiaohongshu.png" width="22" height="22" alt="" loading="lazy">Xiaohongshu Inc.</span><span class="org"><img src="../../marks/sjtu.png" width="22" height="22" alt="" loading="lazy">Shanghai Jiao Tong University</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Snapshot-pinned agents explore separate changes while a shared execution pool batches experiments by GPU and resident engine affinity. The system speculatively checks combinations before promoting them to the verified main optimization line.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>The paper reports reaching 285 tok/s/GPU in 22.3 minutes versus 35.2 for the fastest worker in the static multi-agent baseline, scaling to 64 H20s. This is time to reach a verified target, not a 1.58× serving throughput gain; the reported 35.9% gain against stock SGLang is a separate result.</p><p class="reading-rule">Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/html/2612.16214v1">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://arxiv.org/html/2612.16214v1#S5.SS2">Evaluation: time to target and serving throughput</a><small>arxiv.org</small></li><li><a class="" href="https://arxiv.org/html/2612.16214v1#S1">Organization attribution</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>多个 Agent 基于固定快照并行探索，编排层按设备与常驻引擎的亲和性安排短租实验；系统预先检查候选组合，再把通过者合入经过验证的优化主线。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>固定快照并行探索</b></li><li><span aria-hidden="true">02</span><b>编排短时 GPU 租约</b></li><li><span aria-hidden="true">03</span><b>复用亲和的设备组或引擎</b></li><li><span aria-hidden="true">04</span><b>验证候选组合并推进主线</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2612.16214v1">查阅图示来源</a></figcaption>
+</figure>
+<p>Agent 不必等待模型决策时还占住 GPU。保持合适的引擎常驻可减少反复启动，而验证层确认并行找到的改动组合起来仍能安全提升结果。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>报告在最多 64 张 H20 的条件下，达到 285 tok/s/GPU 耗时 22.3 分钟，静态多 Agent 基线中最快的工作者用 35.2 分钟。这是到同一目标的搜索时间，不是推理吞吐增 1.58 倍；相对原版 SGLang 的 35.9% 吞吐提升是另一组结果。</p><p class="reading-rule">先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/html/2612.16214v1">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://arxiv.org/html/2612.16214v1#S5.SS2">评测：达标时间与服务吞吐</a><small>arxiv.org</small></li><li><a class="" href="https://arxiv.org/html/2612.16214v1#S1">机构归属</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>
-<dt>Track</dt><dd>End-to-end AI infra</dd><dt>Focus</dt><dd>Serving Systems</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/xiaohongshu.png" width="22" height="22" alt="" loading="lazy">Xiaohongshu Inc.</span><span class="org"><img src="../../marks/sjtu.png" width="22" height="22" alt="" loading="lazy">Shanghai Jiao Tong University</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../rsinfer/">RSInfer</a></li><li><a class="" href="../evoinfer/">EvoInfer</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-12">2026-12</time></dd>
+<dt>类别</dt><dd>端到端 AI 基础设施</dd><dt>方向</dt><dd>推理服务系统</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/xiaohongshu.png" width="22" height="22" alt="" loading="lazy">Xiaohongshu Inc.</span><span class="org"><img src="../../marks/sjtu.png" width="22" height="22" alt="" loading="lazy">Shanghai Jiao Tong University</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li><li><a class="" href="../rsinfer/">RSInfer</a></li><li><a class="" href="../evoinfer/">EvoInfer</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

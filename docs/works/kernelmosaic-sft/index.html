@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KernelMosaic SFT | Awesome KAgent</title>
-<meta name="description" content="Fine-tunes a small model on verified CUDA solutions and optimization traces; compare benchmark levels separately.">
+<title>KernelMosaic SFT｜Awesome KAgent</title>
+<meta name="description" content="用已验证 CUDA 解法和修改轨迹微调小型模型。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/kernelmosaic-sft/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail llm" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-llm">LLMs for kernels</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>SFT</div><h1>KernelMosaic SFT</h1>
-<p>Fine-tunes a small model on verified CUDA solutions and optimization traces; compare benchmark levels separately.</p><span class="orgs"><span class="org">City University of Hong Kong</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-llm">算子模型训练</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>监督微调</div><h1>KernelMosaic SFT</h1>
+<p>用已验证 CUDA 解法和修改轨迹微调小型模型。</p><span class="orgs"><span class="org">City University of Hong Kong</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Uses verified CUDA solutions and intermediate optimization traces to supervise a compact model; the dataset is separately indexed.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Compare direct generation, repair and optimization levels independently because they offer different starting information.</p><p class="reading-rule">Compare the execution reward, data provenance and correctness rate before comparing latency. Check whether held-out tasks and devices differ from training.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2611.14604">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>把多种算子规格和含中间改动的轨迹用于监督微调；配套语料另列。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>筛选多种规格</b></li><li><span aria-hidden="true">02</span><b>生成初始 CUDA</b></li><li><span aria-hidden="true">03</span><b>执行反馈纠错与调优</b></li><li><span aria-hidden="true">04</span><b>归档验证轨迹</b></li><li><span aria-hidden="true">05</span><b>监督微调</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2611.14604">查阅图示来源</a></figcaption>
+</figure>
+<p>监督信号不仅是最终正确代码，也包括测试和修订，让模型学习持续验收与迭代。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>生成、纠错与优化的起点不同，不可混报；各难度也应分开。</p><p class="reading-rule">对比延迟之前，先看执行奖励、数据来源和正确率，并确认测试任务与设备是否独立于训练。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2611.14604">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-11">2026-11</time></dd>
-<dt>Track</dt><dd>LLMs for kernels</dd><dt>Focus</dt><dd>SFT</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org">City University of Hong Kong</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../amdkernelvault-training/">AMDKernelVault training</a></li><li><a class="" href="../incoder-32b/">InCoder-32B</a></li><li><a class="" href="../kernelllm/">KernelLLM</a></li><li><a class="" href="../drtriton-v3/">DRTriton v3</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-11">2026-11</time></dd>
+<dt>类别</dt><dd>算子模型训练</dd><dt>方向</dt><dd>监督微调</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org">City University of Hong Kong</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../amdkernelvault-training/">AMDKernelVault training</a></li><li><a class="" href="../incoder-32b/">InCoder-32B</a></li><li><a class="" href="../kernelllm/">KernelLLM</a></li><li><a class="" href="../drtriton-v3/">DRTriton v3</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

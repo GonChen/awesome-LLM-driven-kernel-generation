@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A-Train | Awesome KAgent</title>
-<meta name="description" content="Co-designs training recipes and implementations against a fixed quality target, using hidden validation traces and multiple evaluator fidelities.">
+<title>A-Train｜Awesome KAgent</title>
+<meta name="description" content="协同优化训练配方与实现，让训练更快达到相同的质量目标；结合隐藏验证轨迹和不同精度的分级评估。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/a-train/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail infra" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">End-to-end AI infra</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Training Systems</div><h1>A-Train</h1>
-<p>Co-designs training recipes and implementations against a fixed quality target, using hidden validation traces and multiple evaluator fidelities.</p><span class="orgs"><span class="org"><img src="../../marks/bytedance.png" width="22" height="22" alt="" loading="lazy">ByteDance</span><span class="org">Imperial College London</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">端到端 AI 基础设施</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>训练系统</div><h1>A-Train</h1>
+<p>协同优化训练配方与实现，让训练更快达到相同的质量目标；结合隐藏验证轨迹和不同精度的分级评估。</p><span class="orgs"><span class="org"><img src="../../marks/bytedance.png" width="22" height="22" alt="" loading="lazy">ByteDance</span><span class="org">Imperial College London</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Optimizes the training recipe and its implementation together, escalating candidate evaluations from cheaper approximations to more faithful tests.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Use elapsed time to the same quality target and look for held-out verification, not improvements in step rate alone.</p><p class="reading-rule">Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2611.35680">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>一个编码 Agent 同时探索学习算法与系统实现。评估器掌控训练配方和隐藏验证轨迹，异步把候选从低成本近似评估提升到更真实的验证。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>固定质量目标</b></li><li><span aria-hidden="true">02</span><b>Agent 联合修改配方与实现</b></li><li><span aria-hidden="true">03</span><b>低成本近似评估</b></li><li><span aria-hidden="true">04</span><b>分级验证与隐藏轨迹</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2611.35680">查阅图示来源</a></figcaption>
+</figure>
+<p>算法与实现共同改变，收敛速度也可能改变，因此不能只比较单步延迟。分层评估降低探索成本，隐藏验证用于检验训练器在未用于搜索的设置上是否仍能达标。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>重点是达到同一质量门槛所用的墙钟时间，并检查留出设置上的验证。每步更快并不必然代表训练更早达标。</p><p class="reading-rule">先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2611.35680">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-11">2026-11</time></dd>
-<dt>Track</dt><dd>End-to-end AI infra</dd><dt>Focus</dt><dd>Training Systems</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/bytedance.png" width="22" height="22" alt="" loading="lazy">ByteDance</span><span class="org">Imperial College London</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../linkedin-training-agent-stack/">LinkedIn training agent stack</a></li><li><a class="" href="../asap/">ASAP</a></li><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-11">2026-11</time></dd>
+<dt>类别</dt><dd>端到端 AI 基础设施</dd><dt>方向</dt><dd>训练系统</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/bytedance.png" width="22" height="22" alt="" loading="lazy">ByteDance</span><span class="org">Imperial College London</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../linkedin-training-agent-stack/">LinkedIn training agent stack</a></li><li><a class="" href="../asap/">ASAP</a></li><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

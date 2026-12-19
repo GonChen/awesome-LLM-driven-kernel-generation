@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KernelMosaic corpus | Awesome KAgent</title>
-<meta name="description" content="CUDA tasks paired with verified solutions and step-by-step generation, repair, and optimization traces.">
+<title>KernelMosaic corpus｜Awesome KAgent</title>
+<meta name="description" content="把多类 CUDA 任务与验证过的解答、调试和优化轨迹一起发布。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/kernelmosaic-corpus/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail data" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">Datasets &amp; libraries</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Structured Datasets</div><h1>KernelMosaic corpus</h1>
-<p>CUDA tasks paired with verified solutions and step-by-step generation, repair, and optimization traces.</p><span class="orgs"><span class="org">City University of Hong Kong</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">数据集与算子库</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>结构化数据集</div><h1>KernelMosaic corpus</h1>
+<p>把多类 CUDA 任务与验证过的解答、调试和优化轨迹一起发布。</p><span class="orgs"><span class="org">City University of Hong Kong</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Includes the process, not just final code: tasks pair verified solutions with generation, debugging and tuning traces.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Separate full solutions from partial traces and avoid overlap between training examples and evaluation workloads.</p><p class="reading-rule">Check what the artifact actually offers: task definitions, reference implementations, traces or an implementation library. Availability does not imply training-set use.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2611.14604">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>通过人工指导和多样性筛选收集自然语言、参考程序、数学规范等任务。Agent 在可复用 CUDA 指南和执行反馈下依次实现、修复及优化。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>筛选多种规范形式的任务</b></li><li><span aria-hidden="true">02</span><b>生成 CUDA 初稿</b></li><li><span aria-hidden="true">03</span><b>反馈驱动正确性修复</b></li><li><span aria-hidden="true">04</span><b>执行反馈驱动调优</b></li><li><span aria-hidden="true">05</span><b>归档解答与完整轨迹</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2611.14604">查阅图示来源</a></figcaption>
+</figure>
+<p>把测试、失败和修订纳入监督信号，而不仅保存最后一份代码；模型可从多步工程过程学习。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>区分完整解答与中间轨迹。作为训练数据复用时，应排查任务或工作负载与评测集的重叠。</p><p class="reading-rule">先确认资源是任务定义、实现、轨迹还是算子库。公开可用不代表被用作训练数据。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2611.14604">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-11">2026-11</time></dd>
-<dt>Track</dt><dd>Datasets &amp; libraries</dd><dt>Focus</dt><dd>Structured Datasets</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org">City University of Hong Kong</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../amdkernelvault-corpus/">AMDKernelVault corpus</a></li><li><a class="" href="../kernelbook/">KernelBook</a></li><li><a class="" href="../kernelbench-samples/">KernelBench Samples</a></li><li><a class="" href="../tilekernels/">TileKernels</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-11">2026-11</time></dd>
+<dt>类别</dt><dd>数据集与算子库</dd><dt>方向</dt><dd>结构化数据集</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org">City University of Hong Kong</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../amdkernelvault-corpus/">AMDKernelVault corpus</a></li><li><a class="" href="../kernelbook/">KernelBook</a></li><li><a class="" href="../kernelbench-samples/">KernelBench Samples</a></li><li><a class="" href="../tilekernels/">TileKernels</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

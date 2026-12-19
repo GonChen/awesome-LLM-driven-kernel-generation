@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Correct but Unsafe | Awesome KAgent</title>
-<meta name="description" content="Defensive evaluation study: distinguishes numerical test success from memory and thread safety.">
+<title>Correct but Unsafe｜Awesome KAgent</title>
+<meta name="description" content="研究生成的 CUDA Kernel 通过数值测试后仍可能存在的内存或线程安全问题。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/correct-but-unsafe/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail bench" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">Kernel evaluation</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Benchmarks</div><h1>Correct but Unsafe</h1>
-<p>Defensive evaluation study: distinguishes numerical test success from memory and thread safety.</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">算子评测与验证</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>基准与验证</div><h1>Correct but Unsafe</h1>
+<p>研究生成的 CUDA Kernel 通过数值测试后仍可能存在的内存或线程安全问题。</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Audits whether numerically passing kernels also respect memory and thread safety, introducing a separate validation dimension.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Reference equality on sampled inputs is insufficient evidence of runtime safety; check what the audit can and cannot cover.</p><p class="reading-rule">Check the strongest comparison baseline, test distributions, tolerance, timing protocol and robustness beyond the published test inputs.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2612.06798">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>把输出比对与安全检查分开，分别评价固定输入和更广输入下的候选，并考察优化循环中引入安全门槛的影响。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ul class="diagram-nodes components" style="--nodes:4" aria-label="核心组件"><li><span aria-hidden="true">01</span><b>数值输出比对</b></li><li><span aria-hidden="true">02</span><b>独立安全性检查</b></li><li><span aria-hidden="true">03</span><b>补充输入覆盖</b></li><li><span aria-hidden="true">04</span><b>比较验收结果与成本</b></li></ul>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2612.06798">查阅图示来源</a></figcaption>
+</figure>
+<p>正确性和安全性是独立验收项；在迭代中做检查，避免只看最终候选的输出。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>有限样例正确不能证明运行时安全；安全审计的覆盖和开销也应独立报告。</p><p class="reading-rule">核对基线、输入分布、容差和计时方法。固定测试集上的结果不自动覆盖其他输入。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2612.06798">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>
-<dt>Track</dt><dd>Kernel evaluation</dd><dt>Focus</dt><dd>Benchmarks</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../beyond-speedups/">Beyond Speedups</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-12">2026-12</time></dd>
+<dt>类别</dt><dd>算子评测与验证</dd><dt>方向</dt><dd>基准与验证</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../beyond-speedups/">Beyond Speedups</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

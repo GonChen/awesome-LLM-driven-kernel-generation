@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import csv
 from html import escape as h
+import json
 from pathlib import Path
 import re
 import shutil
@@ -17,14 +18,48 @@ LABELS = ('LLMs for kernels', 'Kernel agents', 'Datasets & libraries', 'Kernel e
           'Model optimization', 'End-to-end AI infra')
 CODES = ('llm', 'agent', 'data', 'bench', 'model', 'infra')
 META = dict(zip(TRACKS, zip(CODES, LABELS)))
-READ = dict(zip(TRACKS, (
-    'Compare the execution reward, data provenance and correctness rate before comparing latency. Check whether held-out tasks and devices differ from training.',
-    'Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.',
-    'Check what the artifact actually offers: task definitions, reference implementations, traces or an implementation library. Availability does not imply training-set use.',
-    'Check the strongest comparison baseline, test distributions, tolerance, timing protocol and robustness beyond the published test inputs.',
-    'Compare the entire measured model region or step at the same precision, batch, context and quality. An individual operator gain does not establish end-to-end benefit.',
-    'Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.',
+ZH_TRACK = dict(zip(TRACKS, (
+    '算子模型训练', '算子 Agent', '数据集与算子库', '算子评测与验证', '模型级优化', '端到端 AI 基础设施',
 )))
+ZH_FOCUS = {
+    'SFT': '监督微调', 'RL': '强化学习', 'Learning Mechanisms': '搜索与学习机制',
+    'External Memory / Experience / Skill Management': '外部记忆、经验与技能',
+    'Hardware Profiling Integration': '硬件性能分析', 'Compiler-Agent Co-Design': '编译器与 Agent 协同设计',
+    'Multi-Agent Orchestration': '多 Agent 编排', 'Structured Datasets': '结构化数据集',
+    'Operator and Kernel Libraries': '算子与内核库',
+    'Domain-Specific Languages and Emerging Abstractions': '领域专用语言和新抽象',
+    'Benchmarks': '基准与验证', 'Graph Compilation and Fusion': '图编译与融合',
+    'Model Strategies': '模型优化策略', 'Serving Systems': '推理服务系统',
+    'Training Systems': '训练系统', 'Production Feedback': '生产环境反馈',
+    'Infrastructure Benchmarks': '系统级基准',
+}
+READ = dict(zip(TRACKS, (
+    '对比延迟之前，先看执行奖励、数据来源和正确率，并确认测试任务与设备是否独立于训练。',
+    '看清候选生成、正确性检查、计时与晋级的闭环。比较最佳内核时，也要对齐搜索预算和总耗时。',
+    '先确认资源是任务定义、实现、轨迹还是算子库。公开可用不代表被用作训练数据。',
+    '核对基线、输入分布、容差和计时方法。固定测试集上的结果不自动覆盖其他输入。',
+    '在相同精度、批大小、上下文和质量下比较整个区域或模型步骤；单算子加速不等于端到端提速。',
+    '先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。',
+)))
+
+REF_ZH = {'Primary reference': '首要资料', 'Source code': '源代码', 'Paper': '论文',
+          'Engineering article': '工程文章', 'Project resource': '配套资料', 'Organization attribution': '机构归属'}
+REF_ZH.update({
+    'EngineTailor paper and original artifacts': 'EngineTailor 论文与原始材料',
+    'Evaluation: time to target and serving throughput': '评测：达标时间与服务吞吐',
+    'GLM-5.3-NVFP4 plugin benchmark': 'GLM-5.3-NVFP4 插件基准',
+    'GitHub v0.1.1 and reference timings': 'GitHub v0.1.1 与参考计时',
+    'Inkling-2-Mini port status': 'Inkling-2-Mini 移植进度',
+    'KDA repository and KDA² case study': 'KDA 仓库与 KDA² 案例',
+    'KernelForge backend documentation': 'KernelForge 后端文档',
+    'Open-source engine and artifacts': '引擎源码和复现材料',
+    'Original KForge paper': 'KForge 原始论文',
+    'Paper: PlanDSL and A800/H100 experiments': '论文：PlanDSL 与 A800/H100 实验',
+    'Parent Hyperloom project': '上游 Hyperloom 项目',
+    'Public benchmark runs': '公开评测记录',
+    'Source, specifications and proof artifacts': '源码、规格与证明产物',
+})
+ART_LICENSE = {'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/'}
 
 # EvoInf is an umbrella community, not an indexed optimization project.
 EVOINF_PROJECTS = ('EvoKernel', 'EvoInfer', 'EvoEngine', 'ApxInf')
@@ -85,9 +120,10 @@ def marks(row, orgs, prefix, full=False):
     return '<span class="orgs">' + ''.join(parts) + '</span>' if parts else ''
 
 
-def page(title, description, path, prefix, body, scripts=False):
+def page(title, description, path, prefix, body, scripts=False, lang="en"):
+    zh = lang == "zh-CN"
     return f'''<!doctype html>
-<html lang="en">
+<html lang="{h(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -99,14 +135,14 @@ def page(title, description, path, prefix, body, scripts=False):
 {f'<script src="{prefix}site.js" defer></script>' if scripts else ''}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{'跳到正文' if zh else 'Skip to content'}</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="{prefix}./"><img src="{prefix}mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   {link(REPO, 'GitHub ↗', 'github')}
 </div></header>
 {body}
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div>{link(REPO + '/blob/main/LANDSCAPE.md', 'Collection rules')} · {link('https://arxiv.org/abs/2601.15727', 'Original survey')}</div></footer>
+<footer class="shell footer"><span>{'AWESOME KAGENT / 研究工作索引' if zh else 'AWESOME KAGENT / A CURATED RESEARCH INDEX'}</span>
+<div>{link(REPO + '/blob/main/LANDSCAPE.md', ('收录规则' if zh else 'Collection rules'))} · {link('https://arxiv.org/abs/2601.15727', ('原始综述' if zh else 'Original survey'))}</div></footer>
 </body></html>
 '''
 
@@ -159,37 +195,91 @@ def index(rows, orgs):
 <div id="preview" role="presentation" aria-hidden="true" hidden></div>''', scripts=True)
 
 
-def detail(row, orgs, extra, readme, peers):
+def load_chinese(names):
+    path = ROOT / 'data' / 'work-details.zh.json'
+    zh = json.loads(path.read_text(encoding='utf-8'))
+    if zh.keys() != names:
+        raise ValueError(f"中文详情与图谱条目不一致：{zh.keys() ^ names}")
+    for name, item in zh.items():
+        for k in ('summary', 'contribution', 'evidence', 'design'):
+            if not isinstance(item.get(k), str) or not re.search(r'[\u3400-\u9fff]', item[k]):
+                raise ValueError(f"Missing Chinese field {name}: {k}")
+        if item.get('kind') not in ('process', 'components'):
+            raise ValueError(f'Invalid diagram type: {name}')
+        nodes = item.get('flow')
+        if not isinstance(nodes, list) or not 3 <= len(nodes) <= 6 or not all(
+            isinstance(x, str) and x.strip() and len(x) <= 42 for x in nodes
+        ) or len(nodes) != len(set(nodes)):
+            raise ValueError(f'Invalid diagram nodes: {name}')
+        if not re.fullmatch(r'https://[^\s<>]+', item.get('source', '')):
+            raise ValueError(f'Invalid diagram source: {name}')
+        art = item.get('original', [])
+        if not isinstance(art, list) or len(art) > 2:
+            raise ValueError(f'At most 2 originals alongside the redraw: {name}')
+        for image in art:
+            if (not re.fullmatch(r'[a-z0-9][a-z0-9-]*\.(png|webp|jpg)', image.get('file', ''))
+                or image.get('license') not in ART_LICENSE
+                or not re.fullmatch(r'https://[^\s<>]+', image.get('source', ''))
+                or not all(image.get(k) for k in ('credit', 'alt', 'caption'))
+                or not (ROOT / 'site' / 'work-figures' / image['file']).is_file()):
+                raise ValueError(f'Unattributed figure or missing file: {name}')
+    return zh
+
+
+def design_panel(name, item):
+    seq = item['kind'] == 'process'
+    tag = 'ol' if seq else 'ul'
+    nodes = ''.join(f'<li><span aria-hidden="true">{i:02}</span><b>{h(v)}</b></li>'
+                    for i, v in enumerate(item['flow'], start=1))
+    originals = ''
+    for image in item.get('original', []):
+        originals += (f'<figure class="original-figure"><img src="../../work-figures/{h(image["file"])}" '
+                      f'alt="{h(image["alt"])}" loading="lazy"><figcaption>{h(image["caption"])} '
+                      f'{link(image["source"], "原图", "figure-source")} · {h(image["credit"])} · '
+                      f'{link(ART_LICENSE[image["license"]], image["license"])}'
+                      f'</figcaption></figure>')
+    return f'''<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<{tag} class="diagram-nodes {'sequence' if seq else 'components'}" style="--nodes:{len(item['flow'])}" aria-label="{'流程步骤' if seq else '核心组件'}">{nodes}</{tag}>
+<figcaption>据资料重绘 · {link(item["source"], "查阅图示来源", "figure-source")}</figcaption>
+</figure>
+<p>{h(item['design'])}</p>{originals}
+</section>'''
+
+
+def detail(row, orgs, extra, readme, peers, zh):
     name, sid = row['name'], slug(row['name'])
-    code, track = META[row['track']]
-    refs = ''.join(f'<li>{link(url, label)}<small>{h(url.split("/")[2])}</small></li>'
+    code, _ = META[row['track']]
+    refs = ''.join(f'<li>{link(url, REF_ZH.get(label, "补充资料"))}<small>{h(url.split("/")[2])}</small></li>'
                    for url, label in references(row, extra, readme))
     related = ''.join(f'<li>{link("../" + slug(r["name"]) + "/", r["name"])}</li>' for r in peers)
     ecosystem = ''
     if name in EVOINF_PROJECTS:
         links = ''.join(f'<li>{link("../" + slug(peer) + "/", peer)}</li>'
                         for peer in EVOINF_PROJECTS if peer != name)
-        ecosystem = ('<section class="panel"><h2>EvoInf ecosystem</h2>'
-                     '<p>EvoInf is the community. ApxInf is a related edge runtime.</p>'
+        ecosystem = ('<section class="panel"><h2>EvoInf 社区项目</h2>'
+                     '<p>EvoInf 是社区名称，ApxInf 是相关的端侧引擎。</p>'
                      f'<ul class="related">{links}</ul></section>')
-    return page(f'{name} | Awesome KAgent', row['note'], f'works/{sid}/', '../../', f'''
+    focus = ZH_FOCUS[row['section']]
+    return page(f'{name}｜Awesome KAgent', zh['summary'], f'works/{sid}/', '../../', f'''
 <main class="shell detail {code}" id="main">
-<nav aria-label="Breadcrumb" class="crumb">{link('../../', 'Landscape')} <span aria-hidden="true">/</span> {link('../../#track-' + code, track)}</nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>{h(row['section'])}</div><h1>{h(name)}</h1>
-<p>{h(row['note'])}</p>{marks(row, orgs, '../../', full=True)}</header>
+<nav aria-label="面包屑导航" class="crumb">{link('../../', '返回图谱')} <span aria-hidden="true">/</span> {link('../../#track-' + code, ZH_TRACK[row['track']])}</nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>{h(focus)}</div><h1>{h(name)}</h1>
+<p>{h(zh['summary'])}</p>{marks(row, orgs, '../../', full=True)}</header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>{h(extra['contribution'])}</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>{h(extra['evidence'])}</p><p class="reading-rule">{h(READ[row['track']])}</p></section>
-<section class="panel"><h2>References</h2><ul class="references">{refs}</ul></section>
+<section class="panel"><h2>主要贡献</h2><p>{h(zh['contribution'])}</p></section>
+{design_panel(name, zh)}
+<section class="panel"><h2>如何解读证据</h2><p>{h(zh['evidence'])}</p><p class="reading-rule">{h(READ[row['track']])}</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references">{refs}</ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="{row['date']}">{row['date']}</time></dd>
-<dt>Track</dt><dd>{h(track)}</dd><dt>Focus</dt><dd>{h(row['section'])}</dd>
-<dt>Organizations</dt><dd>{marks(row, orgs, '../../', full=True) or 'Not listed'}</dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-{ecosystem}<section class="panel"><h2>In the same track</h2><ul class="related">{related}</ul></section></aside>
-</div></main>''')
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="{row['date']}">{row['date']}</time></dd>
+<dt>类别</dt><dd>{h(ZH_TRACK[row['track']])}</dd><dt>方向</dt><dd>{h(focus)}</dd>
+<dt>机构</dt><dd>{marks(row, orgs, '../../', full=True) or '未列出'}</dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+{ecosystem}<section class="panel"><h2>同方向工作</h2><ul class="related">{related}</ul></section></aside>
+</div></main>''', lang='zh-CN')
 
 
 def build(output):
@@ -198,6 +288,7 @@ def build(output):
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     details = item_details()
     expected = {r['name'] for r in rows}
+    zh = load_chinese(expected)
     if expected != details.keys():
         raise ValueError('Detail data mismatch, missing/extra: ' + str(expected ^ details.keys()))
     if len({slug(r['name']) for r in rows}) != len(rows):
@@ -215,7 +306,7 @@ def build(output):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding='utf-8')
     # Remove obsolete generated work/asset paths after validating input.
-    for path in ('works', 'marks'):
+    for path in ('works', 'marks', 'work-figures'):
         if (output / path).is_dir():
             shutil.rmtree(output / path)
     write('.nojekyll', '')
@@ -226,10 +317,15 @@ def build(output):
         if org['mark'] and any(key in r['org_ids'] for r in rows):
             (output / 'marks').mkdir(exist_ok=True)
             shutil.copyfile(ROOT / f'img/organization-marks/{key}.png', output / f'marks/{key}.png')
+    for entry in zh.values():
+        for image in entry.get('original', []):
+            (output / 'work-figures').mkdir(exist_ok=True)
+            shutil.copyfile(ROOT / 'site' / 'work-figures' / image['file'],
+                            output / 'work-figures' / image['file'])
     for row in rows:
         peers = sorted((r for r in rows if r is not row and r['track'] == row['track']),
                        key=lambda r: (r['section'] == row['section'], r['date']), reverse=True)[:4]
-        write(f"works/{slug(row['name'])}/index.html", detail(row, orgs, details[row['name']], readme, peers))
+        write(f"works/{slug(row['name'])}/index.html", detail(row, orgs, details[row['name']], readme, peers, zh[row['name']]))
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join(f'<url><loc>{DOMAIN}/{p}</loc></url>\n'

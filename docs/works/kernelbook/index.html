@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KernelBook | Awesome KAgent</title>
-<meta name="description" content="Paired PyTorch and Triton implementations.">
+<title>KernelBook｜Awesome KAgent</title>
+<meta name="description" content="提供成对的 PyTorch 与 Triton 实现，可研究从框架参考代码到 GPU 内核的翻译。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/kernelbook/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail data" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">Datasets &amp; libraries</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Structured Datasets</div><h1>KernelBook</h1>
-<p>Paired PyTorch and Triton implementations.</p><span class="orgs"><span class="org"><img src="../../marks/gpumode.png" width="22" height="22" alt="" loading="lazy">GPU MODE community</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">数据集与算子库</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>结构化数据集</div><h1>KernelBook</h1>
+<p>提供成对的 PyTorch 与 Triton 实现，可研究从框架参考代码到 GPU 内核的翻译。</p><span class="orgs"><span class="org"><img src="../../marks/gpumode.png" width="22" height="22" alt="" loading="lazy">GPU MODE community</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Provides paired framework and Triton implementations suitable for studying translation from a reference implementation.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Check the pair filtering and provenance and guard against multiple implementations of the same workload leaking across splits.</p><p class="reading-rule">Check what the artifact actually offers: task definitions, reference implementations, traces or an implementation library. Availability does not imply training-set use.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://huggingface.co/datasets/GPUMODE/KernelBook">Primary reference</a><small>huggingface.co</small></li><li><a class="" href="https://github.com/gpu-mode/triton-index">Project resource</a><small>github.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>记录包含 PyTorch 功能代码、对应 Triton 实现及原始 Triton 内容，并提供上游仓库、提交和许可等溯源字段。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ul class="diagram-nodes components" style="--nodes:4" aria-label="核心组件"><li><span aria-hidden="true">01</span><b>PyTorch 参考代码</b></li><li><span aria-hidden="true">02</span><b>配对的 Triton 代码</b></li><li><span aria-hidden="true">03</span><b>原始 Triton 与入口信息</b></li><li><span aria-hidden="true">04</span><b>仓库提交及许可元数据</b></li></ul>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://huggingface.co/datasets/GPUMODE/KernelBook">查阅图示来源</a></figcaption>
+</figure>
+<p>样本以成对实现为中心，同时保留来源线索；既能监督代码翻译，也能按上游项目、版本和工作负载去重。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>复用前应核对配对筛选、源码来源及许可，避免同一工作负载的多个变体跨训练和测试集泄漏。</p><p class="reading-rule">先确认资源是任务定义、实现、轨迹还是算子库。公开可用不代表被用作训练数据。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://huggingface.co/datasets/GPUMODE/KernelBook">首要资料</a><small>huggingface.co</small></li><li><a class="" href="https://github.com/gpu-mode/triton-index">配套资料</a><small>github.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2025-05">2025-05</time></dd>
-<dt>Track</dt><dd>Datasets &amp; libraries</dd><dt>Focus</dt><dd>Structured Datasets</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/gpumode.png" width="22" height="22" alt="" loading="lazy">GPU MODE community</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../kernelmosaic-corpus/">KernelMosaic corpus</a></li><li><a class="" href="../amdkernelvault-corpus/">AMDKernelVault corpus</a></li><li><a class="" href="../kernelbench-samples/">KernelBench Samples</a></li><li><a class="" href="../tilekernels/">TileKernels</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2025-05">2025-05</time></dd>
+<dt>类别</dt><dd>数据集与算子库</dd><dt>方向</dt><dd>结构化数据集</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/gpumode.png" width="22" height="22" alt="" loading="lazy">GPU MODE community</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../kernelmosaic-corpus/">KernelMosaic corpus</a></li><li><a class="" href="../amdkernelvault-corpus/">AMDKernelVault corpus</a></li><li><a class="" href="../kernelbench-samples/">KernelBench Samples</a></li><li><a class="" href="../tilekernels/">TileKernels</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

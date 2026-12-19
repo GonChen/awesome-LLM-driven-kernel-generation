@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K-Search | Awesome KAgent</title>
-<meta name="description" content="Separates structural planning from code realization and uses a co-evolving world model to investigate non-monotonic optimization paths.">
+<title>K-Search｜Awesome KAgent</title>
+<meta name="description" content="把结构规划与代码实现分开，用与探索同步更新的世界模型追踪可能先变慢、后变快的优化路径。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/k-search/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail agent" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">Kernel agents</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Learning Mechanisms</div><h1>K-Search</h1>
-<p>Separates structural planning from code realization and uses a co-evolving world model to investigate non-monotonic optimization paths.</p><span class="orgs"><span class="org"><img src="../../marks/berkeley.png" width="22" height="22" alt="" loading="lazy">University of California, Berkeley</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">算子 Agent</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>搜索与学习机制</div><h1>K-Search</h1>
+<p>把结构规划与代码实现分开，用与探索同步更新的世界模型追踪可能先变慢、后变快的优化路径。</p><span class="orgs"><span class="org"><img src="../../marks/berkeley.png" width="22" height="22" alt="" loading="lazy">University of California, Berkeley</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Separates structural decisions from code generation and adapts a world model of the optimization space during search.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Because gains are non-monotonic, compare full trajectories and budgets, not only the best intermediate latency.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2602.19128">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/caoshiyi/K-Search">Source code</a><small>github.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>上层提出算法和结构变换，低层生成可测代码，运行反馈更新搜索世界模型。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>结构假设与先验</b></li><li><span aria-hidden="true">02</span><b>规划优化路径</b></li><li><span aria-hidden="true">03</span><b>实现候选内核</b></li><li><span aria-hidden="true">04</span><b>收集性能与失败反馈</b></li><li><span aria-hidden="true">05</span><b>更新世界模型</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2602.19128v1">查阅图示来源</a></figcaption>
+</figure>
+<p>不把当前实现质量等同于结构方向的价值，从而保留需要多步变换的方向。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>FlashInfer 的 GQA、MLA、MoE 等任务只是实验范围；比较非单调路径要看完整轨迹和一致预算。</p><p class="reading-rule">看清候选生成、正确性检查、计时与晋级的闭环。比较最佳内核时，也要对齐搜索预算和总耗时。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2602.19128">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/caoshiyi/K-Search">源代码</a><small>github.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-02">2026-02</time></dd>
-<dt>Track</dt><dd>Kernel agents</dd><dt>Focus</dt><dd>Learning Mechanisms</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/berkeley.png" width="22" height="22" alt="" loading="lazy">University of California, Berkeley</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../justgoal/">JustGoal</a></li><li><a class="" href="../kernelzero/">KernelZero</a></li><li><a class="" href="../specgen/">SpecGen</a></li><li><a class="" href="../kernel-forge-michigan/">Kernel Forge (Michigan)</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-02">2026-02</time></dd>
+<dt>类别</dt><dd>算子 Agent</dd><dt>方向</dt><dd>搜索与学习机制</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/berkeley.png" width="22" height="22" alt="" loading="lazy">University of California, Berkeley</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../justgoal/">JustGoal</a></li><li><a class="" href="../kernelzero/">KernelZero</a></li><li><a class="" href="../specgen/">SpecGen</a></li><li><a class="" href="../kernel-forge-michigan/">Kernel Forge (Michigan)</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

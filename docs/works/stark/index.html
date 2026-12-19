@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STARK | Awesome KAgent</title>
-<meta name="description" content="Specialized agents refine kernels.">
+<title>STARK｜Awesome KAgent</title>
+<meta name="description" content="分工编码、调试与规划，以树记忆管理搜索。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/stark/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail agent" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">Kernel agents</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Multi-Agent Orchestration</div><h1>STARK</h1>
-<p>Specialized agents refine kernels.</p><span class="orgs"><span class="org"><img src="../../marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta Platforms</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">算子 Agent</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>多 Agent 编排</div><h1>STARK</h1>
+<p>分工编码、调试与规划，以树记忆管理搜索。</p><span class="orgs"><span class="org"><img src="../../marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta Platforms</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Separates aspects of kernel generation and refinement among specialized agents instead of asking one prompt to produce a finished kernel.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Inspect the roles and validation steps and whether ablations isolate coordination from the cost of extra attempts.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2510.16996">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>专门角色生成或修复内核，并以源码位置和候选树组织多轮尝试。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>从候选树选节点</b></li><li><span aria-hidden="true">02</span><b>规划源码改动</b></li><li><span aria-hidden="true">03</span><b>编码或调试</b></li><li><span aria-hidden="true">04</span><b>验证并计时</b></li><li><span aria-hidden="true">05</span><b>写回树记忆</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2510.16996">查阅图示来源</a></figcaption>
+</figure>
+<p>候选和可追溯的诊断保存在树中，后续可从不同分支继续，不必只改上一版。</p><figure class="original-figure"><img src="../../work-figures/stark-original.webp" alt="图 2：搜索结构与角色分工" loading="lazy"><figcaption>图 2：搜索结构与角色分工（附原文；仅裁取图面或转换尺寸、格式）。 <a class="figure-source" href="https://arxiv.org/html/2510.16996v1#S1.F2">原图</a> · Dong, Juncheng, Yang, Yang, Liu, Tao 等 · <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>核对验证步骤；分工收益需和额外尝试的预算效应区分。</p><p class="reading-rule">看清候选生成、正确性检查、计时与晋级的闭环。比较最佳内核时，也要对齐搜索预算和总耗时。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2510.16996">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2025-10">2025-10</time></dd>
-<dt>Track</dt><dd>Kernel agents</dd><dt>Focus</dt><dd>Multi-Agent Orchestration</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta Platforms</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../evokernel/">EvoKernel</a></li><li><a class="" href="../humanize-kda-companion/">Humanize (KDA companion)</a></li><li><a class="" href="../evolving-agent-teams/">Evolving Agent Teams</a></li><li><a class="" href="../maxkernel/">MaxKernel</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2025-10">2025-10</time></dd>
+<dt>类别</dt><dd>算子 Agent</dd><dt>方向</dt><dd>多 Agent 编排</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta Platforms</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../evokernel/">EvoKernel</a></li><li><a class="" href="../humanize-kda-companion/">Humanize (KDA companion)</a></li><li><a class="" href="../evolving-agent-teams/">Evolving Agent Teams</a></li><li><a class="" href="../maxkernel/">MaxKernel</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

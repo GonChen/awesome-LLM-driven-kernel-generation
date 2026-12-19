@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KernelBenchX | Awesome KAgent</title>
-<meta name="description" content="Expanded GPU kernel generation evaluation.">
+<title>KernelBenchX｜Awesome KAgent</title>
+<meta name="description" content="按类别考察生成 Triton Kernel 的正确性和硬件效率。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/kernelbenchx/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail bench" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">Kernel evaluation</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Benchmarks</div><h1>KernelBenchX</h1>
-<p>Expanded GPU kernel generation evaluation.</p><span class="orgs"><span class="org"><img src="../../marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua University</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">算子评测与验证</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>基准与验证</div><h1>KernelBenchX</h1>
+<p>按类别考察生成 Triton Kernel 的正确性和硬件效率。</p><span class="orgs"><span class="org"><img src="../../marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua University</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Expands kernel generation evaluation beyond an earlier, narrower task inventory.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Look for per-operator and per-difficulty results and compare the subset shared with older benchmarks before interpreting an aggregate.</p><p class="reading-rule">Check the strongest comparison baseline, test distributions, tolerance, timing protocol and robustness beyond the published test inputs.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2605.04956">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/BonnieW05/KernelBenchX">Source code</a><small>github.com</small></li><li><a class="" href="https://huggingface.co/papers/2605.04956">Organization attribution</a><small>huggingface.co</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>将 176 项任务分到 15 类，分别分析任务结构、迭代修复和硬件迁移对结果的影响。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ul class="diagram-nodes components" style="--nodes:4" aria-label="核心组件"><li><span aria-hidden="true">01</span><b>任务类别</b></li><li><span aria-hidden="true">02</span><b>编译结果</b></li><li><span aria-hidden="true">03</span><b>语义正确性</b></li><li><span aria-hidden="true">04</span><b>跨设备效率</b></li></ul>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2605.04956">查阅图示来源</a></figcaption>
+</figure>
+<p>分类报告能暴露融合、量化等任务的瓶颈；修复编译也可能伴随合格候选平均性能下降。</p><figure class="original-figure"><img src="../../work-figures/kernelbenchx-original.webp" alt="图 1：评测与分析流程" loading="lazy"><figcaption>图 1：评测与分析流程（附原文；仅裁取图面或转换尺寸、格式）。 <a class="figure-source" href="https://arxiv.org/html/2605.04956v1#S3.F1">原图</a> · Wang, Han, Zhang, Jintao, Jiang, Kai 等 · <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>分开看编译、语义正确和提速；对比旧基准先看共享任务子集。</p><p class="reading-rule">核对基线、输入分布、容差和计时方法。固定测试集上的结果不自动覆盖其他输入。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2605.04956">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/BonnieW05/KernelBenchX">源代码</a><small>github.com</small></li><li><a class="" href="https://huggingface.co/papers/2605.04956">机构归属</a><small>huggingface.co</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-05">2026-05</time></dd>
-<dt>Track</dt><dd>Kernel evaluation</dd><dt>Focus</dt><dd>Benchmarks</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua University</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../correct-but-unsafe/">Correct but Unsafe</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-05">2026-05</time></dd>
+<dt>类别</dt><dd>算子评测与验证</dd><dt>方向</dt><dd>基准与验证</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua University</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../correct-but-unsafe/">Correct but Unsafe</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

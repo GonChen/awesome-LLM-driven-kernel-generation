@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KernelArc | Awesome KAgent</title>
-<meta name="description" content="Parallel strategy agents share conclusions and use a deterministic benchmark guard.">
+<title>KernelArc｜Awesome KAgent</title>
+<meta name="description" content="并行策略 Agent 共享结论，以确定性基准筛选候选内核。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/kernelarc/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail agent" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">Kernel agents</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Multi-Agent Orchestration</div><h1>KernelArc</h1>
-<p>Parallel strategy agents share conclusions and use a deterministic benchmark guard.</p><span class="orgs"><span class="org"><img src="../../marks/imec.png" width="22" height="22" alt="" loading="lazy">Interuniversity Microelectronics Centre</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">算子 Agent</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>多 Agent 编排</div><h1>KernelArc</h1>
+<p>并行策略 Agent 共享结论，以确定性基准筛选候选内核。</p><span class="orgs"><span class="org"><img src="../../marks/imec.png" width="22" height="22" alt="" loading="lazy">Interuniversity Microelectronics Centre</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Has strategy agents explore in parallel and share findings, with a deterministic benchmark guard for promotion.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Use the stated candidate budget and guard as part of the result; parallel exploration can change both time and total work.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2608.17071">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>不同策略的 Agent 并行探索，只共享结论，并通过只读状态观察彼此进展；搜索停滞时可触发新草案。晋级由独立确定性基准判定。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>按策略并行试验</b></li><li><span aria-hidden="true">02</span><b>共享结论与只读状态</b></li><li><span aria-hidden="true">03</span><b>确定性基准验收</b></li><li><span aria-hidden="true">04</span><b>保留最佳候选</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2608.17071">查阅图示来源</a></figcaption>
+</figure>
+<p>搜索侧可以并行交换经验，但不能自行决定结果是否有效。共享的是结论而非整段会话，晋级统一交给基准测试。</p><figure class="original-figure"><img src="../../work-figures/kernelarc-original.webp" alt="图 1：KernelArc 多策略 Agent 与确定性验收架构" loading="lazy"><figcaption>图 1：KernelArc 多策略 Agent 与确定性验收架构（附原文；仅裁取图面或转换尺寸、格式）。 <a class="figure-source" href="https://arxiv.org/html/2608.17071v2#S3.F1">原图</a> · Kundu, Joyjit, Stoffelen, Ben, Wang, Kaili 等 · <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>阅读 H100、B200 特定 SOL-ExecBench 工作负载的结果时，应同时看候选预算及准入条件。并行探索会影响墙钟时间和总工作量；榜单是论文记录的快照。</p><p class="reading-rule">看清候选生成、正确性检查、计时与晋级的闭环。比较最佳内核时，也要对齐搜索预算和总耗时。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2608.17071">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-08">2026-08</time></dd>
-<dt>Track</dt><dd>Kernel agents</dd><dt>Focus</dt><dd>Multi-Agent Orchestration</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/imec.png" width="22" height="22" alt="" loading="lazy">Interuniversity Microelectronics Centre</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../evokernel/">EvoKernel</a></li><li><a class="" href="../humanize-kda-companion/">Humanize (KDA companion)</a></li><li><a class="" href="../evolving-agent-teams/">Evolving Agent Teams</a></li><li><a class="" href="../maxkernel/">MaxKernel</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-08">2026-08</time></dd>
+<dt>类别</dt><dd>算子 Agent</dd><dt>方向</dt><dd>多 Agent 编排</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/imec.png" width="22" height="22" alt="" loading="lazy">Interuniversity Microelectronics Centre</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../evokernel/">EvoKernel</a></li><li><a class="" href="../humanize-kda-companion/">Humanize (KDA companion)</a></li><li><a class="" href="../evolving-agent-teams/">Evolving Agent Teams</a></li><li><a class="" href="../maxkernel/">MaxKernel</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

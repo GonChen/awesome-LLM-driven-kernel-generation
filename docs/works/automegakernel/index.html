@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AutoMegaKernel | Awesome KAgent</title>
-<meta name="description" content="Generates a single CUDA megakernel with static checks and self-tuning; model decode evaluation is batch-1, not service throughput at load.">
+<title>AutoMegaKernel｜Awesome KAgent</title>
+<meta name="description" content="把模型前向变成单个持久 CUDA 大内核，启动前做静态调度检查，再迭代调优。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/automegakernel/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail model" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-model">Model optimization</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Graph Compilation and Fusion</div><h1>AutoMegaKernel</h1>
-<p>Generates a single CUDA megakernel with static checks and self-tuning; model decode evaluation is batch-1, not service throughput at load.</p><span class="orgs"><span class="org"><img src="../../marks/rightnow.png" width="22" height="22" alt="" loading="lazy">RightNow AI</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-model">模型级优化</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>图编译与融合</div><h1>AutoMegaKernel</h1>
+<p>把模型前向变成单个持久 CUDA 大内核，启动前做静态调度检查，再迭代调优。</p><span class="orgs"><span class="org"><img src="../../marks/rightnow.png" width="22" height="22" alt="" loading="lazy">RightNow AI</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Synthesizes a CUDA megakernel and applies static checks plus tuning to produce a runnable model decode path.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Its primary measurement is batch-1 model decode, not service behavior under mixed traffic or higher concurrency.</p><p class="reading-rule">Compare the entire measured model region or step at the same precision, batch, context and quality. An individual operator gain does not establish end-to-end benefit.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2606.09682">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>将前向表达成 SM 级任务 DAG 的带类型调度 IR，以同步计数器管理依赖，检查死锁和竞态后运行候选。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>模型前向</b></li><li><span aria-hidden="true">02</span><b>SM 任务 DAG 和调度 IR</b></li><li><span aria-hidden="true">03</span><b>静态检查同步与依赖</b></li><li><span aria-hidden="true">04</span><b>执行持久 CUDA 大内核</b></li><li><span aria-hidden="true">05</span><b>调参、实测与筛选</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2606.09682v1">查阅图示来源</a></figcaption>
+</figure>
+<p>调优器能修改调度，但所有候选经过同一静态检查；仍须用实测检查数值与性能。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>静态图检查依赖可信手写组件，不是机械证明。batch 1 解码不代表混合流量或高并发服务。</p><p class="reading-rule">在相同精度、批大小、上下文和质量下比较整个区域或模型步骤；单算子加速不等于端到端提速。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2606.09682">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-06">2026-06</time></dd>
-<dt>Track</dt><dd>Model optimization</dd><dt>Focus</dt><dd>Graph Compilation and Fusion</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/rightnow.png" width="22" height="22" alt="" loading="lazy">RightNow AI</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../vibesys-megakernels/">VibeSys megakernels</a></li><li><a class="" href="../together-compiler/">Together Compiler</a></li><li><a class="" href="../forgemegakernel/">ForgeMegakernel</a></li><li><a class="" href="../agentcompile/">AgentCompile</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-06">2026-06</time></dd>
+<dt>类别</dt><dd>模型级优化</dd><dt>方向</dt><dd>图编译与融合</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/rightnow.png" width="22" height="22" alt="" loading="lazy">RightNow AI</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../vibesys-megakernels/">VibeSys megakernels</a></li><li><a class="" href="../together-compiler/">Together Compiler</a></li><li><a class="" href="../forgemegakernel/">ForgeMegakernel</a></li><li><a class="" href="../agentcompile/">AgentCompile</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

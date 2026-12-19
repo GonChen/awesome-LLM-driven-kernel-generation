@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISO-Bench | Awesome KAgent</title>
-<meta name="description" content="Real inference workloads for coding agents.">
+<title>ISO-Bench｜Awesome KAgent</title>
+<meta name="description" content="用 vLLM 和 SGLang 的真实推理优化任务评估编码 Agent。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/iso-bench/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail bench" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">Kernel evaluation</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Benchmarks</div><h1>ISO-Bench</h1>
-<p>Real inference workloads for coding agents.</p><span class="orgs"><span class="org"><img src="../../marks/lossfunk.png" width="22" height="22" alt="" loading="lazy">Lossfunk</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-bench">算子评测与验证</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>基准与验证</div><h1>ISO-Bench</h1>
+<p>用 vLLM 和 SGLang 的真实推理优化任务评估编码 Agent。</p><span class="orgs"><span class="org"><img src="../../marks/lossfunk.png" width="22" height="22" alt="" loading="lazy">Lossfunk</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Grounds coding-agent performance tasks in inference workloads, rather than supplying only synthetic standalone problems.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Read the repository and workload contract for each task, along with correctness, tool access and timing restrictions.</p><p class="reading-rule">Check the strongest comparison baseline, test distributions, tolerance, timing protocol and robustness beyond the published test inputs.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2602.19594">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/Lossfunk/ISO-Bench">Source code</a><small>github.com</small></li><li><a class="" href="https://ayushnangia.github.io/iso-bench-website/">Project resource</a><small>ayushnangia.github.io</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>从已合并的 PR 提取任务，给 Agent 源码和瓶颈描述，要求输出可实际运行的优化补丁。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>已合入优化 PR</b></li><li><span aria-hidden="true">02</span><b>源码与瓶颈描述</b></li><li><span aria-hidden="true">03</span><b>Agent 产出补丁</b></li><li><span aria-hidden="true">04</span><b>执行检查并比较专家方案</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2602.19594">查阅图示来源</a></figcaption>
+</figure>
+<p>真实 PR 提供对照，执行指标和对改动意图的判读互补；找到瓶颈不等于交付补丁。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>逐题检查仓库版本、负载约定、正确性、工具权限和计时限制，不是只写孤立 Kernel。</p><p class="reading-rule">核对基线、输入分布、容差和计时方法。固定测试集上的结果不自动覆盖其他输入。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2602.19594">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://github.com/Lossfunk/ISO-Bench">源代码</a><small>github.com</small></li><li><a class="" href="https://ayushnangia.github.io/iso-bench-website/">配套资料</a><small>ayushnangia.github.io</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-02">2026-02</time></dd>
-<dt>Track</dt><dd>Kernel evaluation</dd><dt>Focus</dt><dd>Benchmarks</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/lossfunk.png" width="22" height="22" alt="" loading="lazy">Lossfunk</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../correct-but-unsafe/">Correct but Unsafe</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-02">2026-02</time></dd>
+<dt>类别</dt><dd>算子评测与验证</dd><dt>方向</dt><dd>基准与验证</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/lossfunk.png" width="22" height="22" alt="" loading="lazy">Lossfunk</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../tensorlean/">TensorLean</a></li><li><a class="" href="../swe-kernel-bench/">SWE-KERNEL-BENCH</a></li><li><a class="" href="../kacobench/">KACoBench</a></li><li><a class="" href="../correct-but-unsafe/">Correct but Unsafe</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

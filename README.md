@@ -36,7 +36,7 @@ rollouts are identified separately from agent optimizers. See the
 
 **Tech talk (中文):** [从生成 Kernel 到优化推理引擎](https://awesome-kagent.coolgpu.cn/talks/kernel-to-inference/) · [Single-file HTML source](./docs/talks/kernel-to-inference/index.html)
 
-[**Browse the interactive Awesome KAgent landscape**](https://awesome-kagent.coolgpu.cn/): search six tracks, preview works, and open detail pages with references.
+[**Browse the interactive Awesome KAgent landscape**](https://awesome-kagent.coolgpu.cn/): search six tracks, preview works, and open Chinese detail pages with source-linked design diagrams and references.
 
 <details open>
 <summary>01 · Kernel generation and optimization</summary>
@@ -548,7 +548,7 @@ the recipe and systems implementation both changed.
 <!-- BEGIN additions:production-feedback -->
 - **2026-09** — [Herschel](https://arxiv.org/abs/2609.40247). Turns on production tracing on demand, reconstructs cross-process dependencies and uses agents to implement and test fixes with expert review before deployment.
 - **2026-08** — [TraceLens Agent](https://rocm.docs.amd.com/projects/tracelens/en/docs-1.0.0/how-to/agent.html). Turns framework and GPU traces into structured attribution, operator rooflines, communication diagnostics and recommendations. The analysis agent does not itself ship optimized code.
-- **2026-06** — [Arbor](https://arxiv.org/abs/2606.12563). Compares search policies over a reversible tree of system changes with common tools and end-to-end validation; covers both serving and training.
+- **2026-06** — [Arbor](https://arxiv.org/abs/2606.12563). Compares search policies over a reversible tree of system changes with common tools and end-to-end validation for LLM inference serving.
 <!-- END additions:production-feedback -->
 
 This section covers profiling, attribution and verified integration or

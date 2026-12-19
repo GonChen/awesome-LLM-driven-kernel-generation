@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CudaForge | Awesome KAgent</title>
-<meta name="description" content="Coder and judge are informed by measured CUDA performance and profiler feedback.">
+<title>CudaForge｜Awesome KAgent</title>
+<meta name="description" content="把 CUDA 编写和评审分工，用真实运行信息和硬件指标指导改写。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/cudaforge/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail agent" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">Kernel agents</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Hardware Profiling Integration</div><h1>CudaForge</h1>
-<p>Coder and judge are informed by measured CUDA performance and profiler feedback.</p><span class="orgs"><span class="org">University of Minnesota, Twin Cities</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">算子 Agent</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>硬件性能分析</div><h1>CudaForge</h1>
+<p>把 CUDA 编写和评审分工，用真实运行信息和硬件指标指导改写。</p><span class="orgs"><span class="org">University of Minnesota, Twin Cities</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Pairs a CUDA coder and a judge with real timings and profiling so they can distinguish plausible edits from effective ones.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Check the validation gates and total experiment budget for both roles, not only the best found sample.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2511.01884">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>Coder 依据任务与参考生成候选；Judge 针对失败检查编译和输出，对正确候选借助 Nsight Compute 找瓶颈。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>PyTorch 参考与任务约束</b></li><li><span aria-hidden="true">02</span><b>Coder 写 CUDA</b></li><li><span aria-hidden="true">03</span><b>编译与正确性测试</b></li><li><span aria-hidden="true">04</span><b>Judge 读错误或 NCU 指标</b></li><li><span aria-hidden="true">05</span><b>反馈给下一轮 Coder</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2511.01884v1">查阅图示来源</a></figcaption>
+</figure>
+<p>正确性门槛决定评审反馈类型：先修不正确，再根据硬件剖析优化。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>除最佳候选外，也要看验证门槛与总搜索预算。</p><p class="reading-rule">看清候选生成、正确性检查、计时与晋级的闭环。比较最佳内核时，也要对齐搜索预算和总耗时。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2511.01884">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2025-10">2025-10</time></dd>
-<dt>Track</dt><dd>Kernel agents</dd><dt>Focus</dt><dd>Hardware Profiling Integration</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org">University of Minnesota, Twin Cities</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../qimeng-kernelagent/">QiMeng-KernelAgent</a></li><li><a class="" href="../warpline/">Warpline</a></li><li><a class="" href="../kernelopt/">KernelOPT</a></li><li><a class="" href="../kernelforge-amd/">KernelForge (AMD)</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2025-10">2025-10</time></dd>
+<dt>类别</dt><dd>算子 Agent</dd><dt>方向</dt><dd>硬件性能分析</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org">University of Minnesota, Twin Cities</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../qimeng-kernelagent/">QiMeng-KernelAgent</a></li><li><a class="" href="../warpline/">Warpline</a></li><li><a class="" href="../kernelopt/">KernelOPT</a></li><li><a class="" href="../kernelforge-amd/">KernelForge (AMD)</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

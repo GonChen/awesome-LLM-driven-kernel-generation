@@ -18,10 +18,19 @@ class Page(HTMLParser):
         self.ids = set()
         self.descriptions = []
         self.external = set()
+        self.lang = None
+        self.figures = 0
+        self.figure_sources = []
         self.feed(path.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == 'html':
+            self.lang = values.get('lang')
+        if tag == 'figure' and {'work-diagram', 'original-figure'} & set(values.get('class','').split()):
+            self.figures += 1
+        if tag == 'a' and 'figure-source' in values.get('class','').split():
+            self.figure_sources.append(values['href'])
         if 'id' in values:
             self.ids.add(values['id'])
         if 'aria-describedby' in values:
@@ -171,6 +180,10 @@ class WebLandscapeTests(unittest.TestCase):
                     self.assertIn(url.fragment, Page(target).ids, (path, url))
             if path in pages:
                 self.assertGreater(len(page.external), 3, path)
+                self.assertEqual(page.lang, 'zh-CN', path)
+                self.assertTrue(1 <= page.figures <= 3, path)
+                self.assertEqual(len(page.figure_sources), page.figures, path)
+                self.assertTrue(all(url.startswith('https://') for url in page.figure_sources), path)
 
 
 if __name__ == '__main__':

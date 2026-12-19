@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cuTile | Awesome KAgent</title>
-<meta name="description" content="Source resource: tile-level NVIDIA DSL.">
+<title>cuTile｜Awesome KAgent</title>
+<meta name="description" content="NVIDIA 的 tile 级 Python 编程抽象，可作为生成 GPU 算子的目标语言。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/cutile/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail data" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">Datasets &amp; libraries</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Domain-Specific Languages and Emerging Abstractions</div><h1>cuTile</h1>
-<p>Source resource: tile-level NVIDIA DSL.</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">数据集与算子库</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>领域专用语言和新抽象</div><h1>cuTile</h1>
+<p>NVIDIA 的 tile 级 Python 编程抽象，可作为生成 GPU 算子的目标语言。</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Provides a tile-level programming abstraction for writing NVIDIA kernels, together with programming resources.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>This is a target abstraction, not a dataset of validated generated solutions; inspect compiler and architecture support.</p><p class="reading-rule">Check what the artifact actually offers: task definitions, reference implementations, traces or an implementation library. Availability does not imply training-set use.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://docs.nvidia.com/cuda/cutile-python/">Primary reference</a><small>docs.nvidia.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>开发者用 tile 表达数据装载、运算与存储，而不是手动逐线程描述全部映射；编译器将 tile 程序降到面向目标 GPU 的实现。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>Python 定义 tile 内核</b></li><li><span aria-hidden="true">02</span><b>以 tile 装载与计算</b></li><li><span aria-hidden="true">03</span><b>编译器完成底层映射</b></li><li><span aria-hidden="true">04</span><b>在 NVIDIA GPU 上启动</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://docs.nvidia.com/cuda/cutile-python/">查阅图示来源</a></figcaption>
+</figure>
+<p>用逻辑线程块级工作单元处理 tile，以内建矩阵或逐元素运算表达意图，编译器负责底层线程组织。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>它是编程接口与文档，不是通过验收的生成样本数据集。使用前需查阅编译器、CUDA 与目标架构的支持范围。</p><p class="reading-rule">先确认资源是任务定义、实现、轨迹还是算子库。公开可用不代表被用作训练数据。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://docs.nvidia.com/cuda/cutile-python/">首要资料</a><small>docs.nvidia.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2025-12">2025-12</time></dd>
-<dt>Track</dt><dd>Datasets &amp; libraries</dd><dt>Focus</dt><dd>Domain-Specific Languages and Emerging Abstractions</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../kernelmosaic-corpus/">KernelMosaic corpus</a></li><li><a class="" href="../amdkernelvault-corpus/">AMDKernelVault corpus</a></li><li><a class="" href="../tilekernels/">TileKernels</a></li><li><a class="" href="../deepgemm/">DeepGEMM</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2025-12">2025-12</time></dd>
+<dt>类别</dt><dd>数据集与算子库</dd><dt>方向</dt><dd>领域专用语言和新抽象</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../kernelmosaic-corpus/">KernelMosaic corpus</a></li><li><a class="" href="../amdkernelvault-corpus/">AMDKernelVault corpus</a></li><li><a class="" href="../tilekernels/">TileKernels</a></li><li><a class="" href="../deepgemm/">DeepGEMM</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

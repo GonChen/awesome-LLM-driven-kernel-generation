@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ForgeMegakernel | Awesome KAgent</title>
-<meta name="description" content="Compiles decode as model-specific megakernels using milestone knowledge and independent intermediate-state checks; includes SGLang integration tests.">
+<title>ForgeMegakernel｜Awesome KAgent</title>
+<meta name="description" content="用结构里程碑和独立中间状态检查，逐步生成模型专用的自回归解码大内核。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/forgemegakernel/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail model" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-model">Model optimization</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Graph Compilation and Fusion</div><h1>ForgeMegakernel</h1>
-<p>Compiles decode as model-specific megakernels using milestone knowledge and independent intermediate-state checks; includes SGLang integration tests.</p><span class="orgs"><span class="org"><img src="../../marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua University</span><span class="org">ModelBest Inc.</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-model">模型级优化</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>图编译与融合</div><h1>ForgeMegakernel</h1>
+<p>用结构里程碑和独立中间状态检查，逐步生成模型专用的自回归解码大内核。</p><span class="orgs"><span class="org"><img src="../../marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua University</span><span class="org">ModelBest Inc.</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Builds model-specific decode megakernels with accumulated milestone knowledge and independent checks at intermediate states.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Same-input intermediate checks are a stronger signal than final output alone; compare the full SGLang path and its baseline.</p><p class="reading-rule">Compare the entire measured model region or step at the same precision, batch, context and quality. An individual operator gain does not establish end-to-end benefit.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2609.12379">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>从模型配置导出所需参数并逐个实现里程碑；独立判定器检查包括 KV cache 在内的中间状态，并回传真机剖析和时间。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>读取模型配置</b></li><li><span aria-hidden="true">02</span><b>按里程碑生成候选</b></li><li><span aria-hidden="true">03</span><b>独立检查 KV 等中间状态</b></li><li><span aria-hidden="true">04</span><b>真机计时与计数器反馈</b></li><li><span aria-hidden="true">05</span><b>接入 SGLang</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2609.12379v1">查阅图示来源</a></figcaption>
+</figure>
+<p>里程碑可跨模型复用，评估所需参数由模型配置独立导出，不随 Agent 的改动漂移。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>中间状态对照有助于定位错误。性能需核查完整 SGLang 插入路径和对应基线。</p><p class="reading-rule">在相同精度、批大小、上下文和质量下比较整个区域或模型步骤；单算子加速不等于端到端提速。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2609.12379">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-09">2026-09</time></dd>
-<dt>Track</dt><dd>Model optimization</dd><dt>Focus</dt><dd>Graph Compilation and Fusion</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua University</span><span class="org">ModelBest Inc.</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../vibesys-megakernels/">VibeSys megakernels</a></li><li><a class="" href="../together-compiler/">Together Compiler</a></li><li><a class="" href="../automegakernel/">AutoMegaKernel</a></li><li><a class="" href="../agentcompile/">AgentCompile</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-09">2026-09</time></dd>
+<dt>类别</dt><dd>模型级优化</dd><dt>方向</dt><dd>图编译与融合</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua University</span><span class="org">ModelBest Inc.</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../vibesys-megakernels/">VibeSys megakernels</a></li><li><a class="" href="../together-compiler/">Together Compiler</a></li><li><a class="" href="../automegakernel/">AutoMegaKernel</a></li><li><a class="" href="../agentcompile/">AgentCompile</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TraceLens Agent | Awesome KAgent</title>
-<meta name="description" content="Turns framework and GPU traces into structured attribution, operator rooflines, communication diagnostics and recommendations. The analysis agent does not itself ship optimized code.">
+<title>TraceLens Agent｜Awesome KAgent</title>
+<meta name="description" content="将框架和 GPU 跟踪数据变成算子归因、Roofline 分析、通信诊断和可验证的优先改进建议；它不直接交付优化代码。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/tracelens-agent/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail infra" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">End-to-end AI infra</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Production Feedback</div><h1>TraceLens Agent</h1>
-<p>Turns framework and GPU traces into structured attribution, operator rooflines, communication diagnostics and recommendations. The analysis agent does not itself ship optimized code.</p><span class="orgs"><span class="org"><img src="../../marks/amd.png" width="22" height="22" alt="" loading="lazy">Advanced Micro Devices</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">端到端 AI 基础设施</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>生产环境反馈</div><h1>TraceLens Agent</h1>
+<p>将框架和 GPU 跟踪数据变成算子归因、Roofline 分析、通信诊断和可验证的优先改进建议；它不直接交付优化代码。</p><span class="orgs"><span class="org"><img src="../../marks/amd.png" width="22" height="22" alt="" loading="lazy">Advanced Micro Devices</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Organizes framework and GPU traces into attributable timing, operator ceilings and communication bottlenecks for agent-assisted diagnosis.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Treat recommendations as hypotheses to verify on the target workload, not as optimized patches or shipped code.</p><p class="reading-rule">Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://rocm.docs.amd.com/projects/tracelens/en/docs-1.0.0/how-to/agent.html">Primary reference</a><small>rocm.docs.amd.com</small></li><li><a class="" href="https://rocm.blogs.amd.com/software-tools-optimization/tracelens-analysis-agent/README.html">Organization attribution</a><small>rocm.blogs.amd.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>通过结构化分析流程，把跟踪记录整理为有证据的瓶颈报告，按 Kernel、算子融合以及系统级优化三个层面给出建议。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>输入框架与 GPU 跟踪</b></li><li><span aria-hidden="true">02</span><b>提取算子和通信证据</b></li><li><span aria-hidden="true">03</span><b>按 Kernel、融合和系统归类</b></li><li><span aria-hidden="true">04</span><b>输出带证据的优先建议</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://rocm.docs.amd.com/projects/tracelens/en/docs-1.0.0/how-to/agent.html">查阅图示来源</a></figcaption>
+</figure>
+<p>TraceLens 的固化分析先把原始事件转成可归因的性能证据，Agent 再整理诊断和建议。一份报告同时保留问题、依据和后续验证方向。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>建议来自已观测的工作负载，但仍是需要在目标机器上验证的假设。报告和优先级并非已经测试或部署的代码。</p><p class="reading-rule">先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://rocm.docs.amd.com/projects/tracelens/en/docs-1.0.0/how-to/agent.html">首要资料</a><small>rocm.docs.amd.com</small></li><li><a class="" href="https://rocm.blogs.amd.com/software-tools-optimization/tracelens-analysis-agent/README.html">机构归属</a><small>rocm.blogs.amd.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-08">2026-08</time></dd>
-<dt>Track</dt><dd>End-to-end AI infra</dd><dt>Focus</dt><dd>Production Feedback</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/amd.png" width="22" height="22" alt="" loading="lazy">Advanced Micro Devices</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../herschel/">Herschel</a></li><li><a class="" href="../arbor/">Arbor</a></li><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-08">2026-08</time></dd>
+<dt>类别</dt><dd>端到端 AI 基础设施</dd><dt>方向</dt><dd>生产环境反馈</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/amd.png" width="22" height="22" alt="" loading="lazy">Advanced Micro Devices</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../herschel/">Herschel</a></li><li><a class="" href="../arbor/">Arbor</a></li><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

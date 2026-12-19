@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRTriton v3 | Awesome KAgent</title>
-<meta name="description" content="Large-scale synthetic training data with correctness and timing rewards. First posted in March; the chart marks the November revision.">
+<title>DRTriton v3｜Awesome KAgent</title>
+<meta name="description" content="用大规模合成任务与分离奖励训练 Triton 生成。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/drtriton-v3/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail llm" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-llm">LLMs for kernels</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>RL</div><h1>DRTriton v3</h1>
-<p>Large-scale synthetic training data with correctness and timing rewards. First posted in March; the chart marks the November revision.</p><span class="orgs"><span class="org"><img src="../../marks/tamu.png" width="22" height="22" alt="" loading="lazy">Texas A&amp;M University</span><span class="org">Oracle</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-llm">算子模型训练</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>强化学习</div><h1>DRTriton v3</h1>
+<p>用大规模合成任务与分离奖励训练 Triton 生成。</p><span class="orgs"><span class="org"><img src="../../marks/tamu.png" width="22" height="22" alt="" loading="lazy">Texas A&amp;M University</span><span class="org">Oracle</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Uses synthetic tasks and execution feedback to specialize a model; the selected card follows the v3 revision, not its first posting.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Check the specific paper version and what changed in data, timing rewards, and evaluation before comparing older results.</p><p class="reading-rule">Compare the execution reward, data provenance and correctness rate before comparing latency. Check whether held-out tasks and devices differ from training.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2603.21465v3">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>配对样本预热后，用可控制难度的 CSP-DAG 合成任务，并采用课程强化学习与测试时搜索。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>配对样本预热</b></li><li><span aria-hidden="true">02</span><b>CSP-DAG 合成任务</b></li><li><span aria-hidden="true">03</span><b>正确性与速度分离奖励</b></li><li><span aria-hidden="true">04</span><b>课程强化学习</b></li><li><span aria-hidden="true">05</span><b>测试时搜索</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/abs/2603.21465v3">查阅图示来源</a></figcaption>
+</figure>
+<p>奖励拆分让正确转换和随后求快分别可测；报告时应分清训练和测试时额外搜索。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>按 v3 解读；对比旧版本要核对任务、奖励和搜索预算。</p><p class="reading-rule">对比延迟之前，先看执行奖励、数据来源和正确率，并确认测试任务与设备是否独立于训练。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2603.21465v3">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-11">2026-11</time></dd>
-<dt>Track</dt><dd>LLMs for kernels</dd><dt>Focus</dt><dd>RL</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/tamu.png" width="22" height="22" alt="" loading="lazy">Texas A&amp;M University</span><span class="org">Oracle</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../ascend-triton-rl/">Ascend Triton RL</a></li><li><a class="" href="../musacoder/">MusaCoder</a></li><li><a class="" href="../kernel-smith/">Kernel-Smith</a></li><li><a class="" href="../dr-kernel/">Dr. Kernel</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-11">2026-11</time></dd>
+<dt>类别</dt><dd>算子模型训练</dd><dt>方向</dt><dd>强化学习</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/tamu.png" width="22" height="22" alt="" loading="lazy">Texas A&amp;M University</span><span class="org">Oracle</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../ascend-triton-rl/">Ascend Triton RL</a></li><li><a class="" href="../musacoder/">MusaCoder</a></li><li><a class="" href="../kernel-smith/">Kernel-Smith</a></li><li><a class="" href="../dr-kernel/">Dr. Kernel</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

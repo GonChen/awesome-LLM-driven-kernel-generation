@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SWE-Serve | Awesome KAgent</title>
-<meta name="description" content="Evaluates repository-scale SGLang changes using hidden functional and regression tests, with end-to-end serving gates where applicable.">
+<title>SWE-Serve｜Awesome KAgent</title>
+<meta name="description" content="在真实 SGLang 仓库上评估多文件改动，以隐藏功能验证和回归检查验收，部分任务还要求端到端服务或性能达标。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/swe-serve/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail infra" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">End-to-end AI infra</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Infrastructure Benchmarks</div><h1>SWE-Serve</h1>
-<p>Evaluates repository-scale SGLang changes using hidden functional and regression tests, with end-to-end serving gates where applicable.</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="../../marks/berkeley.png" width="22" height="22" alt="" loading="lazy">University of California, Berkeley</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">端到端 AI 基础设施</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>系统级基准</div><h1>SWE-Serve</h1>
+<p>在真实 SGLang 仓库上评估多文件改动，以隐藏功能验证和回归检查验收，部分任务还要求端到端服务或性能达标。</p><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="../../marks/berkeley.png" width="22" height="22" alt="" loading="lazy">University of California, Berkeley</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Tests whole-repository SGLang changes rather than isolated kernels, using hidden functional and regression checks.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Examine which tasks require end-to-end gates and how the baseline server is configured.</p><p class="reading-rule">Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2609.26777">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>将已合入的 SGLang 工程工作改造成仓库级任务。Agent 从指定基线提交出发生成补丁，评测按可执行行为验收，不要求补丁与参考实现逐行一致。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>已合入的 SGLang 工程改动</b></li><li><span aria-hidden="true">02</span><b>定格基线与任务说明</b></li><li><span aria-hidden="true">03</span><b>Agent 提交仓库级补丁</b></li><li><span aria-hidden="true">04</span><b>隐藏功能、回归与适用的整机验收</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2609.26777v1">查阅图示来源</a></figcaption>
+</figure>
+<p>任务资格先用未改动基线与参考补丁校验。正式评测再分别检查新增功能和原有行为，只有适用任务附加服务级或性能门槛。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>并非所有任务都有端到端或性能门槛。读结果时要看该任务的实际验证集、CPU 或 H100 环境以及基线服务配置。</p><p class="reading-rule">先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2609.26777">首要资料</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-09">2026-09</time></dd>
-<dt>Track</dt><dd>End-to-end AI infra</dd><dt>Focus</dt><dd>Infrastructure Benchmarks</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="../../marks/berkeley.png" width="22" height="22" alt="" loading="lazy">University of California, Berkeley</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../infradev/">InfraDev</a></li><li><a class="" href="../inferencebench/">InferenceBench</a></li><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-09">2026-09</time></dd>
+<dt>类别</dt><dd>端到端 AI 基础设施</dd><dt>方向</dt><dd>系统级基准</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/nvidia.png" width="22" height="22" alt="" loading="lazy">NVIDIA</span><span class="org"><img src="../../marks/berkeley.png" width="22" height="22" alt="" loading="lazy">University of California, Berkeley</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../infradev/">InfraDev</a></li><li><a class="" href="../inferencebench/">InferenceBench</a></li><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arbor | Awesome KAgent</title>
-<meta name="description" content="Compares search policies over a reversible tree of system changes with common tools and end-to-end validation; covers both serving and training.">
+<title>Arbor｜Awesome KAgent</title>
+<meta name="description" content="把跨层性能优化表示为可回退的搜索树；候选用共同的诊断与测试工具验证，实测覆盖 AMD GPU 上的大模型推理。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/arbor/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail infra" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">End-to-end AI infra</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Production Feedback</div><h1>Arbor</h1>
-<p>Compares search policies over a reversible tree of system changes with common tools and end-to-end validation; covers both serving and training.</p><span class="orgs"><span class="org"><img src="../../marks/amd.png" width="22" height="22" alt="" loading="lazy">Advanced Micro Devices</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-infra">端到端 AI 基础设施</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>生产环境反馈</div><h1>Arbor</h1>
+<p>把跨层性能优化表示为可回退的搜索树；候选用共同的诊断与测试工具验证，实测覆盖 AMD GPU 上的大模型推理。</p><span class="orgs"><span class="org"><img src="../../marks/amd.png" width="22" height="22" alt="" loading="lazy">Advanced Micro Devices</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Compares agent exploration strategies over a tree of reversible changes with common diagnostic and testing tools.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Read serving and training outcomes separately, under matched exploration budgets and end-to-end validation.</p><p class="reading-rule">Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2606.12563">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>每个树节点对应可探索的系统改动。协调 Agent 调用领域专家推进搜索，评审 Agent 检查稳定性和测量可信度；实际测试结果用于更新搜索树。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:5" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>采样定位跨层瓶颈</b></li><li><span aria-hidden="true">02</span><b>搜索树按优先级选分支</b></li><li><span aria-hidden="true">03</span><b>领域 Agent 执行改动</b></li><li><span aria-hidden="true">04</span><b>评审验证端到端结果</b></li><li><span aria-hidden="true">05</span><b>回退失败项或重新诊断</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://arxiv.org/html/2606.12563v1">查阅图示来源</a></figcaption>
+</figure>
+<p>搜索树让多种跨层动作共享可追溯的状态；失败会约束后续分支，成功则重新采样、寻找移动后的瓶颈。执行与稳定性审查分工，避免只凭一个局部指标晋级。</p><figure class="original-figure"><img src="../../work-figures/arbor-paper.webp" alt="图 1：系统优化的可回溯搜索" loading="lazy"><figcaption>图 1：系统优化的可回溯搜索（论文原图，截取或转码）。 <a class="figure-source" href="https://arxiv.org/html/2606.12563v1#S3.F1">原图</a> · Neha Prakriya 等 · <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>所引论文的实测是 AMD Instinct 上的推理服务，不是训练系统。比较搜索策略时要匹配探索预算，并以端到端负载验收，不能用局部 Kernel 峰值替代。</p><p class="reading-rule">先对齐系统和负载，再比较吞吐、延迟或达到同等质量的时间。区分诊断工具、基准与部署收益。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2606.12563">首要资料</a><small>arxiv.org</small></li><li><a class="" href="https://arxiv.org/html/2606.12563v1">论文</a><small>arxiv.org</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2026-06">2026-06</time></dd>
-<dt>Track</dt><dd>End-to-end AI infra</dd><dt>Focus</dt><dd>Production Feedback</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/amd.png" width="22" height="22" alt="" loading="lazy">Advanced Micro Devices</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../herschel/">Herschel</a></li><li><a class="" href="../tracelens-agent/">TraceLens Agent</a></li><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2026-06">2026-06</time></dd>
+<dt>类别</dt><dd>端到端 AI 基础设施</dd><dt>方向</dt><dd>生产环境反馈</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/amd.png" width="22" height="22" alt="" loading="lazy">Advanced Micro Devices</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../herschel/">Herschel</a></li><li><a class="" href="../tracelens-agent/">TraceLens Agent</a></li><li><a class="" href="../musmith/">μSmith</a></li><li><a class="" href="../timelyrt/">TimelyRT</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>

@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlagGems | Awesome KAgent</title>
-<meta name="description" content="Source corpus: Triton operator library.">
+<title>FlagGems｜Awesome KAgent</title>
+<meta name="description" content="用 Triton 实现的大模型算子库，可供选取参考实现、工作负载和基线。">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/flaggems/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="shell top-inner">
   <a class="brand" href="../.././"><img src="../../mark.svg" width="30" height="30" alt=""> COOLGPU <span>/</span> RESEARCH</a>
   <a class="github" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation">GitHub ↗</a>
 </div></header>
 
 <main class="shell detail data" id="main">
-<nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">Datasets &amp; libraries</a></nav>
-<header class="detail-hero"><div class="eyebrow"><span></span>Operator and Kernel Libraries</div><h1>FlagGems</h1>
-<p>Source corpus: Triton operator library.</p><span class="orgs"><span class="org"><img src="../../marks/flagos.png" width="22" height="22" alt="" loading="lazy">FlagOS open-source community</span><span class="org"><img src="../../marks/baai.png" width="22" height="22" alt="" loading="lazy">Beijing Academy of Artificial Intelligence</span></span></header>
+<nav aria-label="面包屑导航" class="crumb"><a class="" href="../../">返回图谱</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-data">数据集与算子库</a></nav>
+<header class="detail-hero"><div class="eyebrow"><span></span>算子与内核库</div><h1>FlagGems</h1>
+<p>用 Triton 实现的大模型算子库，可供选取参考实现、工作负载和基线。</p><span class="orgs"><span class="org"><img src="../../marks/flagos.png" width="22" height="22" alt="" loading="lazy">FlagOS open-source community</span><span class="org"><img src="../../marks/baai.png" width="22" height="22" alt="" loading="lazy">Beijing Academy of Artificial Intelligence</span></span></header>
 <div class="detail-grid">
 <div>
-<section class="panel"><h2>What this work contributes</h2><p>Provides a collection of Triton operators, useful as implementation references, workloads and possible baselines.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Inspect operator-specific device support and correctness requirements; a library inventory is not a labeled benchmark by itself.</p><p class="reading-rule">Check what the artifact actually offers: task definitions, reference implementations, traces or an implementation library. Availability does not imply training-set use.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://github.com/FlagOpen/FlagGems">Primary reference</a><small>github.com</small></li><li><a class="" href="https://github.com/flagos-ai/FlagGems/blob/master/MAINTAINERS.md">Organization attribution</a><small>github.com</small></li></ul></section>
+<section class="panel"><h2>主要贡献</h2><p>项目提供多种 Triton 算子，可作为 PyTorch 运行路径中的替代实现；源码、测试和基准资料可用来研究具体算子的工程约束。</p></section>
+<section class="panel" id="design"><h2>核心设计</h2>
+<figure class="work-diagram">
+<ol class="diagram-nodes sequence" style="--nodes:4" aria-label="流程步骤"><li><span aria-hidden="true">01</span><b>PyTorch 算子接口</b></li><li><span aria-hidden="true">02</span><b>可替换的 Triton 实现</b></li><li><span aria-hidden="true">03</span><b>目标设备执行</b></li><li><span aria-hidden="true">04</span><b>算子正确性与性能对照</b></li></ol>
+<figcaption>据资料重绘 · <a class="figure-source" href="https://github.com/flagos-ai/FlagGems">查阅图示来源</a></figcaption>
+</figure>
+<p>上层保留熟悉的 PyTorch 算子调用，底层可以换用针对设备编写的内核。</p>
+</section>
+<section class="panel"><h2>如何解读证据</h2><p>应逐个核对设备支持及正确性条件。库里有某个算子，并不等同于已有定义完整、带标注的评测任务。</p><p class="reading-rule">先确认资源是任务定义、实现、轨迹还是算子库。公开可用不代表被用作训练数据。</p></section>
+<section class="panel"><h2>参考资料</h2><ul class="references"><li><a class="" href="https://github.com/FlagOpen/FlagGems">首要资料</a><small>github.com</small></li><li><a class="" href="https://github.com/flagos-ai/FlagGems/blob/master/MAINTAINERS.md">机构归属</a><small>github.com</small></li></ul></section>
 </div>
-<aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
-<dt>Catalog date</dt><dd><time datetime="2024-04">2024-04</time></dd>
-<dt>Track</dt><dd>Datasets &amp; libraries</dd><dt>Focus</dt><dd>Operator and Kernel Libraries</dd>
-<dt>Organizations</dt><dd><span class="orgs"><span class="org"><img src="../../marks/flagos.png" width="22" height="22" alt="" loading="lazy">FlagOS open-source community</span><span class="org"><img src="../../marks/baai.png" width="22" height="22" alt="" loading="lazy">Beijing Academy of Artificial Intelligence</span></span></dd>
-</dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related"><li><a class="" href="../tilekernels/">TileKernels</a></li><li><a class="" href="../deepgemm/">DeepGEMM</a></li><li><a class="" href="../flashattention/">FlashAttention</a></li><li><a class="" href="../kernelmosaic-corpus/">KernelMosaic corpus</a></li></ul></section></aside>
+<aside><section class="panel"><h2>收录信息</h2><dl class="facts">
+<dt>时间</dt><dd><time datetime="2024-04">2024-04</time></dd>
+<dt>类别</dt><dd>数据集与算子库</dd><dt>方向</dt><dd>算子与内核库</dd>
+<dt>机构</dt><dd><span class="orgs"><span class="org"><img src="../../marks/flagos.png" width="22" height="22" alt="" loading="lazy">FlagOS open-source community</span><span class="org"><img src="../../marks/baai.png" width="22" height="22" alt="" loading="lazy">Beijing Academy of Artificial Intelligence</span></span></dd>
+</dl><p class="reading-rule">时间为首次公开或注明的修订日期。机构仅列代表性贡献方。</p></section>
+<section class="panel"><h2>同方向工作</h2><ul class="related"><li><a class="" href="../tilekernels/">TileKernels</a></li><li><a class="" href="../deepgemm/">DeepGEMM</a></li><li><a class="" href="../flashattention/">FlashAttention</a></li><li><a class="" href="../kernelmosaic-corpus/">KernelMosaic corpus</a></li></ul></section></aside>
 </div></main>
-<footer class="shell footer"><span>AWESOME KAGENT / A CURATED RESEARCH INDEX</span>
-<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">Collection rules</a> · <a class="" href="https://arxiv.org/abs/2601.15727">Original survey</a></div></footer>
+<footer class="shell footer"><span>AWESOME KAGENT / 研究工作索引</span>
+<div><a class="" href="https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/LANDSCAPE.md">收录规则</a> · <a class="" href="https://arxiv.org/abs/2601.15727">原始综述</a></div></footer>
 </body></html>
