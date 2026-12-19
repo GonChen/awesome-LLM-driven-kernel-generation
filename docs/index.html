@@ -22,7 +22,7 @@
 <div><div class="eyebrow"><span></span> THE OPTIMIZATION STACK</div>
 <h1>Awesome <em>KAgent.</em></h1>
 <p>From one GPU kernel to a model graph to the entire training or serving stack. Explore the research, tools, and benchmarks behind agent-driven optimization.</p></div>
-<dl class="metrics"><div><dt>Indexed works</dt><dd>98</dd></div>
+<dl class="metrics"><div><dt>Indexed works</dt><dd>102</dd></div>
 <div><dt>Research tracks</dt><dd>06</dd></div>
 <div><dt>Catalog snapshot</dt><dd><time datetime="2026-12-19">2026-12-19</time></dd></div></dl>
 </section>
@@ -30,7 +30,7 @@
 <label for="search">Search the landscape</label>
 <div class="input-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Try KDA, NVIDIA, or serving"></div>
 <div class="filters" role="group" aria-label="Filter by research track"><button type="button" data-filter="all" aria-pressed="true">All tracks</button><button type="button" data-filter="llm" aria-pressed="false">LLMs for kernels</button><button type="button" data-filter="agent" aria-pressed="false">Kernel agents</button><button type="button" data-filter="data" aria-pressed="false">Datasets &amp; libraries</button><button type="button" data-filter="bench" aria-pressed="false">Kernel evaluation</button><button type="button" data-filter="model" aria-pressed="false">Model optimization</button><button type="button" data-filter="infra" aria-pressed="false">End-to-end AI infra</button></div>
-<p id="results" aria-live="polite">98 works</p>
+<p id="results" aria-live="polite">102 works</p>
 </div>
 <p class="guide">中文导读：<a href="zh/tensorlean/" lang="zh-CN">TensorLean 与 GPU Kernel 形式化验证</a></p>
 <p class="guide">EvoInf / Infinigence AI: <a class="" href="works/evokernel/">EvoKernel</a>, <a class="" href="works/evoinfer/">EvoInfer</a>, <a class="" href="works/evoengine/">EvoEngine</a>. Related edge runtime: <a class="" href="works/apxinf/">ApxInf</a>.</p>
@@ -120,13 +120,13 @@
 <span class="work-note" id="note-kernelllm">Domain-specialized Triton model.</span></article></div></section><section class="lane agent" data-lane="agent" aria-labelledby="track-agent">
 <header class="lane-head"><div class="mono">KERNEL / 02</div>
 <h2 id="track-agent">Kernel agents</h2><p>Search, memory and profiling <span class="lane-count">35</span></p></header>
-<div class="cards"><article class="card" data-search="Institute of Software, Chinese Academy of Sciences Institute of Computing Technology, Chinese Academy of Sciences Agent4Kernel QiMeng-KernelAgent Hardware Profiling Integration 2026-12 Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.">
+<div class="cards"><article class="card" data-search="Institute of Software, Chinese Academy of Sciences Institute of Computing Technology, Chinese Academy of Sciences Agent4Kernel QiMeng-KernelAgent Hardware Profiling Integration 2026-12 Uses PlanDSL to search kernel execution plans with analytic performance feedback before writing GPU code; evaluated on A800 and H100.">
 <a class="work-link" href="works/qimeng-kernelagent/" aria-describedby="note-qimeng-kernelagent">
 <span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
 <strong>QiMeng-KernelAgent</strong>
 <span class="section-label">Hardware profiling</span>
 <span class="orgs"><span class="org">ISCAS</span><span class="org"><img src="marks/ictcas.png" width="22" height="22" alt="" loading="lazy">ICT CAS</span></span></a>
-<span class="work-note" id="note-qimeng-kernelagent">Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.</span></article><article class="card" data-search="Zhejiang Lab Beihang University Agent4Kernel KernelClaw v3 External Memory / Experience / Skill Management 2026-12 December revision of the existing KernelSkill entry: separates expert knowledge from search experience.">
+<span class="work-note" id="note-qimeng-kernelagent">Uses PlanDSL to search kernel execution plans with analytic performance feedback before writing GPU code; evaluated on A800 and H100.</span></article><article class="card" data-search="Zhejiang Lab Beihang University Agent4Kernel KernelClaw v3 External Memory / Experience / Skill Management 2026-12 December revision of the existing KernelSkill entry: separates expert knowledge from search experience.">
 <a class="work-link" href="works/kernelclaw-v3/" aria-describedby="note-kernelclaw-v3">
 <span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
 <strong>KernelClaw v3</strong>
@@ -389,8 +389,20 @@
 <span class="orgs"><span class="org"><img src="marks/stanford.png" width="22" height="22" alt="" loading="lazy">Stanford</span></span></a>
 <span class="work-note" id="note-flashattention">Source corpus: exact, IO-aware attention.</span></article></div></section><section class="lane bench" data-lane="bench" aria-labelledby="track-bench">
 <header class="lane-head"><div class="mono">KERNEL / 04</div>
-<h2 id="track-bench">Kernel evaluation</h2><p>Tasks and verification <span class="lane-count">18</span></p></header>
-<div class="cards"><article class="card" data-search="ByteDance Seed The Chinese University of Hong Kong, Shenzhen Benchmarks KACoBench Benchmarks 2026-12 Allows changing both algorithm and kernel; tests quality as well as inference performance.">
+<h2 id="track-bench">Kernel evaluation</h2><p>Tasks and verification <span class="lane-count">20</span></p></header>
+<div class="cards"><article class="card" data-search="Columbia University CertiK Benchmarks TensorLean Benchmarks 2026-12 Formal verification tool, not a generation benchmark: checks compiled PTX against tensor-level specifications.">
+<a class="work-link" href="works/tensorlean/" aria-describedby="note-tensorlean">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>TensorLean</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org">Columbia</span><span class="org"><img src="marks/certik.png" width="22" height="22" alt="" loading="lazy">CertiK</span></span></a>
+<span class="work-note" id="note-tensorlean">Formal verification tool, not a generation benchmark: checks compiled PTX against tensor-level specifications.</span></article><article class="card" data-search="IBM Research Benchmarks SWE-KERNEL-BENCH Benchmarks 2026-12 Measures whether agents match human-merged GPU kernel optimizations on 160 tasks from 10 open-source projects.">
+<a class="work-link" href="works/swe-kernel-bench/" aria-describedby="note-swe-kernel-bench">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>SWE-KERNEL-BENCH</strong>
+<span class="section-label">Evaluation</span>
+<span class="orgs"><span class="org"><img src="marks/ibm.png" width="22" height="22" alt="" loading="lazy">IBM Research</span></span></a>
+<span class="work-note" id="note-swe-kernel-bench">Measures whether agents match human-merged GPU kernel optimizations on 160 tasks from 10 open-source projects.</span></article><article class="card" data-search="ByteDance Seed The Chinese University of Hong Kong, Shenzhen Benchmarks KACoBench Benchmarks 2026-12 Allows changing both algorithm and kernel; tests quality as well as inference performance.">
 <a class="work-link" href="works/kacobench/" aria-describedby="note-kacobench">
 <span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
 <strong>KACoBench</strong>
@@ -539,7 +551,7 @@
 <span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span></span></a>
 <span class="work-note" id="note-diffagent-diffbench">Searches and composes diffusion acceleration techniques under end-to-end image-quality and latency criteria; the benchmark and agent are paired contributions.</span></article></div></section><section class="lane infra" data-lane="infra" aria-labelledby="track-infra">
 <header class="lane-head"><div class="mono">SYSTEMS / 06</div>
-<h2 id="track-infra">End-to-end AI infra</h2><p>Serving, training and system evaluation <span class="lane-count">17</span></p></header>
+<h2 id="track-infra">End-to-end AI infra</h2><p>Serving, training and system evaluation <span class="lane-count">19</span></p></header>
 <div class="cards"><article class="card" data-search="NVIDIA University of Toronto End-to-End AI Infra μSmith Serving Systems 2026-12 Agents assemble per-model, hardware- and workload-specialized engines and optimize fusion and overlap. Published comparisons include throughput at matched per-user speed; not all baselines are same-run measurements.">
 <a class="work-link" href="works/musmith/" aria-describedby="note-musmith">
 <span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
@@ -552,7 +564,19 @@
 <strong>TimelyRT</strong>
 <span class="section-label">Serving stack</span>
 <span class="orgs"><span class="org"><img src="marks/pku.png" width="22" height="22" alt="" loading="lazy">Peking U.</span></span></a>
-<span class="work-note" id="note-timelyrt">Non-agent compiler comparator: explicit logical time lets a compiler co-generate host scheduling and fused kernels, including buffer lifetimes and stream events.</span></article><article class="card" data-search="Infinigence AI (无问芯穹) End-to-End AI Infra EvoInfer Serving Systems 2026-12 EvoInf reference harness for tuning existing serving stacks and validating changes end to end; includes separately installable plugins.">
+<span class="work-note" id="note-timelyrt">Non-agent compiler comparator: explicit logical time lets a compiler co-generate host scheduling and fused kernels, including buffer lifetimes and stream events.</span></article><article class="card" data-search="Hong Kong University of Science and Technology Alibaba Group End-to-End AI Infra RSInfer Serving Systems 2026-12 Serving engine for rapid agent experiments: keeps GPU state resident, reloads logic transactionally and checks results from a cold start.">
+<a class="work-link" href="works/rsinfer/" aria-describedby="note-rsinfer">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>RSInfer</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org"><img src="marks/hkust.png" width="22" height="22" alt="" loading="lazy">HKUST</span><span class="org"><img src="marks/alibaba.png" width="22" height="22" alt="" loading="lazy">Alibaba</span></span></a>
+<span class="work-note" id="note-rsinfer">Serving engine for rapid agent experiments: keeps GPU state resident, reloads logic transactionally and checks results from a cold start.</span></article><article class="card" data-search="Xiaohongshu Inc. Shanghai Jiao Tong University End-to-End AI Infra FleetRSI Serving Systems 2026-12 Disaggregates coding agents from a pool of reusable GPUs and resident engines to speed up verified serving optimization.">
+<a class="work-link" href="works/fleetrsi/" aria-describedby="note-fleetrsi">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>FleetRSI</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org"><img src="marks/xiaohongshu.png" width="22" height="22" alt="" loading="lazy">Xiaohongshu</span><span class="org"><img src="marks/sjtu.png" width="22" height="22" alt="" loading="lazy">SJTU</span></span></a>
+<span class="work-note" id="note-fleetrsi">Disaggregates coding agents from a pool of reusable GPUs and resident engines to speed up verified serving optimization.</span></article><article class="card" data-search="Infinigence AI (无问芯穹) End-to-End AI Infra EvoInfer Serving Systems 2026-12 EvoInf reference harness for tuning existing serving stacks and validating changes end to end; includes separately installable plugins.">
 <a class="work-link" href="works/evoinfer/" aria-describedby="note-evoinfer">
 <span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
 <strong>EvoInfer</strong>

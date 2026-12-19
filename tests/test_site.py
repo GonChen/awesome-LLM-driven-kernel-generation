@@ -1,5 +1,7 @@
+import csv
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -70,6 +72,56 @@ class WebLandscapeTests(unittest.TestCase):
             self.assertIn('../../marks/infinigence.png', {link.path for link in detail.local})
         engine = Page(docs/'works/evoengine/index.html')
         self.assertIn('https://arxiv.org/html/2611.37129v1', engine.external)
+
+    def test_talk_sources_are_indexed_in_catalog(self):
+        class TalkSources(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.in_sources = False
+                self.urls = set()
+
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if tag == 'p':
+                    self.in_sources = 'sources' in values.get('class', '').split()
+                if tag == 'a' and self.in_sources and values.get('href', '').startswith('https://'):
+                    self.urls.add(values['href'])
+
+            def handle_endtag(self, tag):
+                if tag == 'p':
+                    self.in_sources = False
+
+        def key(url):
+            parsed = urlsplit(url)
+            host = parsed.netloc.lower()
+            path = parsed.path.rstrip('/')
+            if host == 'arxiv.org':
+                match = re.fullmatch(r'/(?:abs|pdf|html)/(\d{4}\.\d+)(?:v\d+)?(?:\.pdf)?', path)
+                if match:
+                    return 'arxiv:' + match[1]
+            if host == 'github.com':
+                path = path.lower().split('/releases/tag/')[0]
+            return host + path
+
+        parser = TalkSources()
+        talk = ROOT/'docs/talks/kernel-to-inference/index.html'
+        parser.feed(talk.read_text(encoding='utf-8'))
+        self.assertGreaterEqual(len(parser.urls), 19)
+        # Navigation and the upstream survey are context, not indexed works.
+        excluded = {
+            key('https://awesome-kagent.coolgpu.cn/'),
+            key('https://arxiv.org/abs/2601.15727'),
+            key('https://github.com/GonChen/awesome-LLM-driven-kernel-generation/blob/main/docs/talks/kernel-to-inference/index.html'),
+        }
+        with (ROOT/'data/kernel-landscape.tsv').open(encoding='utf-8', newline='') as data:
+            works = list(csv.DictReader(data, delimiter='\t'))
+        with (ROOT/'data/site-details.tsv').open(encoding='utf-8', newline='') as data:
+            details = list(csv.DictReader(data, delimiter='\t'))
+        sources = {key(row[field]) for row in works for field in ('url', 'attribution_source')
+                   if row[field]}
+        sources.update(key(row['reference']) for row in details if row['reference'])
+        missing = sorted(url for url in parser.urls if key(url) not in sources | excluded)
+        self.assertFalse(missing, f'Talk sources missing from the catalog: {missing}')
 
     def test_standalone_talk_has_unique_slides_and_valid_anchors(self):
         talk = ROOT/'docs/talks/kernel-to-inference/index.html'

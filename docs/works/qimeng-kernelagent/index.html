@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QiMeng-KernelAgent | Awesome KAgent</title>
-<meta name="description" content="Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.">
+<meta name="description" content="Uses PlanDSL to search kernel execution plans with analytic performance feedback before writing GPU code; evaluated on A800 and H100.">
 <link rel="canonical" href="https://awesome-kagent.coolgpu.cn/works/qimeng-kernelagent/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
@@ -20,12 +20,12 @@
 <main class="shell detail agent" id="main">
 <nav aria-label="Breadcrumb" class="crumb"><a class="" href="../../">Landscape</a> <span aria-hidden="true">/</span> <a class="" href="../../#track-agent">Kernel agents</a></nav>
 <header class="detail-hero"><div class="eyebrow"><span></span>Hardware Profiling Integration</div><h1>QiMeng-KernelAgent</h1>
-<p>Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.</p><span class="orgs"><span class="org">Institute of Software, Chinese Academy of Sciences</span><span class="org"><img src="../../marks/ictcas.png" width="22" height="22" alt="" loading="lazy">Institute of Computing Technology, Chinese Academy of Sciences</span></span></header>
+<p>Uses PlanDSL to search kernel execution plans with analytic performance feedback before writing GPU code; evaluated on A800 and H100.</p><span class="orgs"><span class="org">Institute of Software, Chinese Academy of Sciences</span><span class="org"><img src="../../marks/ictcas.png" width="22" height="22" alt="" loading="lazy">Institute of Computing Technology, Chinese Academy of Sciences</span></span></header>
 <div class="detail-grid">
 <div>
 <section class="panel"><h2>What this work contributes</h2><p>Uses an explicit plan representation to bridge high-level decisions and individual kernel edits, combining it with analytic feedback.</p></section>
-<section class="panel"><h2>How to read the evidence</h2><p>Read A800 and H100 experiments in context; a model-level plan can still be evaluated for a kernel-level outcome.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
-<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2612.18369">Primary reference</a><small>arxiv.org</small></li></ul></section>
+<section class="panel"><h2>How to read the evidence</h2><p>Read A800 and H100 experiments in context; PlanDSL describes a kernel execution plan, not a whole-model graph.</p><p class="reading-rule">Look for the actual search loop: proposal, correctness checks, timing/profiling and acceptance. Compare wall time and candidate budget as well as the winning kernel.</p></section>
+<section class="panel"><h2>References</h2><ul class="references"><li><a class="" href="https://arxiv.org/abs/2612.18369">Primary reference</a><small>arxiv.org</small></li><li><a class="" href="https://arxiv.org/html/2612.18369v1">Paper: PlanDSL and A800/H100 experiments</a><small>arxiv.org</small></li></ul></section>
 </div>
 <aside><section class="panel"><h2>Catalog notes</h2><dl class="facts">
 <dt>Catalog date</dt><dd><time datetime="2026-12">2026-12</time></dd>

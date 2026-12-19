@@ -107,3 +107,8 @@ python3 -m unittest discover -s tests
 Commit the generated `docs/` site with its inputs. GitHub Pages publishes
 `main:/docs`. Keep `docs/CNAME` under version control after GitHub configures
 the custom domain. Preview using `python3 -m http.server --directory docs 8000`.
+
+When updating the kernel-to-inference talk, index works cited in its per-slide
+source links in the same change. The site tests compare those links with
+catalog sources and edition aliases; the upstream survey and navigation links
+are excluded.

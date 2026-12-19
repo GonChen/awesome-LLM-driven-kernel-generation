@@ -220,7 +220,7 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 ## **Hardware Profiling Integration**
 
 <!-- BEGIN additions:hardware-profiling-integration -->
-- **2026-12** — [QiMeng-KernelAgent](https://arxiv.org/abs/2612.18369). Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.
+- **2026-12** — [QiMeng-KernelAgent](https://arxiv.org/abs/2612.18369). Uses PlanDSL to search kernel execution plans with analytic performance feedback before writing GPU code; evaluated on A800 and H100.
 - **2026-11** — [Warpline](https://arxiv.org/abs/2611.04331). Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.
 - **2026-09** — [KernelOPT](https://arxiv.org/abs/2609.30059). Targets compiler-generated Triton subkernels and checks dispatch-level and model-level gains; v3 in November.
 - **2026-09** — [KernelForge (AMD)](https://github.com/AMD-AGI/Hyperloom/blob/main/docs/kernelforge/what-is-kernelforge.md). Measurement-driven ROCm backend documented as part of Hyperloom; a configurable alternative to GEAK, not a second mandatory optimization pass.
@@ -417,6 +417,8 @@ High-quality data in this domain is defined not merely by volume, but by its abi
 # Benchmarks
 
 <!-- BEGIN additions:benchmarks -->
+- **2026-12** — [TensorLean](https://arxiv.org/html/2612.05654v1). Formal verification tool, not a generation benchmark: checks compiled PTX against tensor-level specifications.
+- **2026-12** — [SWE-KERNEL-BENCH](https://arxiv.org/html/2612.21630v1). Measures whether agents match human-merged GPU kernel optimizations on 160 tasks from 10 open-source projects.
 - **2026-12** — [KACoBench](https://arxiv.org/abs/2612.05286). Allows changing both algorithm and kernel; tests quality as well as inference performance.
 - **2026-12** — [Correct but Unsafe](https://arxiv.org/abs/2612.06798). Defensive evaluation study: distinguishes numerical test success from memory and thread safety.
 - **2026-12** — [Beyond Speedups](https://arxiv.org/abs/2612.15895). Evaluation perspective: separate baseline strength, semantic correctness and coverage across shapes.
@@ -515,6 +517,8 @@ this catalog retains its own inclusion and evidence rules.
 <!-- BEGIN additions:serving-systems -->
 - **2026-12** — [μSmith](https://arxiv.org/abs/2612.02898). Agents assemble per-model, hardware- and workload-specialized engines and optimize fusion and overlap. Published comparisons include throughput at matched per-user speed; not all baselines are same-run measurements.
 - **2026-12** — [TimelyRT](https://arxiv.org/abs/2612.14413). Non-agent compiler comparator: explicit logical time lets a compiler co-generate host scheduling and fused kernels, including buffer lifetimes and stream events.
+- **2026-12** — [RSInfer](https://arxiv.org/html/2612.05815v3). Serving engine for rapid agent experiments: keeps GPU state resident, reloads logic transactionally and checks results from a cold start.
+- **2026-12** — [FleetRSI](https://arxiv.org/html/2612.16214v1). Disaggregates coding agents from a pool of reusable GPUs and resident engines to speed up verified serving optimization.
 - **2026-12** — [EvoInfer](https://github.com/infinigence/EvoInf-EvoInfer). EvoInf reference harness for tuning existing serving stacks and validating changes end to end; includes separately installable plugins.
 - **2026-12** — [EvoEngine](https://github.com/infinigence/EvoInf-EvoEngine). EvoInf release of EngineTailor: agents build and optimize minimal complete inference engines for specific model, device and workload targets.
 - **2026-11** — [A2Optimizer](https://arxiv.org/abs/2611.36831). Uses a CPU-based serving simulator to screen most code and configuration candidates; GPUs remain necessary for validation of the resulting candidates.
