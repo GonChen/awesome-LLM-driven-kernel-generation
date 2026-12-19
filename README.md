@@ -32,6 +32,8 @@ rollouts are identified separately from agent optimizers. See the
 
 **Project guide (中文):** [TensorLean：生产级 GPU Kernel 的形式化验证](https://awesome-kagent.coolgpu.cn/zh/tensorlean/)
 
+**EvoInf (Infinigence AI):** [EvoKernel](https://awesome-kagent.coolgpu.cn/works/evokernel/) (kernel optimization) · [EvoInfer](https://awesome-kagent.coolgpu.cn/works/evoinfer/) (existing serving stacks) · [EvoEngine](https://awesome-kagent.coolgpu.cn/works/evoengine/) (target-specific engines). [ApxInf](https://awesome-kagent.coolgpu.cn/works/apxinf/) is a related edge runtime, not a fourth agent.
+
 **Tech talk (中文):** [从生成 Kernel 到优化推理引擎](https://awesome-kagent.coolgpu.cn/talks/kernel-to-inference/) · [Single-file HTML source](./docs/talks/kernel-to-inference/index.html)
 
 [**Browse the interactive Awesome KAgent landscape**](https://awesome-kagent.coolgpu.cn/): search six tracks, preview works, and open detail pages with references.
@@ -258,6 +260,7 @@ While foundational LLMs are often limited to static, one-pass inference, agentic
 ## **Multi-Agent Orchestration**
 
 <!-- BEGIN additions:multi-agent-orchestration -->
+- **2026-12** — [EvoKernel](https://github.com/infinigence/EvoInf-EvoKernel). EvoInf kernel harness: configurable coding-agent flows, real-device benchmarking and independently scored submissions.
 - **2026-10** — [Humanize (KDA companion)](https://arxiv.org/abs/2610.08900). General coding harness with a separate reviewer and deterministic completion gates; KDA is one application, not a second kernel agent result.
 - **2026-10** — [Evolving Agent Teams](https://arxiv.org/abs/2610.36848). Reorganizes the agent team and workflow after diagnosing local optima; MLA decode illustrates the distinction between changing code and changing the search team.
 - **2026-09** — [MaxKernel](https://arxiv.org/abs/2609.04523). Google's TPU agent uses Pallas and compiler/hardware feedback; not a CUDA speed comparison.
@@ -512,8 +515,11 @@ this catalog retains its own inclusion and evidence rules.
 <!-- BEGIN additions:serving-systems -->
 - **2026-12** — [μSmith](https://arxiv.org/abs/2612.02898). Agents assemble per-model, hardware- and workload-specialized engines and optimize fusion and overlap. Published comparisons include throughput at matched per-user speed; not all baselines are same-run measurements.
 - **2026-12** — [TimelyRT](https://arxiv.org/abs/2612.14413). Non-agent compiler comparator: explicit logical time lets a compiler co-generate host scheduling and fused kernels, including buffer lifetimes and stream events.
+- **2026-12** — [EvoInfer](https://github.com/infinigence/EvoInf-EvoInfer). EvoInf reference harness for tuning existing serving stacks and validating changes end to end; includes separately installable plugins.
+- **2026-12** — [EvoEngine](https://github.com/infinigence/EvoInf-EvoEngine). EvoInf release of EngineTailor: agents build and optimize minimal complete inference engines for specific model, device and workload targets.
 - **2026-11** — [A2Optimizer](https://arxiv.org/abs/2611.36831). Uses a CPU-based serving simulator to screen most code and configuration candidates; GPUs remain necessary for validation of the resulting candidates.
 - **2026-10** — [SEIS](https://arxiv.org/abs/2610.04646). Reuses code and experience across sessions while changing mini-sglang end to end. The reported result is for Qwen3-0.6B on H100 under a single-request workload.
+- **2026-09** — [ApxInf](https://github.com/infinigence/ApxInf). Related EvoInf ecosystem project: a Rust edge runtime with agent-optimized paths, not an optimization agent.
 - **2026-07** — [Hyperloom](https://rocm.blogs.amd.com/software-tools-optimization/hyperloom/README.html). Profiles and improves AMD serving configuration, framework code and kernels. Remeasures accepted candidates end to end; its later Forge backend is indexed separately.
 <!-- END additions:serving-systems -->
 

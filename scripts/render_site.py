@@ -26,6 +26,10 @@ READ = dict(zip(TRACKS, (
     'Check the optimized system and workload, and look for matched service latency and throughput or time to the same training quality. Distinguish diagnostics and benchmarks from deployed optimizations.',
 )))
 
+# EvoInf is an umbrella community, not an indexed optimization project.
+EVOINF_PROJECTS = ('EvoKernel', 'EvoInfer', 'EvoEngine', 'ApxInf')
+
+
 def slug(name):
     name = unicodedata.normalize('NFKD', name.replace('μ', 'mu').replace('µ', 'mu'))
     return re.sub(r'[^a-z0-9]+', '-', name.encode('ascii', 'ignore').decode().lower()).strip('-')
@@ -147,6 +151,7 @@ def index(rows, orgs):
 <p id="results" aria-live="polite">{len(rows)} works</p>
 </div>
 <p class="guide">中文导读：<a href="zh/tensorlean/" lang="zh-CN">TensorLean 与 GPU Kernel 形式化验证</a></p>
+<p class="guide">EvoInf / Infinigence AI: {', '.join(link('works/' + slug(name) + '/', name) for name in EVOINF_PROJECTS[:3])}. Related edge runtime: {link('works/apxinf/', 'ApxInf')}.</p>
 <p class="guide">Newest first within each track. Hover or focus for a summary; open a card for notes and references.</p>
 <div class="empty" hidden>No matches. Try a different search or select All tracks.</div>
 <div class="landscape">{''.join(lanes)}</div>
@@ -160,6 +165,13 @@ def detail(row, orgs, extra, readme, peers):
     refs = ''.join(f'<li>{link(url, label)}<small>{h(url.split("/")[2])}</small></li>'
                    for url, label in references(row, extra, readme))
     related = ''.join(f'<li>{link("../" + slug(r["name"]) + "/", r["name"])}</li>' for r in peers)
+    ecosystem = ''
+    if name in EVOINF_PROJECTS:
+        links = ''.join(f'<li>{link("../" + slug(peer) + "/", peer)}</li>'
+                        for peer in EVOINF_PROJECTS if peer != name)
+        ecosystem = ('<section class="panel"><h2>EvoInf ecosystem</h2>'
+                     '<p>EvoInf is the community. ApxInf is a related edge runtime.</p>'
+                     f'<ul class="related">{links}</ul></section>')
     return page(f'{name} | Awesome KAgent', row['note'], f'works/{sid}/', '../../', f'''
 <main class="shell detail {code}" id="main">
 <nav aria-label="Breadcrumb" class="crumb">{link('../../', 'Landscape')} <span aria-hidden="true">/</span> {link('../../#track-' + code, track)}</nav>
@@ -176,7 +188,7 @@ def detail(row, orgs, extra, readme, peers):
 <dt>Track</dt><dd>{h(track)}</dd><dt>Focus</dt><dd>{h(row['section'])}</dd>
 <dt>Organizations</dt><dd>{marks(row, orgs, '../../', full=True) or 'Not listed'}</dd>
 </dl><p class="reading-rule">The catalog date marks the first public release or the indicated revision. Organization credits list selected lead contributors, not all affiliations.</p></section>
-<section class="panel"><h2>In the same track</h2><ul class="related">{related}</ul></section></aside>
+{ecosystem}<section class="panel"><h2>In the same track</h2><ul class="related">{related}</ul></section></aside>
 </div></main>''')
 
 

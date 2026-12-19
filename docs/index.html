@@ -22,17 +22,18 @@
 <div><div class="eyebrow"><span></span> THE OPTIMIZATION STACK</div>
 <h1>Awesome <em>KAgent.</em></h1>
 <p>From one GPU kernel to a model graph to the entire training or serving stack. Explore the research, tools, and benchmarks behind agent-driven optimization.</p></div>
-<dl class="metrics"><div><dt>Indexed works</dt><dd>94</dd></div>
+<dl class="metrics"><div><dt>Indexed works</dt><dd>98</dd></div>
 <div><dt>Research tracks</dt><dd>06</dd></div>
-<div><dt>Catalog snapshot</dt><dd><time datetime="2026-12-15">2026-12-15</time></dd></div></dl>
+<div><dt>Catalog snapshot</dt><dd><time datetime="2026-12-19">2026-12-19</time></dd></div></dl>
 </section>
 <div class="controls" hidden>
 <label for="search">Search the landscape</label>
 <div class="input-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Try KDA, NVIDIA, or serving"></div>
 <div class="filters" role="group" aria-label="Filter by research track"><button type="button" data-filter="all" aria-pressed="true">All tracks</button><button type="button" data-filter="llm" aria-pressed="false">LLMs for kernels</button><button type="button" data-filter="agent" aria-pressed="false">Kernel agents</button><button type="button" data-filter="data" aria-pressed="false">Datasets &amp; libraries</button><button type="button" data-filter="bench" aria-pressed="false">Kernel evaluation</button><button type="button" data-filter="model" aria-pressed="false">Model optimization</button><button type="button" data-filter="infra" aria-pressed="false">End-to-end AI infra</button></div>
-<p id="results" aria-live="polite">94 works</p>
+<p id="results" aria-live="polite">98 works</p>
 </div>
 <p class="guide">中文导读：<a href="zh/tensorlean/" lang="zh-CN">TensorLean 与 GPU Kernel 形式化验证</a></p>
+<p class="guide">EvoInf / Infinigence AI: <a class="" href="works/evokernel/">EvoKernel</a>, <a class="" href="works/evoinfer/">EvoInfer</a>, <a class="" href="works/evoengine/">EvoEngine</a>. Related edge runtime: <a class="" href="works/apxinf/">ApxInf</a>.</p>
 <p class="guide">Newest first within each track. Hover or focus for a summary; open a card for notes and references.</p>
 <div class="empty" hidden>No matches. Try a different search or select All tracks.</div>
 <div class="landscape"><section class="lane llm" data-lane="llm" aria-labelledby="track-llm">
@@ -118,7 +119,7 @@
 <span class="orgs"><span class="org"><img src="marks/meta.png" width="22" height="22" alt="" loading="lazy">Meta</span></span></a>
 <span class="work-note" id="note-kernelllm">Domain-specialized Triton model.</span></article></div></section><section class="lane agent" data-lane="agent" aria-labelledby="track-agent">
 <header class="lane-head"><div class="mono">KERNEL / 02</div>
-<h2 id="track-agent">Kernel agents</h2><p>Search, memory and profiling <span class="lane-count">34</span></p></header>
+<h2 id="track-agent">Kernel agents</h2><p>Search, memory and profiling <span class="lane-count">35</span></p></header>
 <div class="cards"><article class="card" data-search="Institute of Software, Chinese Academy of Sciences Institute of Computing Technology, Chinese Academy of Sciences Agent4Kernel QiMeng-KernelAgent Hardware Profiling Integration 2026-12 Connects model-level plans to kernel actions with PlanDSL and analytic performance feedback; evaluated on A800 and H100.">
 <a class="work-link" href="works/qimeng-kernelagent/" aria-describedby="note-qimeng-kernelagent">
 <span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
@@ -131,7 +132,13 @@
 <strong>KernelClaw v3</strong>
 <span class="section-label">Memory &amp; skills</span>
 <span class="orgs"><span class="org"><img src="marks/zhejianglab.png" width="22" height="22" alt="" loading="lazy">Zhejiang Lab</span><span class="org"><img src="marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang</span></span></a>
-<span class="work-note" id="note-kernelclaw-v3">December revision of the existing KernelSkill entry: separates expert knowledge from search experience.</span></article><article class="card" data-search="George Mason University NVIDIA Agent4Kernel Warpline Hardware Profiling Integration 2026-11 Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.">
+<span class="work-note" id="note-kernelclaw-v3">December revision of the existing KernelSkill entry: separates expert knowledge from search experience.</span></article><article class="card" data-search="Infinigence AI (无问芯穹) Agent4Kernel EvoKernel Multi-Agent Orchestration 2026-12 EvoInf kernel harness: configurable coding-agent flows, real-device benchmarking and independently scored submissions.">
+<a class="work-link" href="works/evokernel/" aria-describedby="note-evokernel">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>EvoKernel</strong>
+<span class="section-label">Multi-agent</span>
+<span class="orgs"><span class="org"><img src="marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI</span></span></a>
+<span class="work-note" id="note-evokernel">EvoInf kernel harness: configurable coding-agent flows, real-device benchmarking and independently scored submissions.</span></article><article class="card" data-search="George Mason University NVIDIA Agent4Kernel Warpline Hardware Profiling Integration 2026-11 Aligns warp-level binary traces with profiler counters to expose bottlenecks to coding agents.">
 <a class="work-link" href="works/warpline/" aria-describedby="note-warpline">
 <span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
 <strong>Warpline</strong>
@@ -532,7 +539,7 @@
 <span class="orgs"><span class="org"><img src="marks/amd.png" width="22" height="22" alt="" loading="lazy">AMD</span><span class="org"><img src="marks/tsinghua.png" width="22" height="22" alt="" loading="lazy">Tsinghua</span></span></a>
 <span class="work-note" id="note-diffagent-diffbench">Searches and composes diffusion acceleration techniques under end-to-end image-quality and latency criteria; the benchmark and agent are paired contributions.</span></article></div></section><section class="lane infra" data-lane="infra" aria-labelledby="track-infra">
 <header class="lane-head"><div class="mono">SYSTEMS / 06</div>
-<h2 id="track-infra">End-to-end AI infra</h2><p>Serving, training and system evaluation <span class="lane-count">14</span></p></header>
+<h2 id="track-infra">End-to-end AI infra</h2><p>Serving, training and system evaluation <span class="lane-count">17</span></p></header>
 <div class="cards"><article class="card" data-search="NVIDIA University of Toronto End-to-End AI Infra μSmith Serving Systems 2026-12 Agents assemble per-model, hardware- and workload-specialized engines and optimize fusion and overlap. Published comparisons include throughput at matched per-user speed; not all baselines are same-run measurements.">
 <a class="work-link" href="works/musmith/" aria-describedby="note-musmith">
 <span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
@@ -545,7 +552,19 @@
 <strong>TimelyRT</strong>
 <span class="section-label">Serving stack</span>
 <span class="orgs"><span class="org"><img src="marks/pku.png" width="22" height="22" alt="" loading="lazy">Peking U.</span></span></a>
-<span class="work-note" id="note-timelyrt">Non-agent compiler comparator: explicit logical time lets a compiler co-generate host scheduling and fused kernels, including buffer lifetimes and stream events.</span></article><article class="card" data-search="a2sys, Inc. Korea Advanced Institute of Science and Technology End-to-End AI Infra A2Optimizer Serving Systems 2026-11 Uses a CPU-based serving simulator to screen most code and configuration candidates; GPUs remain necessary for validation of the resulting candidates.">
+<span class="work-note" id="note-timelyrt">Non-agent compiler comparator: explicit logical time lets a compiler co-generate host scheduling and fused kernels, including buffer lifetimes and stream events.</span></article><article class="card" data-search="Infinigence AI (无问芯穹) End-to-End AI Infra EvoInfer Serving Systems 2026-12 EvoInf reference harness for tuning existing serving stacks and validating changes end to end; includes separately installable plugins.">
+<a class="work-link" href="works/evoinfer/" aria-describedby="note-evoinfer">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>EvoInfer</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org"><img src="marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI</span></span></a>
+<span class="work-note" id="note-evoinfer">EvoInf reference harness for tuning existing serving stacks and validating changes end to end; includes separately installable plugins.</span></article><article class="card" data-search="Infinigence AI (无问芯穹) Beihang University End-to-End AI Infra EvoEngine Serving Systems 2026-12 EvoInf release of EngineTailor: agents build and optimize minimal complete inference engines for specific model, device and workload targets.">
+<a class="work-link" href="works/evoengine/" aria-describedby="note-evoengine">
+<span class="work-meta"><time datetime="2026-12">2026-12</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>EvoEngine</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org"><img src="marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI</span><span class="org"><img src="marks/beihang.png" width="22" height="22" alt="" loading="lazy">Beihang</span></span></a>
+<span class="work-note" id="note-evoengine">EvoInf release of EngineTailor: agents build and optimize minimal complete inference engines for specific model, device and workload targets.</span></article><article class="card" data-search="a2sys, Inc. Korea Advanced Institute of Science and Technology End-to-End AI Infra A2Optimizer Serving Systems 2026-11 Uses a CPU-based serving simulator to screen most code and configuration candidates; GPUs remain necessary for validation of the resulting candidates.">
 <a class="work-link" href="works/a2optimizer/" aria-describedby="note-a2optimizer">
 <span class="work-meta"><time datetime="2026-11">2026-11</time><span class="arrow" aria-hidden="true">↗</span></span>
 <strong>A2Optimizer</strong>
@@ -587,7 +606,13 @@
 <strong>Herschel</strong>
 <span class="section-label">Production profiling</span>
 <span class="orgs"><span class="org"><img src="marks/alibaba.png" width="22" height="22" alt="" loading="lazy">Alibaba</span></span></a>
-<span class="work-note" id="note-herschel">Turns on production tracing on demand, reconstructs cross-process dependencies and uses agents to implement and test fixes with expert review before deployment.</span></article><article class="card" data-search="Advanced Micro Devices End-to-End AI Infra TraceLens Agent Production Feedback 2026-08 Turns framework and GPU traces into structured attribution, operator rooflines, communication diagnostics and recommendations. The analysis agent does not itself ship optimized code.">
+<span class="work-note" id="note-herschel">Turns on production tracing on demand, reconstructs cross-process dependencies and uses agents to implement and test fixes with expert review before deployment.</span></article><article class="card" data-search="Infinigence AI (无问芯穹) End-to-End AI Infra ApxInf Serving Systems 2026-09 Related EvoInf ecosystem project: a Rust edge runtime with agent-optimized paths, not an optimization agent.">
+<a class="work-link" href="works/apxinf/" aria-describedby="note-apxinf">
+<span class="work-meta"><time datetime="2026-09">2026-09</time><span class="arrow" aria-hidden="true">↗</span></span>
+<strong>ApxInf</strong>
+<span class="section-label">Serving stack</span>
+<span class="orgs"><span class="org"><img src="marks/infinigence.png" width="22" height="22" alt="" loading="lazy">Infinigence AI</span></span></a>
+<span class="work-note" id="note-apxinf">Related EvoInf ecosystem project: a Rust edge runtime with agent-optimized paths, not an optimization agent.</span></article><article class="card" data-search="Advanced Micro Devices End-to-End AI Infra TraceLens Agent Production Feedback 2026-08 Turns framework and GPU traces into structured attribution, operator rooflines, communication diagnostics and recommendations. The analysis agent does not itself ship optimized code.">
 <a class="work-link" href="works/tracelens-agent/" aria-describedby="note-tracelens-agent">
 <span class="work-meta"><time datetime="2026-08">2026-08</time><span class="arrow" aria-hidden="true">↗</span></span>
 <strong>TraceLens Agent</strong>

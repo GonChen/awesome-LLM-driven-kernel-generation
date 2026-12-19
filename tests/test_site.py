@@ -57,6 +57,20 @@ class WebLandscapeTests(unittest.TestCase):
         homepage = Page(ROOT/'docs/index.html')
         self.assertTrue(any(url.path == 'zh/tensorlean/' for url in homepage.local))
 
+    def test_evoinf_community_and_related_projects(self):
+        docs = ROOT/'docs'
+        projects = {'evokernel', 'evoinfer', 'evoengine', 'apxinf'}
+        homepage = Page(docs/'index.html')
+        self.assertNotIn('note-evoinf', homepage.ids)
+        for slug in projects:
+            self.assertIn(f'note-{slug}', homepage.ids)
+            detail = Page(docs/'works'/slug/'index.html')
+            self.assertTrue({f'../{peer}/' for peer in projects - {slug}}
+                            <= {link.path for link in detail.local})
+            self.assertIn('../../marks/infinigence.png', {link.path for link in detail.local})
+        engine = Page(docs/'works/evoengine/index.html')
+        self.assertIn('https://arxiv.org/html/2611.37129v1', engine.external)
+
     def test_standalone_talk_has_unique_slides_and_valid_anchors(self):
         talk = ROOT/'docs/talks/kernel-to-inference/index.html'
 

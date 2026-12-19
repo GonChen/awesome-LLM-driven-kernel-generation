@@ -8,7 +8,7 @@ import re
 from xml.sax.saxutils import escape, quoteattr
 
 ROOT = Path(__file__).resolve().parents[1]
-AS_OF = "2026-12-15"
+AS_OF = "2026-12-19"
 TRACKS = {
     "LLM4Kernel": ("#1748a0", "#e9f1ff", "Model post-training"),
     "Agent4Kernel": ("#a82b41", "#fcecf0", "Search, memory and profiling"),
